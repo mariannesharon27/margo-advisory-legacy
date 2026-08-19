@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { HERO_HEADING } from '../typography';
+import { HERO_HEADING, HERO_LEAD } from '../typography';
 
 interface HeroSectionProps {
   onOpenGetStarted: () => void;
@@ -77,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="italic text-[#B89343]">made clearer.</span>
             </h1>
 
-            <p className="text-lg text-[#121824]/70 max-w-2xl leading-relaxed">
+            <p className={`${HERO_LEAD} text-[#121824]/70 max-w-2xl`}>
               Margo helps you make thoughtful, informed decisions about protecting, investing, and
               managing your money — with absolute clarity and zero sales pressure.
             </p>

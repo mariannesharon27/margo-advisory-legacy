@@ -46,9 +46,15 @@ there rather than in individual components.
 
 Two things that aren't obvious:
 
-- **Headings are fluid (`clamp`/`vw`) on phones**, then step at `sm`/`xl`, so a
-  single line fills its measure instead of stranding whitespace. Both the hero
-  and section headings hold one line from 320px to 1920px.
+- **Headings are fluid (`clamp`/`vw`) on phones**, then step at `sm`/`xl`.
+- **The hero headline wraps to two lines below `sm`, deliberately.** Holding it
+  to one line on a phone caps it at ~29px, which collapses the headline-to-lead
+  ratio to ~1.8 against 2.89 on desktop — the hero stops reading as a hero. Two
+  lines frees it to ~44px and restores the proportion (~2.7 at 390px) without
+  shrinking body text below 16px. It is one line from `sm` upward.
+- **`HERO_LEAD` is fluid for the same reason.** It was pinned at 18px, so as the
+  headline shrank on narrow screens the ratio fell to 1.28 at 320px. The
+  *relationship* between the two has to scale, not just the heading.
 - **The scale steps *down* at `lg`.** The hero column is full width at `md`
   (720px) but becomes 7-of-12 at `lg` (546px), making `lg` the tightest point
   on the whole range. A monotonically increasing scale overflows there.
