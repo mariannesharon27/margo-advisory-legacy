@@ -142,7 +142,7 @@ export const WhyMargoSection: React.FC = () => {
 
         {/* Interactive Feature: Financial Jargon Translator */}
         <div className="bg-[#FDFBF7] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/35 shadow-sm space-y-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#C5A059]/20">
+          <div className="pb-3 border-b border-[#C5A059]/20">
             <div>
               <div className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2 text-[#B89343] mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -152,9 +152,6 @@ export const WhyMargoSection: React.FC = () => {
                 Financial Jargon Translator
               </h3>
             </div>
-            <p className="text-xs text-[#8C7A6B] max-w-sm">
-              Click any financial term below to see how Margo translates dense industry jargon into simple, plain English.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -168,17 +165,30 @@ export const WhyMargoSection: React.FC = () => {
                 <button
                   key={item.term}
                   onClick={() => setActiveJargon(item)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all text-xs font-medium flex items-center justify-between cursor-pointer ${
+                  aria-pressed={activeJargon.term === item.term}
+                  className={`relative w-full text-left p-4 pl-5 rounded-xl border transition-all text-xs font-medium flex items-center justify-between cursor-pointer overflow-hidden ${
                     activeJargon.term === item.term
-                      ? 'bg-[#121824] text-[#FAF5EA] border-[#C5A059]'
+                      ? 'bg-[#E2D1A8] text-[#121824] border-[#C5A059] shadow-sm'
                       : 'bg-[#FBF8F2] text-[#121824]/80 hover:bg-[#FAF5EA] border-[#C5A059]/20'
                   }`}
                 >
+                  {/* Gold marker: reads as a selection cue rather than a colour slab */}
+                  <span
+                    className={`absolute left-0 inset-y-0 w-1 bg-[#8C6F32] transition-transform origin-left ${
+                      activeJargon.term === item.term ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
                   <div className="space-y-0.5">
                     <p className="font-serif text-sm">{item.term}</p>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest opacity-70">{item.category}</p>
+                    <p className={`text-[10px] font-semibold uppercase tracking-widest ${
+                      activeJargon.term === item.term ? 'text-[#8C6F32]' : 'text-[#8C7A6B]'
+                    }`}>
+                      {item.category}
+                    </p>
                   </div>
-                  <ArrowRight className={`w-3.5 h-3.5 ${activeJargon.term === item.term ? 'text-[#C5A059]' : 'opacity-40'}`} />
+                  <ArrowRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                    activeJargon.term === item.term ? 'text-[#8C6F32] translate-x-0.5' : 'text-[#8C7A6B] opacity-50'
+                  }`} />
                 </button>
               ))}
             </div>
