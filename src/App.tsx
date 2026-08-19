@@ -1,84 +1,60 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
-
-import { Header, type Tab } from './components/Header'
-import { Footer } from './components/Footer'
-import { TrustBar } from './components/TrustBar'
-import { SurveyForm } from './components/survey/SurveyForm'
-import { AdvisorConsole } from './components/console/AdvisorConsole'
-
-/**
- * Survey-only mode renders the enquiry form with no nav, for embedding or
- * sharing a client-facing link. Matches the original's triggers: a /portal or
- * /survey path, ?survey=only / ?mode=client / ?view=survey, or the same in the hash.
- */
-function detectSurveyOnly(): boolean {
-  const path = window.location.pathname.toLowerCase()
-  if (path.endsWith('/portal') || path.endsWith('/survey') || path.includes('/portal/') || path.includes('/survey/'))
-    return true
-
-  const params = new URLSearchParams(window.location.search)
-  if (params.get('survey') === 'only' || params.get('mode') === 'client' || params.get('view') === 'survey')
-    return true
-
-  return window.location.hash.includes('survey=only')
-}
-
-const surveyOnly = detectSurveyOnly()
+import { useState } from 'react';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { ServicesSection } from './components/ServicesSection';
+import { WhyMargoSection } from './components/WhyMargoSection';
+import { ClarityInteractiveSection } from './components/ClarityInteractiveSection';
+import { AboutSection } from './components/AboutSection';
+import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
+import { GetStartedModal } from './components/GetStartedModal';
+import { MARGO_CONTACT } from './data/margoData';
+import { MessageCircle } from 'lucide-react';
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>('client')
+  const [isGetStartedOpen, setIsGetStartedOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#fdf6ef] flex flex-col font-sans text-[#2d251e] antialiased selection:bg-lic-blue/15 selection:text-lic-blue">
-      <Header tab={tab} onTabChange={setTab} surveyOnly={surveyOnly} />
+    <div className="min-h-screen bg-[#FDFBF7] text-[#121824] flex flex-col font-sans selection:bg-[#E2D1A8] selection:text-[#0F141C]">
+      {/* Sticky Header */}
+      <Navbar onOpenGetStarted={() => setIsGetStartedOpen(true)} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 lg:p-12">
-        <AnimatePresence mode="wait">
-          {tab === 'client' ? (
-            <motion.div
-              key="client-stage"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="space-y-8"
-            >
-              <div className="text-center max-w-2xl mx-auto space-y-3">
-                <span className="inline-flex items-center gap-1.5 bg-lic-blue/5 text-lic-blue font-bold text-[11px] tracking-widest uppercase px-3 py-1 rounded-full border border-lic-blue/5">
-                  <Sparkles className="w-3.5 h-3.5 text-lic-gold" />
-                  Shield Your Family&#39;s Future
-                </span>
-                <h2 className="font-display font-black text-3xl md:text-5xl text-lic-dark tracking-tight leading-tight">
-                  Margo Advisory
-                  <br />
-                  Client Enquiry
-                </h2>
-                <p className="text-slate-500 font-sans text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-                  Share your financial goals in 1 minute to receive expert guidance on wealth,
-                  protection, tax planning, and investments.
-                </p>
-              </div>
-
-              <SurveyForm />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="admin-workspace"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-            >
-              <AdvisorConsole />
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* Main Content Sections */}
+      <main className="flex-grow">
+        <HeroSection onOpenGetStarted={() => setIsGetStartedOpen(true)} />
+        <ServicesSection onOpenGetStarted={() => setIsGetStartedOpen(true)} />
+        <WhyMargoSection />
+        <ClarityInteractiveSection />
+        <AboutSection />
+        <ContactSection />
       </main>
 
-      {tab === 'client' && <TrustBar />}
-      <Footer tab={tab} />
+      {/* Footer */}
+      <Footer />
+
+      {/* Get Started Modal */}
+      <GetStartedModal
+        isOpen={isGetStartedOpen}
+        onClose={() => setIsGetStartedOpen(false)}
+      />
+
+      {/* Floating Persistent WhatsApp Quick-Action Button */}
+      <a
+        href={MARGO_CONTACT.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-40 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] p-3.5 sm:px-5 sm:py-3 rounded-full border border-[#C5A059]/50 shadow-xl shadow-[#121824]/20 flex items-center gap-3 group transition-all duration-300 hover:scale-105"
+        title="Chat with Margo Advisory on WhatsApp"
+        aria-label="Chat on WhatsApp"
+      >
+        <div className="relative">
+          <MessageCircle className="w-5 h-5 text-[#25D366]" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#25D366] animate-ping" />
+        </div>
+        <span className="hidden sm:inline text-xs font-semibold tracking-wide text-[#FAF5EA]">
+          Chat with Margo
+        </span>
+      </a>
     </div>
-  )
+  );
 }

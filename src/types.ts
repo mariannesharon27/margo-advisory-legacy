@@ -1,39 +1,35 @@
-export type LeadStatus = 'New' | 'Contacted' | 'In Progress' | 'Closed'
-
-/** The shape the survey form collects. */
-export interface SurveyData {
-  fullName: string
-  phone: string
-  email: string
-  dob: string
-  age: number | ''
-  salaryRange: string
-  investmentMode: string
-  investmentBudget: string[]
-  margoHelp: string[]
-  additionalNotes: string
+export interface ServiceItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  description: string;
+  details: string[];
+  keyQuestions: string[];
+  whoItIsFor: string;
+  iconName: string;
+  category: string;
 }
 
-/** A persisted enquiry: survey data plus server-side bookkeeping. */
-export interface Lead extends SurveyData {
-  id: string
-  submittedAt: string
-  status: LeadStatus
-  isDeleted: boolean
-  advisorNotes?: string
+export interface JargonTerm {
+  term: string;
+  category: string;
+  jargonDefinition: string;
+  margoTranslation: string;
+  whyItMatters: string;
 }
 
-export const EMPTY_SURVEY: SurveyData = {
-  fullName: '',
-  phone: '',
-  email: '',
-  dob: '',
-  age: '',
-  salaryRange: '',
-  investmentMode: '',
-  investmentBudget: [],
-  margoHelp: [],
-  additionalNotes: '',
+export interface ClarityPath {
+  id: string;
+  question: string;
+  margoPerspective: string;
+  actionSteps: string[];
+  recommendedServices: string[];
 }
 
-export type SurveyErrors = Partial<Record<keyof SurveyData | 'sectionLock', string>>
+export interface ContactState {
+  name: string;
+  topic: string;
+  preferredChannel: 'whatsapp' | 'call' | 'email';
+  message: string;
+}

@@ -1,17 +1,20 @@
-# Margo Advisory — Client Portal
+# Margo Advisory
 
-A React rebuild of the Margo Advisory client enquiry portal, originally generated in Google AI Studio. Same UI, real source you can edit, deployable as a fully static site.
+Marketing site for Margo Advisory — a personal financial advisory brand. *"Financial decisions, made clearer."*
+
+Source exported from Google AI Studio, then set up as a normal Vite project you can edit and deploy.
 
 ## Stack
 
 | | |
 |---|---|
-| Framework | React 19 + TypeScript, built with Vite |
-| Styling | Tailwind CSS v4 (CSS-first `@theme`, no `tailwind.config.js`) |
-| Animation | framer-motion |
+| Framework | React 19 + TypeScript, built with Vite 6 |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`) + custom utilities in `src/index.css` |
 | Icons | lucide-react |
-| Data | Firestore via the browser SDK — **no backend server** |
+| Type | **Fully static** — no backend, no API keys, no network calls |
 | Hosting | GitHub Pages |
+
+Fonts are Cormorant Garamond (display) and Plus Jakarta Sans (body), loaded from Google Fonts.
 
 ## Running it
 
@@ -20,72 +23,61 @@ npm install
 npm run dev
 ```
 
-With no `.env.local`, the app runs in **local mode**: submissions go to `localStorage`, so the whole thing — including the Advisor Desk — is usable offline with nothing to configure.
+| Command | |
+|---|---|
+| `npm run dev` | dev server with HMR |
+| `npm run build` | typecheck, then production build to `dist/` |
+| `npm run preview` | serve the built output |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | oxlint |
 
 ## Layout
 
 ```
 src/
-  App.tsx                    shell, tab switching, survey-only detection
-  types.ts                   SurveyData / Lead
-  lib/
-    leadStore.ts             LeadStore interface + Firestore and local adapters
-    firebase.ts              lazy Firebase init (kept out of the initial chunk)
-    validation.ts            field rules, age calc, section gating, progress
-    options.ts               dropdown / chip option lists
+  App.tsx                          section order, Get Started modal, floating WhatsApp button
+  types.ts                         ServiceItem, JargonTerm, ClarityPath, ContactState
+  data/margoData.ts                ALL copy and content lives here
+  index.css                        theme: fonts, champagne/ivory utilities, gold gradients
   components/
-    Header.tsx  Footer.tsx  TrustBar.tsx  Logo.tsx
-    survey/                  SurveyForm, AdvisorCard, MilestoneNav, ui primitives
-    console/                 AdvisorConsole (Google sign-in + lead table)
+    Navbar.tsx                     sticky nav with anchor links
+    HeroSection.tsx                headline, pillars, philosophy card
+    ServicesSection.tsx            filterable service cards
+    WhyMargoSection.tsx            comparison table + jargon translator
+    ClarityInteractiveSection.tsx  scenario picker → guidance + prefilled outreach
+    AboutSection.tsx               brand story
+    ContactSection.tsx             contact cards + message composer
+    Footer.tsx                     nav, contact, disclaimer
+    GetStartedModal.tsx            intro modal
 ```
 
-**All data access goes through `LeadStore`** (`src/lib/leadStore.ts`). Swapping Firestore for an API, a Google Sheet, or Formspree means writing one new adapter and changing the last line of that file — no component touches the network directly.
+**To change wording, rates, services or scenarios, edit [src/data/margoData.ts](src/data/margoData.ts)** — the components render from it. Its five exports are `MARGO_CONTACT`, `SERVICES`, `WHY_MARGO_COMPARISON`, `JARGON_TRANSLATIONS` and `CLARITY_PATHS`.
 
-## Wiring up Firestore
+The brand palette is inline Tailwind arbitrary values rather than theme tokens, matching how the source was written:
 
-1. Create a Firebase project and a **Firestore** database.
-2. Enable **Google** as a sign-in provider under Authentication.
-3. `cp .env.example .env.local` and fill in the config from Project Settings.
-4. Set `VITE_ADVISOR_EMAIL` and change the matching address in `firestore.rules`.
-5. Deploy the rules: `firebase deploy --only firestore:rules`.
-
-The `VITE_FIREBASE_*` values are public — they ship in the bundle, as in every Firebase web app. Security comes from `firestore.rules`, not from hiding them.
-
-### What the rules enforce
-
-- **Anyone can create** a lead, but only a well-formed one: required fields present, lengths capped, email shaped like an email, and `status` forced to `New` so a submitter can't set their own triage state.
-- **Only the advisor can read**, matched on a verified Google account email.
-- **Updates are limited** to `status`, `isDeleted` and `advisorNotes` — the advisor triages, but can't rewrite what a client submitted.
-- **No delete rule at all.** The console soft-deletes via `isDeleted`, so submissions stay auditable.
-
-Set `VITE_RECAPTCHA_SITE_KEY` to turn on App Check, which rejects writes that don't come from your deployed origin. Recommended before you share the form publicly — an open `create` rule is otherwise a spam target.
+| Colour | Use |
+|---|---|
+| `#FDFBF7` | page background (ivory) |
+| `#FBF8F2` / `#FAF5EA` | cards, champagne panels |
+| `#121824` / `#0F141C` | ink, dark sections, footer |
+| `#C5A059` / `#E2D1A8` / `#B89343` | gold accents |
+| `#25D366` | WhatsApp green |
 
 ## Deploying to GitHub Pages
 
-Push to `main`. [.github/workflows/deploy.yml](.github/workflows/deploy.yml) builds and publishes.
+Push to `main`. [.github/workflows/deploy.yml](.github/workflows/deploy.yml) lints, typechecks, builds and publishes.
 
-One-time setup:
+One-time setup: **Settings → Pages → Source: GitHub Actions**. That's it — there are no secrets or environment variables to configure.
 
-1. **Settings → Pages → Source: GitHub Actions**.
-2. Add your `VITE_*` values under **Settings → Secrets and variables → Actions → Variables**. Skip this and the site deploys in local mode — the UI works, but nothing persists.
-3. In Firebase, add `<user>.github.io` to **Authentication → Settings → Authorized domains**, or Google sign-in will be rejected.
+`VITE_BASE` is set automatically to `/<repo>/` so assets resolve under the Pages sub-path. Delete that line from the workflow if you attach a custom domain or use a `<user>.github.io` repo.
 
-`VITE_BASE` is set automatically to `/<repo>/`. Drop it from the workflow if you attach a custom domain.
+## Contact flow
 
-## Survey-only mode
+There is no form submission anywhere — deliberately, per the site's own copy ("No forms to submit"). Every call to action builds a **prefilled `wa.me` or `mailto:` link** from the visitor's selections. That's why the site needs no backend, and it's what makes static hosting viable.
 
-Any of these render the enquiry form with no navigation, for sharing a client-facing link:
+## Notes on the AI Studio export
 
-```
-?survey=only   ?mode=client   ?view=survey   /portal   /survey   #survey=only
-```
-
-## Fidelity
-
-The UI was matched against the original deployment by automated pixel diff at 1440×2700 — **80 differing pixels out of 3,888,000 (0.002%)**, all font antialiasing. Header, hero, sidebar, all three form sections, trust bar and footer align exactly.
-
-## Notes on what changed from the original
-
-- **Auth.** The original gated the Advisor Desk behind a shared passcode, sent as a URL query parameter (`/api/leads?passcode=...`) with the hint printed next to the input. Query strings land in server logs, browser history and referrer headers, and this guards client PII. Replaced with Google sign-in restricted to one address.
-- **Backend.** The original ran an Express-style API on Cloud Run. Firestore's browser SDK removes the server entirely, which is what makes static hosting possible.
-- **Dead weight.** The original bundled the Firebase SDK without using it, and shipped a "Google Sheets Synchronizer" that simulated a sync rather than performing one. Neither is carried over.
+- **Unused dependencies removed.** The export listed `@google/genai`, `motion`, `express`, `dotenv`, `tsx`, `autoprefixer`, `esbuild` and `@types/express`. None are imported anywhere in `src/`; only `react`, `react-dom` and `lucide-react` are actually used.
+- **No Gemini integration exists.** `metadata.json` declares `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` and the export shipped an `.env.example` with `GEMINI_API_KEY`, but there is no `@google/genai` import, no `process.env` read and no `fetch` in the source. The "interactive" sections serve pre-authored content from `margoData.ts`. The env file was removed as misleading.
+- **`strict` TypeScript enabled**, along with `noUnusedLocals` / `noUnusedParameters`. This surfaced 16 unused imports, which were removed. There were no actual type errors.
+- The previous contents of this repo — an unrelated Margo Advisory client-enquiry portal — are preserved in git history at commit `39e16c6`.
