@@ -199,8 +199,8 @@ export const WhyMargoSection: React.FC = () => {
 
               {/* Jargon vs Plain English */}
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-red-50/50 border border-red-200/50 text-xs text-red-900/80 space-y-1">
-                  <span className="font-bold text-[10px] uppercase tracking-wider text-red-700 block">
+                <div className="p-4 rounded-xl bg-[#FDFBF7] border border-[#8C7A6B]/15 text-xs text-[#121824]/70 space-y-1">
+                  <span className="font-bold text-[10px] uppercase tracking-wider text-[#8C7A6B] block">
                     How Banks & Industry Express It (Dense Jargon)
                   </span>
                   <p className="italic">{activeJargon.jargonDefinition}</p>
