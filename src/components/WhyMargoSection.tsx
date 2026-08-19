@@ -168,26 +168,26 @@ export const WhyMargoSection: React.FC = () => {
                   aria-pressed={activeJargon.term === item.term}
                   className={`relative w-full text-left p-4 pl-5 rounded-xl border transition-all text-xs font-medium flex items-center justify-between cursor-pointer overflow-hidden ${
                     activeJargon.term === item.term
-                      ? 'bg-[#E2D1A8] text-[#121824] border-[#C5A059] shadow-sm'
+                      ? 'bg-[#121824] text-[#FAF5EA] border-[#C5A059] shadow-sm'
                       : 'bg-[#FBF8F2] text-[#121824]/80 hover:bg-[#FAF5EA] border-[#C5A059]/20'
                   }`}
                 >
                   {/* Gold marker: reads as a selection cue rather than a colour slab */}
                   <span
-                    className={`absolute left-0 inset-y-0 w-1 bg-[#8C6F32] transition-transform origin-left ${
+                    className={`absolute left-0 inset-y-0 w-1 bg-[#C5A059] transition-transform origin-left ${
                       activeJargon.term === item.term ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
                   <div className="space-y-0.5">
                     <p className="font-serif text-sm">{item.term}</p>
                     <p className={`text-[10px] font-semibold uppercase tracking-widest ${
-                      activeJargon.term === item.term ? 'text-[#8C6F32]' : 'text-[#8C7A6B]'
+                      activeJargon.term === item.term ? 'text-[#C5A059]' : 'text-[#8C7A6B]'
                     }`}>
                       {item.category}
                     </p>
                   </div>
                   <ArrowRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                    activeJargon.term === item.term ? 'text-[#8C6F32] translate-x-0.5' : 'text-[#8C7A6B] opacity-50'
+                    activeJargon.term === item.term ? 'text-[#C5A059] translate-x-0.5' : 'text-[#8C7A6B] opacity-50'
                   }`} />
                 </button>
               ))}
@@ -223,11 +223,11 @@ export const WhyMargoSection: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#121824] space-y-1.5">
-                  <span className={`${MICRO_LABEL} text-[#C5A059] block`}>
+                <div className="p-4 rounded-xl bg-[#E2D1A8] border border-[#C5A059]/60 space-y-1.5">
+                  <span className={`${MICRO_LABEL} text-[#8C6F32] block`}>
                     Why This Matters To You
                   </span>
-                  <p className="text-xs leading-relaxed text-[#FAF5EA]/80">
+                  <p className="text-xs leading-relaxed text-[#121824]/70">
                     {activeJargon.whyItMatters}
                   </p>
                 </div>
