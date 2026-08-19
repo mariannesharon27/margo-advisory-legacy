@@ -51,7 +51,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({ isOpen, onClos
 
         {/* Modal Header */}
         <div className="space-y-2 pr-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF5EA] border border-[#C5A059]/30 text-[10px] font-bold uppercase tracking-wider text-[#B89343]">
+          <div className="text-[10px] font-semibold uppercase tracking-widest inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF5EA] border border-[#C5A059]/30 text-[#B89343]">
             <Sparkles className="w-3 h-3" />
             <span>Margo Advisory</span>
           </div>
@@ -65,7 +65,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({ isOpen, onClos
 
         {/* Topic Picker */}
         <div className="space-y-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C7A6B] block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B] block">
             What is your primary area of interest?
           </span>
           <div className="grid grid-cols-2 gap-2">

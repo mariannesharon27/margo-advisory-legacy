@@ -70,7 +70,7 @@ export const ContactSection: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center border border-[#25D366]/30">
                   <MessageCircle className="w-6 h-6" />
                 </div>
-                <span className="text-xs font-bold text-[#25D366] uppercase tracking-wider bg-[#25D366]/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#25D366] bg-[#25D366]/10 px-3 py-1 rounded-full">
                   Instant Response
                 </span>
               </div>
@@ -100,7 +100,7 @@ export const ContactSection: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-[#FAF5EA] text-[#B89343] flex items-center justify-center border border-[#C5A059]/30">
                   <Phone className="w-6 h-6" />
                 </div>
-                <span className="text-xs font-bold text-[#B89343] uppercase tracking-wider bg-[#FAF5EA] px-3 py-1 rounded-full border border-[#C5A059]/30">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#B89343] bg-[#FAF5EA] px-3 py-1 rounded-full border border-[#C5A059]/30">
                   Click to Call
                 </span>
               </div>
@@ -130,7 +130,7 @@ export const ContactSection: React.FC = () => {
                 <div className="w-12 h-12 rounded-2xl bg-[#FAF5EA] text-[#B89343] flex items-center justify-center border border-[#C5A059]/30">
                   <Mail className="w-6 h-6" />
                 </div>
-                <span className="text-xs font-bold text-[#8C7A6B] uppercase tracking-wider bg-[#FAF5EA] px-3 py-1 rounded-full border border-[#C5A059]/20">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B] bg-[#FAF5EA] px-3 py-1 rounded-full border border-[#C5A059]/20">
                   Email Us
                 </span>
               </div>
@@ -156,7 +156,7 @@ export const ContactSection: React.FC = () => {
           {/* Quick Message Builder */}
           <div className="lg:col-span-7 bg-[#FBF8F2] p-6 sm:p-7 rounded-3xl border border-[#C5A059]/35 shadow-lg space-y-4">
             <div className="space-y-2 border-b border-[#C5A059]/20 pb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#B89343]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#B89343]">
                 Custom Inquiry Helper
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#121824]">
@@ -169,7 +169,7 @@ export const ContactSection: React.FC = () => {
 
             {/* Service Selection */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#121824] block">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[#121824] block">
                 What topic would you like to discuss?
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -192,7 +192,7 @@ export const ContactSection: React.FC = () => {
 
             {/* Name Input */}
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#121824] block">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[#121824] block">
                 Your Name (Optional)
               </label>
               <input
@@ -206,7 +206,7 @@ export const ContactSection: React.FC = () => {
 
             {/* Optional Note */}
             <div className="space-y-1">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#121824] block">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[#121824] block">
                 Brief Note or Specific Question (Optional)
               </label>
               <textarea
@@ -224,7 +224,7 @@ export const ContactSection: React.FC = () => {
                 href={getCustomWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-1/2 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] py-2.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/40 flex items-center justify-center gap-2 transition-colors"
+                className="text-xs font-semibold uppercase tracking-wider w-full sm:w-1/2 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] py-2.5 px-5 rounded-full border border-[#C5A059]/40 flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" />
                 <span>Send via WhatsApp</span>
@@ -232,7 +232,7 @@ export const ContactSection: React.FC = () => {
 
               <a
                 href={getCustomEmailUrl()}
-                className="w-full sm:w-1/2 bg-[#FAF5EA] hover:bg-[#EFE8DA] text-[#121824] py-2.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/30 flex items-center justify-center gap-2 transition-colors"
+                className="text-xs font-semibold uppercase tracking-wider w-full sm:w-1/2 bg-[#FAF5EA] hover:bg-[#EFE8DA] text-[#121824] py-2.5 px-5 rounded-full border border-[#C5A059]/30 flex items-center justify-center gap-2 transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#B89343]" />
                 <span>Send via Email</span>

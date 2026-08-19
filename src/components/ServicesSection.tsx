@@ -46,7 +46,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
         
         {/* Section Header */}
         <div className="space-y-3 mb-4 pb-3 border-b border-[#C5A059]/20">
-          <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343]">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] block text-[#B89343]">
             Services & Expertise
           </span>
           {/* Sized to sit on a single line from `sm` up; wraps naturally on narrow screens. */}
@@ -116,7 +116,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
         {/* Bottom Banner inside Services */}
         <div className="mt-8 bg-[#E2D1A8] text-[#121824] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/60 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#8C6F32]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#8C6F32]">
               Unsure where to start?
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal">
@@ -128,7 +128,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
           </div>
           <button
             onClick={onOpenGetStarted}
-            className="bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+            className="text-xs font-semibold uppercase tracking-wider bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full transition-colors shrink-0 cursor-pointer"
           >
             Schedule a Conversation
           </button>
@@ -175,7 +175,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
 
             {/* Overview */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#121824]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#121824]">
                 The Margo Approach
               </h4>
               <p className="text-sm text-[#121824]/80 leading-relaxed">
@@ -185,7 +185,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
 
             {/* Key Deliverables */}
             <div className="space-y-3 bg-[#FBF8F2] p-5 rounded-2xl border border-[#C5A059]/20">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#121824]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#121824]">
                 What We Help You Clarify:
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -202,7 +202,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-[#B89343]" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#121824]">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#121824]">
                   Questions We Often Solve Together:
                 </h4>
               </div>
@@ -226,7 +226,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
                   setSelectedService(null);
                   onOpenGetStarted();
                 }}
-                className="w-full sm:w-auto bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/40 transition-colors"
+                className="text-xs font-semibold uppercase tracking-wider w-full sm:w-auto bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full border border-[#C5A059]/40 transition-colors"
               >
                 Discuss {selectedService.title}
               </button>

@@ -14,7 +14,7 @@ export const AboutSection: React.FC = () => {
           
           {/* Editorial Text Content */}
           <div className="lg:col-span-7 space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B89343] bg-[#FDFBF7] px-3.5 py-1.5 rounded-full border border-[#C5A059]/30">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343] bg-[#FDFBF7] px-3.5 py-1.5 rounded-full border border-[#C5A059]/30">
               About Margo Advisory
             </span>
 
@@ -38,7 +38,7 @@ export const AboutSection: React.FC = () => {
             {/* Core Values / Promise Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
               <div className="bg-[#FDFBF7] p-5 rounded-2xl border border-[#C5A059]/25 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B89343]">
+                <div className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2 text-[#B89343]">
                   <Heart className="w-4 h-4" />
                   <span>Human-Centered</span>
                 </div>
@@ -48,7 +48,7 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <div className="bg-[#FDFBF7] p-5 rounded-2xl border border-[#C5A059]/25 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#B89343]">
+                <div className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2 text-[#B89343]">
                   <ShieldCheck className="w-4 h-4" />
                   <span>Unbiased Guidance</span>
                 </div>
@@ -78,7 +78,7 @@ export const AboutSection: React.FC = () => {
 
               <div className="space-y-4 text-xs text-[#FAF5EA]/80 leading-relaxed">
                 <div className="p-4 rounded-xl bg-[#1A2233] border border-[#C5A059]/20 space-y-1">
-                  <span className="text-[#C5A059] font-semibold uppercase tracking-wider block">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A059] block">
                     Our Commitment
                   </span>
                   <p>
@@ -87,7 +87,7 @@ export const AboutSection: React.FC = () => {
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#1A2233] border border-[#C5A059]/20 space-y-1">
-                  <span className="text-[#C5A059] font-semibold uppercase tracking-wider block">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A059] block">
                     Our Promise
                   </span>
                   <p>
@@ -97,7 +97,7 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <div className="pt-3 border-t border-[#C5A059]/30 flex items-center justify-between text-xs">
-                <span className="text-[#8C7A6B] uppercase tracking-widest font-semibold">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-[#8C7A6B]">
                   Margo Advisory
                 </span>
                 <span className="text-[#C5A059] font-serif italic">

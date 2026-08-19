@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { WHY_MARGO_COMPARISON, JARGON_TRANSLATIONS } from '../data/margoData';
 import { JargonTerm } from '../types';
 import { Shield, BookOpen, UserCheck, HeartHandshake, ArrowRight, Sparkles, MessageSquare } from 'lucide-react';
-import { SECTION_HEADING, SECTION_LEAD } from '../typography';
+import { MICRO_LABEL, SECTION_HEADING, SECTION_LEAD } from '../typography';
 
 export const WhyMargoSection: React.FC = () => {
   const [activeJargon, setActiveJargon] = useState<JargonTerm>(JARGON_TRANSLATIONS[0]);
@@ -33,7 +33,7 @@ export const WhyMargoSection: React.FC = () => {
             <h3 className="font-serif text-2xl sm:text-3xl text-[#121824]">
               A different kind of conversation about money
             </h3>
-            <p className="text-xs uppercase tracking-wider text-[#8C7A6B] mt-1 font-semibold">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B] mt-1">
               Comparing conventional financial sales with the Margo experience
             </p>
           </div>
@@ -57,7 +57,7 @@ export const WhyMargoSection: React.FC = () => {
               <div className="space-y-4">
                 {WHY_MARGO_COMPARISON.map((item, i) => (
                   <div key={i} className="p-4 rounded-xl bg-[#FDFBF7] border border-[#8C7A6B]/15 space-y-1">
-                    <p className="text-xs font-bold text-[#8C7A6B] uppercase tracking-wider">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B]">
                       {item.topic}
                     </p>
                     <p className="text-xs text-[#121824]/70 leading-relaxed">
@@ -85,7 +85,7 @@ export const WhyMargoSection: React.FC = () => {
               <div className="space-y-4">
                 {WHY_MARGO_COMPARISON.map((item, i) => (
                   <div key={i} className="p-4 rounded-xl bg-[#1A2233] border border-[#C5A059]/25 space-y-1">
-                    <p className="text-xs font-bold text-[#C5A059] uppercase tracking-wider">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#C5A059]">
                       {item.topic}
                     </p>
                     <p className="text-xs text-[#FAF5EA]/90 leading-relaxed font-normal">
@@ -144,7 +144,7 @@ export const WhyMargoSection: React.FC = () => {
         <div className="bg-[#FDFBF7] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/35 shadow-sm space-y-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#C5A059]/20">
             <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B89343] mb-1">
+              <div className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2 text-[#B89343] mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Interactive Clarity Tool</span>
               </div>
@@ -161,7 +161,7 @@ export const WhyMargoSection: React.FC = () => {
             
             {/* Term Selector List */}
             <div className="lg:col-span-5 space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C7A6B] block mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B] block mb-2">
                 Select a concept:
               </span>
               {JARGON_TRANSLATIONS.map((item) => (
@@ -176,7 +176,7 @@ export const WhyMargoSection: React.FC = () => {
                 >
                   <div className="space-y-0.5">
                     <p className="font-serif text-sm">{item.term}</p>
-                    <p className="text-[10px] opacity-70 uppercase tracking-wider">{item.category}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest opacity-70">{item.category}</p>
                   </div>
                   <ArrowRight className={`w-3.5 h-3.5 ${activeJargon.term === item.term ? 'text-[#C5A059]' : 'opacity-40'}`} />
                 </button>
@@ -186,38 +186,38 @@ export const WhyMargoSection: React.FC = () => {
             {/* Translation Output Card */}
             <div className="lg:col-span-7 bg-[#FBF8F2] p-5 sm:p-6 rounded-2xl border border-[#C5A059]/30 space-y-4">
               <div className="space-y-1">
-                <span className="text-[10px] uppercase tracking-widest font-bold text-[#8C7A6B]">
-                  Selected Term
-                </span>
+                <span className={`${MICRO_LABEL} text-[#8C7A6B]`}>Selected Term</span>
                 <h4 className="font-serif text-2xl text-[#121824]">
                   {activeJargon.term}
                 </h4>
               </div>
 
               {/* Jargon vs Plain English */}
-              <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-[#FDFBF7] border border-[#8C7A6B]/15 text-xs text-[#121824]/70 space-y-1">
-                  <span className="font-bold text-[10px] uppercase tracking-wider text-[#8C7A6B] block">
-                    How Banks & Industry Express It (Dense Jargon)
+              <div className="space-y-3">
+                <div className="p-4 rounded-xl bg-[#FDFBF7] border border-[#8C7A6B]/15 space-y-1.5">
+                  <span className={`${MICRO_LABEL} text-[#8C7A6B] block`}>
+                    How Banks &amp; Industry Express It (Dense Jargon)
                   </span>
-                  <p className="italic">{activeJargon.jargonDefinition}</p>
+                  <p className="text-xs leading-relaxed italic text-[#121824]/70">
+                    {activeJargon.jargonDefinition}
+                  </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/40 text-xs text-[#121824] space-y-2">
-                  <div className="flex items-center gap-1.5 text-[#B89343] font-bold text-[10px] uppercase tracking-wider">
+                <div className="p-4 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/40 space-y-1.5">
+                  <div className={`${MICRO_LABEL} text-[#B89343] flex items-center gap-1.5`}>
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>How Margo Explains It Simply</span>
                   </div>
-                  <p className="text-sm font-medium leading-relaxed text-[#121824]">
+                  <p className="text-xs leading-relaxed text-[#121824]">
                     {activeJargon.margoTranslation}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#121824] text-[#FAF5EA] text-xs space-y-1">
-                  <span className="text-[#C5A059] font-bold text-[10px] uppercase tracking-wider block">
+                <div className="p-4 rounded-xl bg-[#121824] space-y-1.5">
+                  <span className={`${MICRO_LABEL} text-[#C5A059] block`}>
                     Why This Matters To You
                   </span>
-                  <p className="text-[#FAF5EA]/80 leading-relaxed">
+                  <p className="text-xs leading-relaxed text-[#FAF5EA]/80">
                     {activeJargon.whyItMatters}
                   </p>
                 </div>

@@ -16,3 +16,7 @@ export const SECTION_HEADING =
 /** Intro paragraph under a section heading. */
 export const SECTION_LEAD =
   'text-sm sm:text-base text-[#121824]/70 leading-relaxed';
+
+/** Small uppercase eyebrow/label used on cards, panels and section kickers. */
+export const MICRO_LABEL =
+  'text-[10px] font-semibold uppercase tracking-widest';

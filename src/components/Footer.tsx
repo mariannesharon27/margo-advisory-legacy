@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Navigation */}
           <div className="lg:col-span-3 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#C5A059] block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A059] block">
               Navigation
             </span>
             <ul className="space-y-2.5 text-xs">
@@ -77,7 +77,7 @@ export const Footer: React.FC = () => {
 
           {/* Direct Contact Summary */}
           <div className="lg:col-span-4 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#C5A059] block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A059] block">
               Direct Contact
             </span>
             

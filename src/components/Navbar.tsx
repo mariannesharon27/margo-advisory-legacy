@@ -116,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenGetStarted }) => {
                 setMobileMenuOpen(false);
                 onOpenGetStarted();
               }}
-              className="w-full bg-[#121824] text-[#FDFBF7] py-3 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/40 flex items-center justify-center gap-2"
+              className="text-xs font-semibold uppercase tracking-wider w-full bg-[#121824] text-[#FDFBF7] py-3 rounded-full border border-[#C5A059]/40 flex items-center justify-center gap-2"
             >
               <span>Get Started</span>
               <ArrowUpRight className="w-4 h-4 text-[#C5A059]" />

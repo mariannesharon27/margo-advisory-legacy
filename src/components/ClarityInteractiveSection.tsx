@@ -79,7 +79,7 @@ export const ClarityInteractiveSection: React.FC = () => {
                 }`}
               >
                 <div className="space-y-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider ${isSelected ? 'text-[#C5A059]' : 'text-[#8C7A6B]'}`}>
+                  <span className={`text-[10px] font-semibold uppercase tracking-widest ${isSelected ? 'text-[#C5A059]' : 'text-[#8C7A6B]'}`}>
                     Scenario 0{idx + 1}
                   </span>
                   <p className="text-xs font-serif font-medium leading-snug">
@@ -104,7 +104,7 @@ export const ClarityInteractiveSection: React.FC = () => {
         >
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-3 border-b border-[#C5A059]/20">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#B89343] bg-[#FAF5EA] px-2.5 py-1 rounded border border-[#C5A059]/30">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#B89343] bg-[#FAF5EA] px-2.5 py-1 rounded border border-[#C5A059]/30">
                 Selected Question
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#121824]">
@@ -127,7 +127,7 @@ export const ClarityInteractiveSection: React.FC = () => {
           {/* Perspective & Steps */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-6 space-y-4">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#B89343]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#B89343]">
                 The Margo Perspective
               </h4>
               <p className="text-base text-[#121824]/85 leading-relaxed font-serif italic bg-[#FDFBF7] p-5 rounded-2xl border border-[#C5A059]/20">
@@ -135,7 +135,7 @@ export const ClarityInteractiveSection: React.FC = () => {
               </p>
 
               <div className="pt-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#121824] block mb-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#121824] block mb-2">
                   Relevant Services
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -149,7 +149,7 @@ export const ClarityInteractiveSection: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6 space-y-4">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#121824]">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#121824]">
                 Practical First Steps
               </h4>
               <div className="space-y-3">
