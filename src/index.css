@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import 'tailwindcss';
+
+/*
+ * Tailwind v4 is CSS-first: the theme lives here, not in tailwind.config.js.
+ * The original overrode Tailwind's `slate` and `blue` scales wholesale with a
+ * warm cream/brown palette, so `text-slate-500` renders as warm taupe and
+ * `bg-blue-50` as cream. Kept as-is so every utility class ports over verbatim.
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Brand */
+  --color-lic-blue: #3b1f0a;
+  --color-lic-gold: #c9a46e;
+  --color-lic-dark: #2d251e;
+
+  /* Warm neutral ramp (overrides Tailwind `slate`) */
+  --color-slate-50: #fdfbf7;
+  --color-slate-100: #faf3eb;
+  --color-slate-200: #eedecf;
+  --color-slate-300: #e0cca9;
+  --color-slate-400: #a18e77;
+  --color-slate-500: #7a6a58;
+  --color-slate-600: #615243;
+  --color-slate-700: #493c2f;
+  --color-slate-800: #2d251e;
+  --color-slate-900: #1b1612;
+
+  /* Warm accent ramp (overrides Tailwind `blue`) */
+  --color-blue-50: #faf6f0;
+  --color-blue-100: #f4eae0;
+  --color-blue-200: #eedecf;
+  --color-blue-600: #b08d5b;
+  --color-blue-800: #552d0f;
+  --color-blue-900: #2d1607;
+}
+
+/* The app shell paints its own background (#fdf6ef); this just avoids a
+   white flash behind it before React mounts. */
+html {
+  background-color: #fdf6ef;
+}
+
+.glass-panel {
+  background: #ffffffd9;
+  border: 1px solid #0a3d8014;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out both;
+}
+
+/* Nudge the native date-picker indicator into the brand colour */
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
+input[type='date']::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}

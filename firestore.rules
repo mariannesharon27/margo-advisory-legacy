@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /leads/{leadId} {
+
+      // Anyone may submit an enquiry, but only a well-formed one. Without
+      // these checks an open `create` rule is an open door for junk writes.
+      allow create: if isValidLead(request.resource.data);
+
+      // Only the advisor can read, amend or archive. Note there is no
+      // `allow delete` — the console soft-deletes via the isDeleted flag,
+      // so submissions stay auditable.
+      allow read: if isAdvisor();
+      allow update: if isAdvisor() && onlyAdvisorFieldsChanged();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+
+  function isAdvisor() {
+    return request.auth != null
+      && request.auth.token.email_verified == true
+      && request.auth.token.email == 'margoadvisory@gmail.com';
+  }
+
+  function isValidLead(d) {
+    return d.keys().hasAll(['fullName', 'phone', 'email', 'dob', 'margoHelp', 'status'])
+      && d.fullName is string && d.fullName.size() > 0 && d.fullName.size() <= 120
+      && d.phone is string && d.phone.size() >= 10 && d.phone.size() <= 20
+      && d.email is string && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') && d.email.size() <= 200
+      && d.dob is string && d.dob.size() <= 20
+      && d.margoHelp is list && d.margoHelp.size() > 0 && d.margoHelp.size() <= 20
+      && d.additionalNotes is string && d.additionalNotes.size() <= 2000
+      && d.salaryRange is string && d.salaryRange.size() <= 60
+      && d.investmentMode is string && d.investmentMode.size() <= 60
+      && d.investmentBudget is list && d.investmentBudget.size() <= 20
+      // A submitter cannot pre-set their own triage state.
+      && d.status == 'New'
+      && d.isDeleted == false;
+  }
+
+  // The advisor triages; they do not rewrite what the client submitted.
+  function onlyAdvisorFieldsChanged() {
+    return request.resource.data.diff(resource.data)
+      .affectedKeys()
+      .hasOnly(['status', 'isDeleted', 'advisorNotes']);
+  }
+}
