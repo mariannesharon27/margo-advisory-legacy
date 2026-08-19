@@ -1,7 +1,18 @@
 import React, { useState } from 'react';
 import { SERVICES } from '../data/margoData';
 import { ServiceItem } from '../types';
-import { Compass, Layers, ShieldCheck, HeartPulse, FileText, Sparkles, X, HelpCircle, CheckCircle2, ChevronRight } from 'lucide-react';
+import {
+  Compass,
+  Layers,
+  ShieldCheck,
+  HeartPulse,
+  FileText,
+  Sparkles,
+  X,
+  HelpCircle,
+  CheckCircle2,
+} from 'lucide-react';
+import { SECTION_HEADING } from '../typography';
 
 interface ServicesSectionProps {
   onOpenGetStarted: () => void;
@@ -34,19 +45,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5 pb-8 border-b border-[#C5A059]/20">
-          <div className="space-y-4 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343]">
-              Services & Expertise
-            </span>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#121824] leading-tight font-normal">
-              Clear, practical advice across <br className="hidden sm:inline" />
-              <span className="italic text-[#B89343]">every aspect of your money.</span>
-            </h2>
-          </div>
-          <p className="text-base text-[#121824]/70 max-w-md font-normal leading-relaxed">
-            We don't push financial products or generic plans. Each service is designed to help you understand your options and make informed, confident choices.
-          </p>
+        <div className="space-y-3 mb-4 pb-3 border-b border-[#C5A059]/20">
+          <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343]">
+            Services & Expertise
+          </span>
+          {/* Sized to sit on a single line from `sm` up; wraps naturally on narrow screens. */}
+          <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
+            Clear, practical advice across{' '}
+            <span className="italic text-[#B89343]">every aspect of your money.</span>
+          </h2>
         </div>
 
         {/* Category Filters */}
@@ -74,65 +81,54 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
               <div
                 key={service.id}
                 onClick={() => setSelectedService(service)}
-                className={`group relative bg-[#FBF8F2] hover:bg-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/25 hover:border-[#C5A059] transition-all duration-300 cursor-pointer flex flex-col justify-between hover:shadow-lg hover:shadow-[#121824]/5 ${
+                className={`group relative bg-[#FBF8F2] hover:bg-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/25 hover:border-[#C5A059] transition-all duration-300 cursor-pointer flex flex-col hover:shadow-lg hover:shadow-[#121824]/5 ${
                   isFeatured ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
-                <div>
-                  {/* Top Header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FAF5EA] border border-[#C5A059]/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      {getIcon(service.iconName)}
-                    </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-widest text-[#8C7A6B] bg-[#FDFBF7] px-3 py-1 rounded-full border border-[#C5A059]/20">
-                      {service.category}
-                    </span>
-                  </div>
-
-                  {/* Title & Subtitle */}
-                  <h3 className="font-serif text-2xl text-[#121824] font-medium mb-2 group-hover:text-[#B89343] transition-colors">
+                {/* Header: title and icon on one centred row, category on its own row below */}
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <h3 className="font-serif text-2xl text-[#121824] font-medium leading-tight group-hover:text-[#B89343] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-xs font-medium text-[#8C7A6B] mb-4 italic">
-                    {service.subtitle}
-                  </p>
-
-                  {/* Description */}
-                  <p className="text-sm text-[#121824]/75 leading-relaxed mb-6">
-                    {service.tagline}
-                  </p>
-                </div>
-
-                {/* Card Footer Link */}
-                <div className="pt-4 border-t border-[#C5A059]/20 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#121824] group-hover:text-[#B89343] transition-colors">
-                    Read Approach
-                  </span>
-                  <div className="w-8 h-8 rounded-full bg-[#121824] text-[#FAF5EA] flex items-center justify-center group-hover:bg-[#B89343] transition-colors">
-                    <ChevronRight className="w-4 h-4" />
+                  <div className="w-10 h-10 rounded-2xl bg-[#FAF5EA] border border-[#C5A059]/30 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    {getIcon(service.iconName)}
                   </div>
                 </div>
+
+                <div className="mb-3">
+                  <span className="text-[9px] font-semibold uppercase tracking-widest text-[#8C7A6B] bg-[#FDFBF7] px-2.5 py-0.5 rounded-full border border-[#C5A059]/20">
+                    {service.category}
+                  </span>
+                </div>
+
+                <p className="text-xs font-medium text-[#8C7A6B] mb-2 italic">
+                  {service.subtitle}
+                </p>
+
+                <p className="text-sm text-[#121824]/75 leading-relaxed">
+                  {service.tagline}
+                </p>
               </div>
             );
           })}
         </div>
 
         {/* Bottom Banner inside Services */}
-        <div className="mt-8 bg-[#121824] text-[#FAF5EA] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/40 flex flex-col md:flex-row items-center justify-between gap-5">
+        <div className="mt-8 bg-[#E2D1A8] text-[#121824] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/60 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A059]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#8C6F32]">
               Unsure where to start?
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal">
               We look at your complete financial picture together.
             </h3>
-            <p className="text-sm text-[#FAF5EA]/70 max-w-xl">
+            <p className="text-sm text-[#121824]/70 max-w-xl">
               No pressure, no product selling. Just an open conversation to understand what you need.
             </p>
           </div>
           <button
             onClick={onOpenGetStarted}
-            className="bg-[#C5A059] hover:bg-[#B89343] text-[#121824] px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+            className="bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
           >
             Schedule a Conversation
           </button>
@@ -156,20 +152,23 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
               <X className="w-5 h-5" />
             </button>
 
-            {/* Modal Header */}
-            <div className="space-y-3 pr-10">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/30 flex items-center justify-center">
+            {/* Modal Header — mirrors the service card header */}
+            <div className="space-y-2 pr-12">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-serif text-3xl text-[#121824] font-medium leading-tight">
+                  {selectedService.title}
+                </h3>
+                <div className="w-10 h-10 rounded-2xl bg-[#FAF5EA] border border-[#C5A059]/30 flex items-center justify-center shrink-0">
                   {getIcon(selectedService.iconName)}
                 </div>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#B89343]">
+              </div>
+
+              <div>
+                <span className="text-[9px] font-semibold uppercase tracking-widest text-[#8C7A6B] bg-[#FBF8F2] px-2.5 py-0.5 rounded-full border border-[#C5A059]/20">
                   {selectedService.category}
                 </span>
               </div>
-              <h3 className="font-serif text-3xl text-[#121824] font-normal">
-                {selectedService.title}
-              </h3>
-              <p className="text-sm italic font-serif text-[#8C7A6B]">
+              <p className="text-xs font-medium text-[#8C7A6B] italic">
                 {selectedService.subtitle}
               </p>
             </div>
@@ -221,13 +220,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
             </div>
 
             {/* Action */}
-            <div className="pt-4 border-t border-[#C5A059]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="pt-3 border-t border-[#C5A059]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => {
                   setSelectedService(null);
                   onOpenGetStarted();
                 }}
-                className="w-full sm:w-auto bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/40 transition-colors"
+                className="w-full sm:w-auto bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/40 transition-colors"
               >
                 Discuss {selectedService.title}
               </button>

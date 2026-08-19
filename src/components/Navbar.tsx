@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, MessageCircle, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Phone, Menu, X, ArrowUpRight } from 'lucide-react';
 import { MARGO_CONTACT } from '../data/margoData';
 
 interface NavbarProps {
@@ -66,17 +66,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenGetStarted }) => {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-4">
-            <a
-              href={MARGO_CONTACT.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#121824] hover:text-[#B89343] px-3 py-2 rounded-full border border-[#C5A059]/30 hover:border-[#C5A059] transition-all bg-[#FAF5EA]/50"
-              title="Chat with Margo on WhatsApp"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-              <span>WhatsApp</span>
-            </a>
-
             <button
               onClick={onOpenGetStarted}
               className="bg-[#121824] hover:bg-[#1A2233] text-[#FDFBF7] hover:text-[#FAF5EA] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 shadow-sm hover:shadow border border-[#C5A059]/30 hover:border-[#C5A059] flex items-center gap-2 group cursor-pointer"
@@ -88,15 +77,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenGetStarted }) => {
 
           {/* Mobile menu button */}
           <div className="flex md:hidden items-center gap-2">
-            <a
-              href={MARGO_CONTACT.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full border border-[#C5A059]/30 text-[#121824]"
-              aria-label="WhatsApp"
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-            </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-[#121824] hover:bg-[#FAF5EA] transition-colors"
@@ -110,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenGetStarted }) => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FDFBF7] border-b border-[#C5A059]/30 px-4 pt-4 pb-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="md:hidden bg-[#FDFBF7] border-b border-[#C5A059]/30 px-4 pt-3 pb-4 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
           <nav className="flex flex-col space-y-3">
             {navLinks.map((link) => (
               <a

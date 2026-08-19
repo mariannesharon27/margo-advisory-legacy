@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MARGO_CONTACT } from '../data/margoData';
 import { Phone, Mail, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { SECTION_HEADING } from '../typography';
 
 export const ContactSection: React.FC = () => {
   const [selectedService, setSelectedService] = useState('General Advisory');
@@ -44,8 +45,8 @@ export const ContactSection: React.FC = () => {
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343] bg-[#FAF5EA] px-3.5 py-1.5 rounded-full border border-[#C5A059]/30">
             Contact Margo Advisory
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl text-[#121824] font-normal leading-tight">
-            Start a conversation <br />
+          <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
+            Start a conversation{' '}
             <span className="italic text-[#B89343]">about your money.</span>
           </h2>
           <p className="text-base text-[#121824]/75">
@@ -154,7 +155,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Quick Message Builder */}
           <div className="lg:col-span-7 bg-[#FBF8F2] p-6 sm:p-7 rounded-3xl border border-[#C5A059]/35 shadow-lg space-y-4">
-            <div className="space-y-2 border-b border-[#C5A059]/20 pb-4">
+            <div className="space-y-2 border-b border-[#C5A059]/20 pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-[#B89343]">
                 Custom Inquiry Helper
               </span>
@@ -218,12 +219,12 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-4 border-t border-[#C5A059]/20 flex flex-col sm:flex-row items-center gap-3">
+            <div className="pt-3 border-t border-[#C5A059]/20 flex flex-col sm:flex-row items-center gap-3">
               <a
                 href={getCustomWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-1/2 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] py-3.5 px-6 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/40 flex items-center justify-center gap-2 transition-colors"
+                className="w-full sm:w-1/2 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] py-2.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/40 flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" />
                 <span>Send via WhatsApp</span>
@@ -231,7 +232,7 @@ export const ContactSection: React.FC = () => {
 
               <a
                 href={getCustomEmailUrl()}
-                className="w-full sm:w-1/2 bg-[#FAF5EA] hover:bg-[#EFE8DA] text-[#121824] py-3.5 px-6 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/30 flex items-center justify-center gap-2 transition-colors"
+                className="w-full sm:w-1/2 bg-[#FAF5EA] hover:bg-[#EFE8DA] text-[#121824] py-2.5 px-5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#C5A059]/30 flex items-center justify-center gap-2 transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#B89343]" />
                 <span>Send via Email</span>
@@ -240,16 +241,6 @@ export const ContactSection: React.FC = () => {
 
           </div>
 
-        </div>
-
-        {/* Closing Warm Banner */}
-        <div className="mt-8 text-center space-y-4 max-w-2xl mx-auto p-6 rounded-3xl bg-[#FAF5EA] border border-[#C5A059]/30">
-          <h3 className="font-serif text-2xl text-[#121824]">
-            No pressure. Just clarity.
-          </h3>
-          <p className="text-xs text-[#121824]/75 leading-relaxed">
-            Reach out to Margo Advisory whenever you are ready. We look forward to helping you make your financial decisions clearer.
-          </p>
         </div>
 
       </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Heart, ShieldCheck } from 'lucide-react';
+import { SECTION_HEADING } from '../typography';
 
 export const AboutSection: React.FC = () => {
   return (
@@ -17,8 +18,8 @@ export const AboutSection: React.FC = () => {
               About Margo Advisory
             </span>
 
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#121824] leading-tight font-normal">
-              Financial advice shouldn't make people feel <br className="hidden sm:inline" />
+            <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
+              Financial advice shouldn't make people feel{' '}
               <span className="italic text-[#B89343]">confused or intimidated.</span>
             </h2>
 
@@ -95,7 +96,7 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#C5A059]/30 flex items-center justify-between text-xs">
+              <div className="pt-3 border-t border-[#C5A059]/30 flex items-center justify-between text-xs">
                 <span className="text-[#8C7A6B] uppercase tracking-widest font-semibold">
                   Margo Advisory
                 </span>

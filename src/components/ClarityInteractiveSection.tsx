@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { CLARITY_PATHS, MARGO_CONTACT } from '../data/margoData';
 import { ClarityPath } from '../types';
 import { ArrowRight, MessageCircle, Mail, Copy, Check } from 'lucide-react';
+import { SECTION_HEADING } from '../typography';
 
 export const ClarityInteractiveSection: React.FC = () => {
   const [selectedPath, setSelectedPath] = useState<ClarityPath>(CLARITY_PATHS[0]);
@@ -55,7 +56,7 @@ export const ClarityInteractiveSection: React.FC = () => {
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343] bg-[#FAF5EA] px-3.5 py-1.5 rounded-full border border-[#C5A059]/30">
             Self-Reflection & Guidance
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl text-[#121824] font-normal leading-tight">
+          <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
             What's on your mind <span className="italic text-[#B89343]">today?</span>
           </h2>
           <p className="text-sm sm:text-base text-[#121824]/75">
@@ -85,7 +86,7 @@ export const ClarityInteractiveSection: React.FC = () => {
                     “{path.question}”
                   </p>
                 </div>
-                <div className="flex items-center justify-between text-[11px] font-semibold pt-2.5 border-t border-current/10 w-full active:opacity-80">
+                <div className="flex items-center justify-between text-[11px] font-semibold pt-3 border-t border-current/10 w-full active:opacity-80">
                   <span className={isSelected ? 'text-[#C5A059]' : 'text-[#8C7A6B]'}>
                     View Guidance
                   </span>
@@ -101,7 +102,7 @@ export const ClarityInteractiveSection: React.FC = () => {
           ref={guidanceRef}
           className="bg-[#FBF8F2] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/35 space-y-4 relative overflow-hidden transition-all duration-300 scroll-mt-24"
         >
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 border-b border-[#C5A059]/20">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-3 border-b border-[#C5A059]/20">
             <div className="space-y-2 max-w-2xl">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#B89343] bg-[#FAF5EA] px-2.5 py-1 rounded border border-[#C5A059]/30">
                 Selected Question
@@ -165,7 +166,7 @@ export const ClarityInteractiveSection: React.FC = () => {
           </div>
 
           {/* Immediate Action Buttons */}
-          <div className="pt-6 border-t border-[#C5A059]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-3 border-t border-[#C5A059]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-[#8C7A6B] font-medium">
               Want to talk through this exact scenario with Margo?
             </p>

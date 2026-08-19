@@ -8,13 +8,13 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#121824] text-[#FAF5EA] pt-12 pb-8 border-t border-[#C5A059]/30 relative overflow-hidden">
+    <footer className="bg-[#121824] text-[#FAF5EA] pt-8 pb-6 border-t border-[#C5A059]/30 relative overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-[#C5A059]/20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-5 border-b border-[#C5A059]/20">
           
           {/* Brand Info */}
           <div className="lg:col-span-5 space-y-4">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { WHY_MARGO_COMPARISON, JARGON_TRANSLATIONS } from '../data/margoData';
 import { JargonTerm } from '../types';
 import { Shield, BookOpen, UserCheck, HeartHandshake, ArrowRight, Sparkles, MessageSquare } from 'lucide-react';
+import { SECTION_HEADING } from '../typography';
 
 export const WhyMargoSection: React.FC = () => {
   const [activeJargon, setActiveJargon] = useState<JargonTerm>(JARGON_TRANSLATIONS[0]);
@@ -16,13 +17,9 @@ export const WhyMargoSection: React.FC = () => {
         
         {/* Philosophy Core Banner */}
         <div className="text-center space-y-4 max-w-3xl mx-auto mb-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B89343] bg-[#FDFBF7] px-4 py-1.5 rounded-full border border-[#C5A059]/30">
-            The Margo Philosophy
-          </span>
-
-          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-[#121824] font-normal leading-tight">
-            Understand first. <br />
-            <span className="italic text-[#B89343] font-light">Decide second.</span>
+          <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
+            Understand first.{' '}
+            <span className="italic text-[#B89343]">Decide second.</span>
           </h2>
 
           <p className="text-base sm:text-lg text-[#121824]/80 leading-relaxed font-normal">
@@ -45,7 +42,7 @@ export const WhyMargoSection: React.FC = () => {
             
             {/* Traditional Pitch Card */}
             <div className="bg-[#FBF8F2] p-6 rounded-3xl border border-[#8C7A6B]/20 space-y-4 relative opacity-90">
-              <div className="flex items-center gap-3 pb-4 border-b border-[#8C7A6B]/20">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#8C7A6B]/20">
                 <div className="w-8 h-8 rounded-full bg-[#121824]/10 text-[#121824] flex items-center justify-center font-bold text-xs">
                   ✕
                 </div>
@@ -73,7 +70,7 @@ export const WhyMargoSection: React.FC = () => {
 
             {/* The Margo Conversation Card */}
             <div className="bg-[#121824] text-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/50 space-y-4 relative shadow-xl shadow-[#121824]/10">
-              <div className="flex items-center gap-3 pb-4 border-b border-[#C5A059]/30">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#C5A059]/30">
                 <div className="w-8 h-8 rounded-full bg-[#C5A059] text-[#121824] flex items-center justify-center font-bold text-xs">
                   ✓
                 </div>
@@ -145,7 +142,7 @@ export const WhyMargoSection: React.FC = () => {
 
         {/* Interactive Feature: Financial Jargon Translator */}
         <div className="bg-[#FDFBF7] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/35 shadow-sm space-y-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#C5A059]/20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#C5A059]/20">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B89343] mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
