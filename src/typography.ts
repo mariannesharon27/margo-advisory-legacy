@@ -12,3 +12,7 @@ export const HERO_HEADING =
 
 export const SECTION_HEADING =
   'text-[clamp(1.2rem,6.5vw,2.15rem)] sm:text-[2.25rem] xl:text-[2.9rem]';
+
+/** Intro paragraph under a section heading. */
+export const SECTION_LEAD =
+  'text-sm sm:text-base text-[#121824]/70 leading-relaxed';

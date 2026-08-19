@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { CLARITY_PATHS, MARGO_CONTACT } from '../data/margoData';
 import { ClarityPath } from '../types';
 import { ArrowRight, MessageCircle, Mail, Copy, Check } from 'lucide-react';
-import { SECTION_HEADING } from '../typography';
+import { SECTION_HEADING, SECTION_LEAD } from '../typography';
 
 export const ClarityInteractiveSection: React.FC = () => {
   const [selectedPath, setSelectedPath] = useState<ClarityPath>(CLARITY_PATHS[0]);
@@ -59,7 +59,7 @@ export const ClarityInteractiveSection: React.FC = () => {
           <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
             What's on your mind <span className="italic text-[#B89343]">today?</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#121824]/75">
+          <p className={SECTION_LEAD}>
             Select the situation closest to where you are right now to see how Margo breaks it down step-by-step.
           </p>
         </div>

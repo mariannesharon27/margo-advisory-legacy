@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MARGO_CONTACT } from '../data/margoData';
 import { Phone, Mail, MessageCircle, ArrowUpRight } from 'lucide-react';
-import { SECTION_HEADING } from '../typography';
+import { SECTION_HEADING, SECTION_LEAD } from '../typography';
 
 export const ContactSection: React.FC = () => {
   const [selectedService, setSelectedService] = useState('General Advisory');
@@ -49,7 +49,7 @@ export const ContactSection: React.FC = () => {
             Start a conversation{' '}
             <span className="italic text-[#B89343]">about your money.</span>
           </h2>
-          <p className="text-base text-[#121824]/75">
+          <p className={SECTION_LEAD}>
             No forms to submit, no waiting for automated tickets. Reach out directly via phone, WhatsApp, or email.
           </p>
         </div>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { WHY_MARGO_COMPARISON, JARGON_TRANSLATIONS } from '../data/margoData';
 import { JargonTerm } from '../types';
 import { Shield, BookOpen, UserCheck, HeartHandshake, ArrowRight, Sparkles, MessageSquare } from 'lucide-react';
-import { SECTION_HEADING } from '../typography';
+import { SECTION_HEADING, SECTION_LEAD } from '../typography';
 
 export const WhyMargoSection: React.FC = () => {
   const [activeJargon, setActiveJargon] = useState<JargonTerm>(JARGON_TRANSLATIONS[0]);
@@ -22,7 +22,7 @@ export const WhyMargoSection: React.FC = () => {
             <span className="italic text-[#B89343]">Decide second.</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-[#121824]/80 leading-relaxed font-normal">
+          <p className={SECTION_LEAD}>
             We sit on your side of the table. Before discussing any financial product, policy, or investment, our priority is making sure you feel 100% clear about why it exists and how it serves your personal goals.
           </p>
         </div>
