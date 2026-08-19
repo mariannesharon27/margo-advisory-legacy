@@ -29,3 +29,6 @@ dist-ssr
 
 # Local archives
 *.zip
+
+# dev.sh runtime state
+.dev/

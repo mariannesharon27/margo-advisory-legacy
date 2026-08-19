@@ -20,12 +20,30 @@ Fonts are Cormorant Garamond (display) and Plus Jakarta Sans (body), loaded from
 
 ```bash
 npm install
+./dev.sh          # start (safe to re-run any time)
+```
+
+`./dev.sh` runs a detached supervisor that keeps Vite alive and relaunches it if it crashes.
+
+| Command | |
+|---|---|
+| `./dev.sh` | start — no-op if already healthy |
+| `./dev.sh stop` | stop, cleanly (no orphan holding the port) |
+| `./dev.sh restart` | stop then start |
+| `./dev.sh status` | is it up? |
+| `./dev.sh logs` | follow the log |
+
+Override the port with `PORT=5174 ./dev.sh`. Runtime state lives in `.dev/` (gitignored).
+
+Or run Vite in the foreground yourself:
+
+```bash
 npm run dev
 ```
 
 | Command | |
 |---|---|
-| `npm run dev` | dev server with HMR |
+| `npm run dev` | dev server with HMR, foreground |
 | `npm run build` | typecheck, then production build to `dist/` |
 | `npm run preview` | serve the built output |
 | `npm run typecheck` | `tsc --noEmit` |
