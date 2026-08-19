@@ -179,7 +179,7 @@ export const WhyMargoSection: React.FC = () => {
                     }`}
                   />
                   <div className="space-y-0.5">
-                    <p className="font-serif text-sm">{item.term}</p>
+                    <p className="font-serif text-[0.92rem] font-semibold">{item.term}</p>
                     <p className={`text-[10px] font-semibold uppercase tracking-widest ${
                       activeJargon.term === item.term ? 'text-[#C5A059]' : 'text-[#8C7A6B]'
                     }`}>
