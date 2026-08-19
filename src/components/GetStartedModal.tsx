@@ -37,7 +37,7 @@ export const GetStartedModal: React.FC<GetStartedModalProps> = ({ isOpen, onClos
       onClick={onClose}
     >
       <div
-        className="bg-[#FDFBF7] max-w-lg w-full rounded-3xl border border-[#C5A059]/40 p-6 sm:p-8 relative shadow-2xl space-y-6"
+        className="bg-[#FDFBF7] max-w-lg w-full rounded-3xl border border-[#C5A059]/40 p-5 sm:p-6 relative shadow-2xl space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}

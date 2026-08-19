@@ -8,16 +8,16 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenGetStarted }) => {
   return (
-    <section className="relative pt-32 pb-20 md:pt-44 md:pb-32 bg-editorial-grain overflow-hidden">
+    <section className="relative pt-20 pb-12 md:pt-28 md:pb-20 bg-editorial-grain overflow-hidden">
       {/* Decorative ambient gradients */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-[#FAF5EA] via-[#F5EEDC] to-transparent rounded-full blur-3xl opacity-60 pointer-events-none" />
       <div className="absolute top-12 right-10 w-72 h-72 bg-[#C5A059]/10 rounded-full blur-2xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           
           {/* Main Hero Copy */}
-          <div className="lg:col-span-7 space-y-8 text-left">
+          <div className="lg:col-span-7 space-y-4 text-left">
             
             {/* Tag / Eyebrow */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF5EA] border border-[#C5A059]/30 text-[#8C7A6B]">
@@ -77,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenGetStarted }) =>
 
           {/* Hero Visual Card / Editorial Feature */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none bg-[#FBF8F2] p-8 sm:p-10 rounded-3xl border border-[#C5A059]/30 shadow-xl shadow-[#121824]/5 space-y-6">
+            <div className="relative mx-auto max-w-md lg:max-w-none bg-[#FBF8F2] p-6 sm:p-7 rounded-3xl border border-[#C5A059]/30 shadow-xl shadow-[#121824]/5 space-y-4">
               
               {/* Header inside card */}
               <div className="flex items-center justify-between pb-4 border-b border-[#C5A059]/20">

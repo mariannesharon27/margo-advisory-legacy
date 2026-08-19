@@ -36,11 +36,11 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#FDFBF7] relative">
+    <section id="contact" className="py-12 bg-[#FDFBF7] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center space-y-4 max-w-2xl mx-auto mb-16">
+        <div className="text-center space-y-4 max-w-2xl mx-auto mb-8">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343] bg-[#FAF5EA] px-3.5 py-1.5 rounded-full border border-[#C5A059]/30">
             Contact Margo Advisory
           </span>
@@ -53,17 +53,17 @@ export const ContactSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Direct Contact Cards */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-4">
             
             {/* WhatsApp Card */}
             <a
               href={MARGO_CONTACT.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-[#FBF8F2] hover:bg-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/30 hover:border-[#C5A059] transition-all duration-300 block space-y-4 shadow-sm"
+              className="group bg-[#FBF8F2] hover:bg-[#FAF5EA] p-5 rounded-3xl border border-[#C5A059]/30 hover:border-[#C5A059] transition-all duration-300 block space-y-4 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center border border-[#25D366]/30">
@@ -93,7 +93,7 @@ export const ContactSection: React.FC = () => {
             {/* Phone Card */}
             <a
               href={`tel:${MARGO_CONTACT.phone}`}
-              className="group bg-[#FBF8F2] hover:bg-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/30 hover:border-[#C5A059] transition-all duration-300 block space-y-4 shadow-sm"
+              className="group bg-[#FBF8F2] hover:bg-[#FAF5EA] p-5 rounded-3xl border border-[#C5A059]/30 hover:border-[#C5A059] transition-all duration-300 block space-y-4 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-[#FAF5EA] text-[#B89343] flex items-center justify-center border border-[#C5A059]/30">
@@ -123,7 +123,7 @@ export const ContactSection: React.FC = () => {
             {/* Email Card */}
             <a
               href={`mailto:${MARGO_CONTACT.email}`}
-              className="group bg-[#FBF8F2] hover:bg-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/30 hover:border-[#C5A059] transition-all duration-300 block space-y-4 shadow-sm"
+              className="group bg-[#FBF8F2] hover:bg-[#FAF5EA] p-5 rounded-3xl border border-[#C5A059]/30 hover:border-[#C5A059] transition-all duration-300 block space-y-4 shadow-sm"
             >
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-[#FAF5EA] text-[#B89343] flex items-center justify-center border border-[#C5A059]/30">
@@ -153,7 +153,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Quick Message Builder */}
-          <div className="lg:col-span-7 bg-[#FBF8F2] p-8 sm:p-10 rounded-3xl border border-[#C5A059]/35 shadow-lg space-y-6">
+          <div className="lg:col-span-7 bg-[#FBF8F2] p-6 sm:p-7 rounded-3xl border border-[#C5A059]/35 shadow-lg space-y-4">
             <div className="space-y-2 border-b border-[#C5A059]/20 pb-4">
               <span className="text-xs font-bold uppercase tracking-wider text-[#B89343]">
                 Custom Inquiry Helper
@@ -243,7 +243,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Closing Warm Banner */}
-        <div className="mt-20 text-center space-y-4 max-w-2xl mx-auto p-8 rounded-3xl bg-[#FAF5EA] border border-[#C5A059]/30">
+        <div className="mt-8 text-center space-y-4 max-w-2xl mx-auto p-6 rounded-3xl bg-[#FAF5EA] border border-[#C5A059]/30">
           <h3 className="font-serif text-2xl text-[#121824]">
             No pressure. Just clarity.
           </h3>

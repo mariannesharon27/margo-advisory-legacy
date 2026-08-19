@@ -7,7 +7,7 @@ export const WhyMargoSection: React.FC = () => {
   const [activeJargon, setActiveJargon] = useState<JargonTerm>(JARGON_TRANSLATIONS[0]);
 
   return (
-    <section id="why-margo" className="py-24 bg-[#FAF5EA] relative overflow-hidden">
+    <section id="why-margo" className="py-12 bg-[#FAF5EA] relative overflow-hidden">
       {/* Background accents */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#121824]/5 rounded-full blur-2xl pointer-events-none" />
@@ -15,7 +15,7 @@ export const WhyMargoSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Philosophy Core Banner */}
-        <div className="text-center space-y-6 max-w-3xl mx-auto mb-20">
+        <div className="text-center space-y-4 max-w-3xl mx-auto mb-8">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B89343] bg-[#FDFBF7] px-4 py-1.5 rounded-full border border-[#C5A059]/30">
             The Margo Philosophy
           </span>
@@ -31,8 +31,8 @@ export const WhyMargoSection: React.FC = () => {
         </div>
 
         {/* Side-by-Side Experience Comparison */}
-        <div className="mb-24">
-          <div className="text-center mb-10">
+        <div className="mb-10">
+          <div className="text-center mb-7">
             <h3 className="font-serif text-2xl sm:text-3xl text-[#121824]">
               A different kind of conversation about money
             </h3>
@@ -41,10 +41,10 @@ export const WhyMargoSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             
             {/* Traditional Pitch Card */}
-            <div className="bg-[#FBF8F2] p-8 rounded-3xl border border-[#8C7A6B]/20 space-y-6 relative opacity-90">
+            <div className="bg-[#FBF8F2] p-6 rounded-3xl border border-[#8C7A6B]/20 space-y-4 relative opacity-90">
               <div className="flex items-center gap-3 pb-4 border-b border-[#8C7A6B]/20">
                 <div className="w-8 h-8 rounded-full bg-[#121824]/10 text-[#121824] flex items-center justify-center font-bold text-xs">
                   ✕
@@ -72,7 +72,7 @@ export const WhyMargoSection: React.FC = () => {
             </div>
 
             {/* The Margo Conversation Card */}
-            <div className="bg-[#121824] text-[#FAF5EA] p-8 rounded-3xl border border-[#C5A059]/50 space-y-6 relative shadow-xl shadow-[#121824]/10">
+            <div className="bg-[#121824] text-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/50 space-y-4 relative shadow-xl shadow-[#121824]/10">
               <div className="flex items-center gap-3 pb-4 border-b border-[#C5A059]/30">
                 <div className="w-8 h-8 rounded-full bg-[#C5A059] text-[#121824] flex items-center justify-center font-bold text-xs">
                   ✓
@@ -103,7 +103,7 @@ export const WhyMargoSection: React.FC = () => {
         </div>
 
         {/* 4 Core Principles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           {[
             {
               title: 'Client-Side Representation',
@@ -128,7 +128,7 @@ export const WhyMargoSection: React.FC = () => {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-[#FDFBF7] p-6 rounded-2xl border border-[#C5A059]/30 space-y-3 hover:border-[#C5A059] transition-colors"
+              className="bg-[#FDFBF7] p-5 rounded-2xl border border-[#C5A059]/30 space-y-3 hover:border-[#C5A059] transition-colors"
             >
               <div className="w-10 h-10 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/30 flex items-center justify-center text-[#B89343]">
                 <item.icon className="w-5 h-5" />
@@ -144,7 +144,7 @@ export const WhyMargoSection: React.FC = () => {
         </div>
 
         {/* Interactive Feature: Financial Jargon Translator */}
-        <div className="bg-[#FDFBF7] p-8 sm:p-12 rounded-3xl border border-[#C5A059]/35 shadow-sm space-y-8">
+        <div className="bg-[#FDFBF7] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/35 shadow-sm space-y-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#C5A059]/20">
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B89343] mb-1">
@@ -160,7 +160,7 @@ export const WhyMargoSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             
             {/* Term Selector List */}
             <div className="lg:col-span-5 space-y-2">
@@ -187,7 +187,7 @@ export const WhyMargoSection: React.FC = () => {
             </div>
 
             {/* Translation Output Card */}
-            <div className="lg:col-span-7 bg-[#FBF8F2] p-6 sm:p-8 rounded-2xl border border-[#C5A059]/30 space-y-6">
+            <div className="lg:col-span-7 bg-[#FBF8F2] p-5 sm:p-6 rounded-2xl border border-[#C5A059]/30 space-y-4">
               <div className="space-y-1">
                 <span className="text-[10px] uppercase tracking-widest font-bold text-[#8C7A6B]">
                   Selected Term

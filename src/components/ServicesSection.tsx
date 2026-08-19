@@ -30,11 +30,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
   };
 
   return (
-    <section id="services" className="py-24 bg-[#FDFBF7] relative">
+    <section id="services" className="py-12 bg-[#FDFBF7] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8 pb-8 border-b border-[#C5A059]/20">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5 pb-8 border-b border-[#C5A059]/20">
           <div className="space-y-4 max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343]">
               Services & Expertise
@@ -50,7 +50,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap gap-2 mb-12">
+        <div className="flex flex-wrap gap-2 mb-6">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -67,14 +67,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
         </div>
 
         {/* Editorial Asymmetric Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredServices.map((service, idx) => {
             const isFeatured = idx === 0 || idx === 5;
             return (
               <div
                 key={service.id}
                 onClick={() => setSelectedService(service)}
-                className={`group relative bg-[#FBF8F2] hover:bg-[#FAF5EA] p-8 rounded-3xl border border-[#C5A059]/25 hover:border-[#C5A059] transition-all duration-300 cursor-pointer flex flex-col justify-between hover:shadow-lg hover:shadow-[#121824]/5 ${
+                className={`group relative bg-[#FBF8F2] hover:bg-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/25 hover:border-[#C5A059] transition-all duration-300 cursor-pointer flex flex-col justify-between hover:shadow-lg hover:shadow-[#121824]/5 ${
                   isFeatured ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
@@ -118,7 +118,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
         </div>
 
         {/* Bottom Banner inside Services */}
-        <div className="mt-16 bg-[#121824] text-[#FAF5EA] p-8 sm:p-12 rounded-3xl border border-[#C5A059]/40 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="mt-8 bg-[#121824] text-[#FAF5EA] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/40 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="space-y-2 text-center md:text-left">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A059]">
               Unsure where to start?
@@ -144,7 +144,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
       {selectedService && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121824]/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div
-            className="bg-[#FDFBF7] max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-3xl border border-[#C5A059]/40 p-6 sm:p-10 relative shadow-2xl space-y-8"
+            className="bg-[#FDFBF7] max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-3xl border border-[#C5A059]/40 p-5 sm:p-7 relative shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}

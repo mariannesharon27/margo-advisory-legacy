@@ -47,11 +47,11 @@ export const ClarityInteractiveSection: React.FC = () => {
   };
 
   return (
-    <section id="clarity-guide" className="py-24 bg-[#FDFBF7] relative">
+    <section id="clarity-guide" className="py-12 bg-[#FDFBF7] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto mb-16">
+        <div className="text-center space-y-4 max-w-3xl mx-auto mb-8">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B89343] bg-[#FAF5EA] px-3.5 py-1.5 rounded-full border border-[#C5A059]/30">
             Self-Reflection & Guidance
           </span>
@@ -64,7 +64,7 @@ export const ClarityInteractiveSection: React.FC = () => {
         </div>
 
         {/* Path Selector Tabs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {CLARITY_PATHS.map((path, idx) => {
             const isSelected = selectedPath.id === path.id;
             return (
@@ -99,9 +99,9 @@ export const ClarityInteractiveSection: React.FC = () => {
         {/* Active Guidance Breakdown Box */}
         <div
           ref={guidanceRef}
-          className="bg-[#FBF8F2] p-8 sm:p-12 rounded-3xl border border-[#C5A059]/35 space-y-8 relative overflow-hidden transition-all duration-300 scroll-mt-24"
+          className="bg-[#FBF8F2] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/35 space-y-4 relative overflow-hidden transition-all duration-300 scroll-mt-24"
         >
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-[#C5A059]/20">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 border-b border-[#C5A059]/20">
             <div className="space-y-2 max-w-2xl">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#B89343] bg-[#FAF5EA] px-2.5 py-1 rounded border border-[#C5A059]/30">
                 Selected Question
@@ -124,12 +124,12 @@ export const ClarityInteractiveSection: React.FC = () => {
           </div>
 
           {/* Perspective & Steps */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-6 space-y-4">
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#B89343]">
                 The Margo Perspective
               </h4>
-              <p className="text-base text-[#121824]/85 leading-relaxed font-serif italic bg-[#FDFBF7] p-6 rounded-2xl border border-[#C5A059]/20">
+              <p className="text-base text-[#121824]/85 leading-relaxed font-serif italic bg-[#FDFBF7] p-5 rounded-2xl border border-[#C5A059]/20">
                 “{selectedPath.margoPerspective}”
               </p>
 

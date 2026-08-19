@@ -3,16 +3,16 @@ import { Heart, ShieldCheck } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-24 bg-[#FAF5EA] relative overflow-hidden">
+    <section id="about" className="py-12 bg-[#FAF5EA] relative overflow-hidden">
       {/* Subtle graphic background element */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
           {/* Editorial Text Content */}
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#B89343] bg-[#FDFBF7] px-3.5 py-1.5 rounded-full border border-[#C5A059]/30">
               About Margo Advisory
             </span>
@@ -22,7 +22,7 @@ export const AboutSection: React.FC = () => {
               <span className="italic text-[#B89343]">confused or intimidated.</span>
             </h2>
 
-            <div className="space-y-5 text-base sm:text-lg text-[#121824]/80 leading-relaxed font-normal">
+            <div className="space-y-4 text-base sm:text-lg text-[#121824]/80 leading-relaxed font-normal">
               <p>
                 Margo was founded on a straightforward realization: most people don't avoid managing their finances because they don't care — they avoid it because conventional financial conversations feel opaque, overwhelming, and transactional.
               </p>
@@ -61,7 +61,7 @@ export const AboutSection: React.FC = () => {
 
           {/* Visual Editorial Poster Card */}
           <div className="lg:col-span-5">
-            <div className="bg-[#121824] text-[#FAF5EA] p-8 sm:p-10 rounded-3xl border border-[#C5A059]/40 shadow-2xl space-y-8 relative overflow-hidden">
+            <div className="bg-[#121824] text-[#FAF5EA] p-6 sm:p-7 rounded-3xl border border-[#C5A059]/40 shadow-2xl space-y-4 relative overflow-hidden">
               
               {/* Subtle gold watermark emblem */}
               <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-[#C5A059]/10 blur-xl pointer-events-none" />
