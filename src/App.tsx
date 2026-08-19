@@ -13,15 +13,23 @@ import { MessageCircle } from 'lucide-react';
 
 export default function App() {
   const [isGetStartedOpen, setIsGetStartedOpen] = useState(false);
+  // True while the hero CTA is on screen; the navbar CTA hides in that window.
+  const [heroCtaVisible, setHeroCtaVisible] = useState(true);
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-[#121824] flex flex-col font-sans selection:bg-[#E2D1A8] selection:text-[#0F141C]">
       {/* Sticky Header */}
-      <Navbar onOpenGetStarted={() => setIsGetStartedOpen(true)} />
+      <Navbar
+        onOpenGetStarted={() => setIsGetStartedOpen(true)}
+        showGetStarted={!heroCtaVisible}
+      />
 
       {/* Main Content Sections */}
       <main className="flex-grow">
-        <HeroSection onOpenGetStarted={() => setIsGetStartedOpen(true)} />
+        <HeroSection
+          onOpenGetStarted={() => setIsGetStartedOpen(true)}
+          onCtaVisibilityChange={setHeroCtaVisible}
+        />
         <ServicesSection onOpenGetStarted={() => setIsGetStartedOpen(true)} />
         <WhyMargoSection />
         <ClarityInteractiveSection />

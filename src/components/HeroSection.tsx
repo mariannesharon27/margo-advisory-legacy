@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { HERO_HEADING } from '../typography';
 
 interface HeroSectionProps {
   onOpenGetStarted: () => void;
+  /** Fires as the hero's Get Started button enters/leaves the viewport. */
+  onCtaVisibilityChange?: (visible: boolean) => void;
 }
 
 /*
@@ -32,7 +34,32 @@ const PROMISES = [
   'Investment strategies tailored to your milestones',
 ];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenGetStarted }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onOpenGetStarted,
+  onCtaVisibilityChange,
+}) => {
+  const ctaRef = useRef<HTMLButtonElement>(null);
+
+  // The navbar hides its own Get Started while this one is on screen, so that
+  // only one primary CTA is ever competing for attention.
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el || !onCtaVisibilityChange) return;
+
+    // No IntersectionObserver (very old browsers): leave the navbar CTA showing.
+    if (typeof IntersectionObserver === 'undefined') {
+      onCtaVisibilityChange(false);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => onCtaVisibilityChange(entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [onCtaVisibilityChange]);
+
   return (
     <section className="relative pt-20 pb-12 md:pt-28 md:pb-20 bg-editorial-grain overflow-hidden">
       {/* Decorative ambient gradients */}
@@ -68,6 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenGetStarted }) =>
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch gap-3 pt-1 w-full">
               <button
+                ref={ctaRef}
                 onClick={onOpenGetStarted}
                 className="flex-1 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-6 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 shadow-md hover:shadow-lg border border-[#C5A059]/40 flex items-center justify-center gap-3 group cursor-pointer"
               >

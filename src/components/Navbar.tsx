@@ -4,9 +4,11 @@ import { MARGO_CONTACT } from '../data/margoData';
 
 interface NavbarProps {
   onOpenGetStarted: () => void;
+  /** Hidden while the hero's own Get Started button is on screen. */
+  showGetStarted?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenGetStarted }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenGetStarted, showGetStarted = true }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -68,7 +70,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenGetStarted }) => {
           <div className="hidden md:flex items-center gap-4">
             <button
               onClick={onOpenGetStarted}
-              className="bg-[#121824] hover:bg-[#1A2233] text-[#FDFBF7] hover:text-[#FAF5EA] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 shadow-sm hover:shadow border border-[#C5A059]/30 hover:border-[#C5A059] flex items-center gap-2 group cursor-pointer"
+              aria-hidden={!showGetStarted}
+              tabIndex={showGetStarted ? 0 : -1}
+              className={`bg-[#121824] hover:bg-[#1A2233] text-[#FDFBF7] hover:text-[#FAF5EA] px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 shadow-sm hover:shadow border border-[#C5A059]/30 hover:border-[#C5A059] flex items-center gap-2 group cursor-pointer ${
+                showGetStarted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
+              }`}
             >
               <span>Get Started</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A059] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
