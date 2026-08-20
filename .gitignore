@@ -32,3 +32,6 @@ dist-ssr
 
 # dev.sh runtime state
 .dev/
+
+# Generated changelog (large, image-embedded)
+changelog.html
