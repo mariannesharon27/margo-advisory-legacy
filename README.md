@@ -98,4 +98,4 @@ There is no form submission anywhere — deliberately, per the site's own copy (
 - **Unused dependencies removed.** The export listed `@google/genai`, `motion`, `express`, `dotenv`, `tsx`, `autoprefixer`, `esbuild` and `@types/express`. None are imported anywhere in `src/`; only `react`, `react-dom` and `lucide-react` are actually used.
 - **No Gemini integration exists.** `metadata.json` declares `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` and the export shipped an `.env.example` with `GEMINI_API_KEY`, but there is no `@google/genai` import, no `process.env` read and no `fetch` in the source. The "interactive" sections serve pre-authored content from `margoData.ts`. The env file was removed as misleading.
 - **`strict` TypeScript enabled**, along with `noUnusedLocals` / `noUnusedParameters`. This surfaced 16 unused imports, which were removed. There were no actual type errors.
-- The previous contents of this repo — an unrelated Margo Advisory client-enquiry portal — are preserved in git history at commit `39e16c6`.
+- The previous contents of this repo — an unrelated Margo Advisory client-enquiry portal — are preserved in git history at commit `6b4b99a`.
