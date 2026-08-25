@@ -81,10 +81,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
     <section ref={sectionRef} id="contact" className="py-12 bg-[#FAF5EA] relative">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header — max-w-3xl matches the other centred sections, so the
-            heading holds one line instead of wrapping at max-w-2xl. */}
-        <div className="text-center space-y-4 mb-8">
-          <span className={`${MICRO_LABEL} text-[#B89343]`}>Contact Margo Advisory</span>
+        {/* Section Header — same pattern as Services: nav-matching label, then
+            the two-tone heading, left-aligned over a hairline. */}
+        <div className="space-y-3 mb-6 pb-3 border-b border-[#C5A059]/20">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] block text-[#B89343]">
+            Contact Us
+          </span>
           <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
             Start a conversation{' '}
             <span className="italic text-[#B89343]">about your money.</span>

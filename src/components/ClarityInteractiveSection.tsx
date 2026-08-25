@@ -53,7 +53,10 @@ export const ClarityInteractiveSection: React.FC<ClarityInteractiveSectionProps>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-6">
+        <div className="space-y-3 mb-6 pb-3 border-b border-[#C5A059]/20">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] block text-[#B89343]">
+            Clarity Guide
+          </span>
           <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
             What's on your mind <span className="italic text-[#B89343]">today?</span>
           </h2>

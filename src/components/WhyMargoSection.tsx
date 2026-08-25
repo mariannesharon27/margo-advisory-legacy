@@ -16,12 +16,14 @@ export const WhyMargoSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Philosophy Core Banner */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto mb-8">
+        <div className="space-y-3 mb-6 pb-3 border-b border-[#C5A059]/20">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] block text-[#B89343]">
+            Why Margo
+          </span>
           <h2 className={`font-serif ${SECTION_HEADING} text-[#121824] leading-[1.12]`}>
             Understand first.{' '}
             <span className="italic text-[#B89343]">Decide second.</span>
           </h2>
-
           <p className={SECTION_LEAD}>
             We sit on your side of the table. Before discussing any financial product, policy, or investment, our priority is making sure you feel 100% clear about why it exists and how it serves your personal goals.
           </p>
@@ -177,12 +179,9 @@ export const WhyMargoSection: React.FC = () => {
 
             {/* Translation Output Card */}
             <div className="lg:col-span-7 bg-[#FBF8F2] p-5 sm:p-6 rounded-2xl border border-[#C5A059]/30 space-y-4">
-              <div className="space-y-1">
-                <span className={`${MICRO_LABEL} text-[#8C7A6B]`}>Selected Term</span>
-                <h4 className="font-serif text-2xl text-[#121824]">
-                  {activeJargon.term}
-                </h4>
-              </div>
+              <h4 className="font-serif text-2xl text-[#121824]">
+                {activeJargon.term}
+              </h4>
 
               {/* Jargon vs Plain English */}
               <div className="space-y-3">
@@ -195,21 +194,21 @@ export const WhyMargoSection: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/40 space-y-1.5">
-                  <div className={`${MICRO_LABEL} text-[#B89343] flex items-center gap-1.5`}>
+                <div className="p-4 rounded-xl bg-[#1A2233] border border-[#C5A059]/25 space-y-1.5">
+                  <div className={`${MICRO_LABEL} text-[#C5A059] flex items-center gap-1.5`}>
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>How Margo Explains It Simply</span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[#121824]">
+                  <p className="text-sm leading-relaxed text-[#FAF5EA]/90">
                     {activeJargon.margoTranslation}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#E2D1A8] border border-[#C5A059]/60 space-y-1.5">
-                  <span className={`${MICRO_LABEL} text-[#8C6F32] block`}>
+                <div className="p-4 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/40 space-y-1.5">
+                  <span className={`${MICRO_LABEL} text-[#B89343] block`}>
                     Why This Matters To You
                   </span>
-                  <p className="text-sm leading-relaxed text-[#121824]/70">
+                  <p className="text-sm leading-relaxed text-[#121824]">
                     {activeJargon.whyItMatters}
                   </p>
                 </div>

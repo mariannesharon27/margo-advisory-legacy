@@ -28,7 +28,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onEnquire, showGetStarted = true
     { name: 'Services', href: `${BASE}#services` },
     { name: 'Why Margo', href: `${BASE}#why-margo` },
     { name: 'Clarity Guide', href: `${BASE}#clarity-guide` },
-    { name: 'Contact', href: `${BASE}#contact` },
   ];
 
   // A real href, so middle-click and "open in new tab" behave; the click
@@ -84,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onEnquire, showGetStarted = true
               onClick={() => onEnquire()}
               aria-hidden={!showGetStarted}
               tabIndex={showGetStarted ? 0 : -1}
-              className={`bg-[#121824] hover:bg-[#1A2233] text-[#FDFBF7] hover:text-[#FAF5EA] px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 shadow-sm hover:shadow border border-[#C5A059]/30 hover:border-[#C5A059] flex items-center gap-2 group cursor-pointer ${
+              className={`bg-[#121824] hover:bg-[#1A2233] text-[#FDFBF7] hover:text-[#FAF5EA] px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 shadow-sm hover:shadow border border-[#C5A059]/30 hover:border-[#C5A059] flex items-center gap-2 group cursor-pointer ${
                 showGetStarted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
               }`}
             >
@@ -95,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onEnquire, showGetStarted = true
               href={hrefFor('form')}
               onClick={go('form')}
               aria-current={route === 'form' ? 'page' : undefined}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 border flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 border flex items-center gap-2 cursor-pointer ${
                 route === 'form'
                   ? 'bg-[#E2D1A8] text-[#121824] border-[#C5A059]'
                   : 'bg-transparent text-[#121824] border-[#C5A059]/40 hover:border-[#C5A059] hover:bg-[#FAF5EA]'
