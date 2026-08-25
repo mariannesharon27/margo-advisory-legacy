@@ -1,6 +1,8 @@
 import { ServiceItem, JargonTerm, ClarityPath } from '../types';
 
 export const MARGO_CONTACT = {
+  advisor: 'Marianne Gomes',
+  licAgencyCode: '02788931',
   phone: '9930074680',
   formattedPhone: '+91 99300 74680',
   email: 'margoadvisory@gmail.com',
@@ -201,6 +203,7 @@ export const JARGON_TRANSLATIONS: JargonTerm[] = [
 export const CLARITY_PATHS: ClarityPath[] = [
   {
     id: 'path-1',
+    label: 'Starting to invest',
     question: 'I have savings in my bank account, but I don\'t know where to start investing.',
     margoPerspective: 'Starting is simpler than it seems. The first step isn\'t finding a "hot fund"—it\'s setting up a small emergency cushion, defining your horizon, and starting a comfortable monthly SIP.',
     actionSteps: [
@@ -212,6 +215,7 @@ export const CLARITY_PATHS: ClarityPath[] = [
   },
   {
     id: 'path-2',
+    label: 'Reviewing my cover',
     question: 'I already have insurance, but I\'m not sure if it\'s the right type or sufficient amount.',
     margoPerspective: 'Many people hold policies bought years ago without knowing what they actually cover. We audit your existing policies to see if your coverage truly matches your current life stage.',
     actionSteps: [
@@ -223,6 +227,7 @@ export const CLARITY_PATHS: ClarityPath[] = [
   },
   {
     id: 'path-3',
+    label: 'Tax planning',
     question: 'I want to optimize my income tax and stop March rush panic.',
     margoPerspective: 'Tax planning works best when integrated into your year-round cash flow, not as an impulsive last-minute investment in products you don\'t need.',
     actionSteps: [
@@ -234,6 +239,7 @@ export const CLARITY_PATHS: ClarityPath[] = [
   },
   {
     id: 'path-4',
+    label: 'A full review',
     question: 'I want a complete 360-degree review of my personal finances.',
     margoPerspective: 'We look at everything together—investments, insurances, emergency reserves, tax, and future goals—to build a single, calm roadmap.',
     actionSteps: [

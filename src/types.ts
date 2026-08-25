@@ -21,6 +21,9 @@ export interface JargonTerm {
 
 export interface ClarityPath {
   id: string;
+  /** Short topic for the tab. The full `question` is too long to read at tab
+      size, and repeating it there duplicates the panel heading. */
+  label: string;
   question: string;
   margoPerspective: string;
   actionSteps: string[];

@@ -3,8 +3,8 @@ import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { HERO_HEADING, HERO_LEAD } from '../typography';
 
 interface HeroSectionProps {
-  onOpenGetStarted: () => void;
-  /** Fires as the hero's Get Started button enters/leaves the viewport. */
+  onEnquire: (prefill?: { topic: string; message: string }) => void;
+  /** Fires as the hero's Contact Us button enters/leaves the viewport. */
   onCtaVisibilityChange?: (visible: boolean) => void;
 }
 
@@ -21,12 +21,6 @@ interface HeroSectionProps {
  */
 const MICRO = 'text-[10px] font-semibold uppercase tracking-widest';
 
-const PILLARS = [
-  { label: 'Pillar 1', value: 'Jargon-Free Advice' },
-  { label: 'Pillar 2', value: 'Your Side of Table' },
-  { label: 'Pillar 3', value: 'Holistic Guidance' },
-];
-
 const PROMISES = [
   'Clear answers to "Where is my money going?"',
   'Protection plans without hidden sub-limits',
@@ -35,12 +29,12 @@ const PROMISES = [
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  onOpenGetStarted,
+  onEnquire,
   onCtaVisibilityChange,
 }) => {
   const ctaRef = useRef<HTMLButtonElement>(null);
 
-  // The navbar hides its own Get Started while this one is on screen, so that
+  // The navbar hides its own Contact Us while this one is on screen, so that
   // only one primary CTA is ever competing for attention.
   useEffect(() => {
     const el = ctaRef.current;
@@ -77,29 +71,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="italic text-[#B89343]">made clearer.</span>
             </h1>
 
-            <p className={`${HERO_LEAD} text-[#121824]/70 max-w-2xl`}>
-              Margo helps you make thoughtful, informed decisions about protecting, investing, and
-              managing your money — with absolute clarity and zero sales pressure.
-            </p>
-
-            {/* Pillars — the proof, before the ask */}
-            <div className="pt-3 border-t border-[#C5A059]/20 grid grid-cols-3 gap-4">
-              {PILLARS.map((p) => (
-                <div key={p.label} className="space-y-1">
-                  <span className={`${MICRO} text-[#B89343] block`}>{p.label}</span>
-                  <p className="text-sm text-[#121824]/70 leading-snug">{p.value}</p>
-                </div>
-              ))}
+            <div className={`${HERO_LEAD} text-[#121824]/70 max-w-2xl space-y-3`}>
+              <p>
+                Margo was founded on a straightforward realization: most people don&rsquo;t avoid
+                managing their finances because they don&rsquo;t care — they avoid it because
+                conventional financial conversations feel opaque, overwhelming, and transactional.
+              </p>
+              <p>
+                Whether you are evaluating life insurance for your family, filing your tax returns,
+                or starting your first systematic investment plan, you deserve a calm advisor who
+                takes the time to explain options in plain English.
+              </p>
+              <p className="font-serif text-lg italic text-[#121824] border-l-2 border-[#C5A059] pl-4">
+                &ldquo;Margo exists to make conversations about money easier, clearer, and genuinely
+                personal.&rdquo;
+              </p>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch gap-3 pt-1 w-full">
               <button
                 ref={ctaRef}
-                onClick={onOpenGetStarted}
+                onClick={() => onEnquire()}
                 className="flex-1 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-6 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 shadow-md hover:shadow-lg border border-[#C5A059]/40 flex items-center justify-center gap-3 group cursor-pointer"
               >
-                <span>Get Started</span>
+                <span>Contact Us</span>
                 <ArrowUpRight className="w-4 h-4 text-[#B89343] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
@@ -116,30 +112,50 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Hero Visual Card / Editorial Feature */}
           <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none bg-[#FBF8F2] p-6 sm:p-7 rounded-3xl border border-[#C5A059]/30 shadow-xl shadow-[#121824]/5 space-y-4">
+            <div className="relative mx-auto max-w-md lg:max-w-none bg-[#121824] text-[#FAF5EA] p-6 sm:p-7 rounded-3xl border border-[#C5A059]/40 shadow-2xl space-y-4 overflow-hidden">
 
-              <div className="flex items-center justify-between pb-3 border-b border-[#C5A059]/20">
-                <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#C5A059]" />
-                  <span className={`${MICRO} text-[#8C7A6B]`}>The Margo Standard</span>
+              {/* Subtle gold watermark emblem */}
+              <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-[#C5A059]/10 blur-xl pointer-events-none" />
+
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-full bg-[#C5A059] text-[#121824] flex items-center justify-center font-serif text-2xl font-bold">
+                  M
                 </div>
-                <span className={`${MICRO} text-[#8C7A6B]`}>Conversational Clarity</span>
+                <span className={`${MICRO} text-[#C5A059]`}>The Margo Philosophy</span>
               </div>
 
-              <div className="space-y-3">
-                <p className="font-serif text-2xl text-[#121824] italic leading-snug">
+              <div className="space-y-2">
+                <p className="font-serif text-2xl italic leading-snug">
                   “You don’t need to know everything about money. You just need to understand yours.”
                 </p>
-                <p className={`${MICRO} text-[#8C7A6B]`}>— The Margo Philosophy</p>
               </div>
 
-              <div className="space-y-3 pt-2">
+              <div className="space-y-2.5">
                 {PROMISES.map((item) => (
-                  <div key={item} className="flex items-start gap-3 text-sm text-[#121824]/70">
-                    <CheckCircle2 className="w-4 h-4 text-[#B89343] shrink-0 mt-0.5" />
+                  <div key={item} className="flex items-start gap-3 text-sm text-[#FAF5EA]/80">
+                    <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
+              </div>
+
+              {/* Carried over from the About section — flat, not boxed: a card
+                  inside a card reads as clutter on an already-dark panel. */}
+              <div className="pt-3 border-t border-[#C5A059]/20 space-y-3 text-sm text-[#FAF5EA]/75 leading-relaxed">
+                <div className="space-y-1">
+                  <span className={`${MICRO} text-[#C5A059] block`}>Our Commitment</span>
+                  <p>
+                    Every question is valid. No matter how basic or complex your financial situation
+                    feels, we provide non-judgmental, patient answers.
+                  </p>
+                </div>
+
+                <div className="space-y-1">
+                  <span className={`${MICRO} text-[#C5A059] block`}>Our Promise</span>
+                  <p>
+                    We will never push a financial product you do not fully understand or actually need.
+                  </p>
+                </div>
               </div>
 
             </div>

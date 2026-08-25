@@ -11,4 +11,9 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(__dirname, '.') },
   },
+  server: {
+    // Vite rejects unrecognised Host headers; allow quick-tunnel domains so the
+    // dev server can be shared for review. Dev-only — no effect on the build.
+    allowedHosts: ['.trycloudflare.com', '.ngrok-free.app', '.loca.lt'],
+  },
 })

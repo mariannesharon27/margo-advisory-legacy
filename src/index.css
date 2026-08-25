@@ -6,6 +6,22 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
+  html {
+    /* Offset anchor jumps by roughly the fixed header's height, no more: each
+       section already carries py-12, which supplies the breathing room above
+       its title. Overshooting here stacks on top of that padding and leaves a
+       conspicuous empty band. Header measures 81px on phones, 102px around
+       md (links and both buttons share a row), 82px on wide desktop. */
+    scroll-padding-top: 5.25rem;
+  }
+
+  /* Around md the header wraps taller, so the offset follows it. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    html {
+      scroll-padding-top: 6.5rem;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #FDFBF7;

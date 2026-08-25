@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { WHY_MARGO_COMPARISON, JARGON_TRANSLATIONS } from '../data/margoData';
 import { JargonTerm } from '../types';
-import { Shield, BookOpen, UserCheck, HeartHandshake, ArrowRight, Sparkles, MessageSquare } from 'lucide-react';
+import { ArrowRight, BookOpen, HeartHandshake, MessageSquare, Shield, UserCheck } from 'lucide-react';
 import { MICRO_LABEL, SECTION_HEADING, SECTION_LEAD } from '../typography';
 
 export const WhyMargoSection: React.FC = () => {
@@ -29,28 +29,19 @@ export const WhyMargoSection: React.FC = () => {
 
         {/* Side-by-Side Experience Comparison */}
         <div className="mb-10">
-          <div className="text-center mb-7">
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#121824]">
-              A different kind of conversation about money
-            </h3>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B] mt-1">
-              Comparing conventional financial sales with the Margo experience
-            </p>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             
             {/* Traditional Pitch Card */}
             <div className="bg-[#FBF8F2] p-6 rounded-3xl border border-[#8C7A6B]/20 space-y-4 relative opacity-90">
               <div className="flex items-center gap-3 pb-3 border-b border-[#8C7A6B]/20">
-                <div className="w-8 h-8 rounded-full bg-[#121824]/10 text-[#121824] flex items-center justify-center font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-[#121824]/10 text-[#121824] flex items-center justify-center font-bold text-sm">
                   ✕
                 </div>
                 <div>
                   <h4 className="font-serif text-lg font-medium text-[#121824]">
                     Traditional Financial Sales
                   </h4>
-                  <p className="text-[11px] text-[#8C7A6B]">Transaction-focused push</p>
+                  <p className="text-[13px] text-[#8C7A6B]">Transaction-focused push</p>
                 </div>
               </div>
 
@@ -60,7 +51,7 @@ export const WhyMargoSection: React.FC = () => {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B]">
                       {item.topic}
                     </p>
-                    <p className="text-xs text-[#121824]/70 leading-relaxed">
+                    <p className="text-sm text-[#121824]/70 leading-relaxed">
                       {item.traditional}
                     </p>
                   </div>
@@ -71,14 +62,14 @@ export const WhyMargoSection: React.FC = () => {
             {/* The Margo Conversation Card */}
             <div className="bg-[#121824] text-[#FAF5EA] p-6 rounded-3xl border border-[#C5A059]/50 space-y-4 relative shadow-xl shadow-[#121824]/10">
               <div className="flex items-center gap-3 pb-3 border-b border-[#C5A059]/30">
-                <div className="w-8 h-8 rounded-full bg-[#C5A059] text-[#121824] flex items-center justify-center font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-[#C5A059] text-[#121824] flex items-center justify-center font-bold text-sm">
                   ✓
                 </div>
                 <div>
                   <h4 className="font-serif text-xl font-medium text-[#FAF5EA]">
                     The Margo Advisory Experience
                   </h4>
-                  <p className="text-[11px] text-[#C5A059] font-medium">Clarity & advisor partnership</p>
+                  <p className="text-[13px] text-[#C5A059] font-medium">Clarity & advisor partnership</p>
                 </div>
               </div>
 
@@ -88,7 +79,7 @@ export const WhyMargoSection: React.FC = () => {
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#C5A059]">
                       {item.topic}
                     </p>
-                    <p className="text-xs text-[#FAF5EA]/90 leading-relaxed font-normal">
+                    <p className="text-sm text-[#FAF5EA]/90 leading-relaxed font-normal">
                       {item.margo}
                     </p>
                   </div>
@@ -133,7 +124,7 @@ export const WhyMargoSection: React.FC = () => {
               <h4 className="font-serif text-lg font-medium text-[#121824]">
                 {item.title}
               </h4>
-              <p className="text-xs text-[#121824]/70 leading-relaxed">
+              <p className="text-sm text-[#121824]/70 leading-relaxed">
                 {item.desc}
               </p>
             </div>
@@ -143,30 +134,21 @@ export const WhyMargoSection: React.FC = () => {
         {/* Interactive Feature: Financial Jargon Translator */}
         <div className="bg-[#FDFBF7] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/35 shadow-sm space-y-4">
           <div className="pb-3 border-b border-[#C5A059]/20">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2 text-[#B89343] mb-1">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Interactive Clarity Tool</span>
-              </div>
-              <h3 className="font-serif text-3xl text-[#121824]">
-                Financial Jargon Translator
-              </h3>
-            </div>
+            <h3 className="font-sans text-xs font-semibold uppercase tracking-wider text-[#B89343]">
+              Financial Jargon Translator
+            </h3>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             
             {/* Term Selector List */}
             <div className="lg:col-span-5 space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#8C7A6B] block mb-2">
-                Select a concept:
-              </span>
               {JARGON_TRANSLATIONS.map((item) => (
                 <button
                   key={item.term}
                   onClick={() => setActiveJargon(item)}
                   aria-pressed={activeJargon.term === item.term}
-                  className={`relative w-full text-left p-4 pl-5 rounded-xl border transition-all text-xs font-medium flex items-center justify-between cursor-pointer overflow-hidden ${
+                  className={`relative w-full text-left p-4 pl-5 rounded-xl border transition-all text-sm font-medium flex items-center justify-between cursor-pointer overflow-hidden ${
                     activeJargon.term === item.term
                       ? 'bg-[#121824] text-[#FAF5EA] border-[#C5A059] shadow-sm'
                       : 'bg-[#FBF8F2] text-[#121824]/80 hover:bg-[#FAF5EA] border-[#C5A059]/20'
@@ -208,7 +190,7 @@ export const WhyMargoSection: React.FC = () => {
                   <span className={`${MICRO_LABEL} text-[#8C7A6B] block`}>
                     How Banks &amp; Industry Express It (Dense Jargon)
                   </span>
-                  <p className="text-xs leading-relaxed italic text-[#121824]/70">
+                  <p className="text-sm leading-relaxed italic text-[#121824]/70">
                     {activeJargon.jargonDefinition}
                   </p>
                 </div>
@@ -218,7 +200,7 @@ export const WhyMargoSection: React.FC = () => {
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>How Margo Explains It Simply</span>
                   </div>
-                  <p className="text-xs leading-relaxed text-[#121824]">
+                  <p className="text-sm leading-relaxed text-[#121824]">
                     {activeJargon.margoTranslation}
                   </p>
                 </div>
@@ -227,7 +209,7 @@ export const WhyMargoSection: React.FC = () => {
                   <span className={`${MICRO_LABEL} text-[#8C6F32] block`}>
                     Why This Matters To You
                   </span>
-                  <p className="text-xs leading-relaxed text-[#121824]/70">
+                  <p className="text-sm leading-relaxed text-[#121824]/70">
                     {activeJargon.whyItMatters}
                   </p>
                 </div>

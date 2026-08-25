@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SERVICES } from '../data/margoData';
+import { MARGO_CONTACT, SERVICES } from '../data/margoData';
 import { ServiceItem } from '../types';
 import {
   Compass,
@@ -15,10 +15,10 @@ import {
 import { SECTION_HEADING } from '../typography';
 
 interface ServicesSectionProps {
-  onOpenGetStarted: () => void;
+  onEnquire: (prefill?: { topic: string; message: string }) => void;
 }
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStarted }) => {
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ onEnquire }) => {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('All');
 
@@ -62,7 +62,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
+              className={`px-5 py-2 rounded-full text-sm font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
                 activeCategory === cat
                   ? 'bg-[#121824] text-[#FAF5EA] border border-[#C5A059]/50 shadow-sm'
                   : 'bg-[#FBF8F2] text-[#121824]/70 hover:text-[#121824] hover:bg-[#FAF5EA] border border-[#C5A059]/20'
@@ -101,38 +101,24 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
                   </span>
                 </div>
 
-                <p className="text-xs font-medium text-[#8C7A6B] mb-2 italic">
+                <p className="text-sm font-medium text-[#8C7A6B] mb-2 italic">
                   {service.subtitle}
                 </p>
 
                 <p className="text-sm text-[#121824]/75 leading-relaxed">
                   {service.tagline}
                 </p>
+
+                {service.id === 'life-insurance' && (
+                  <p className="text-xs text-[#8C7A6B] mt-2">
+                    LIC Agency Code: {MARGO_CONTACT.licAgencyCode}
+                  </p>
+                )}
               </div>
             );
           })}
         </div>
 
-        {/* Bottom Banner inside Services */}
-        <div className="mt-8 bg-[#E2D1A8] text-[#121824] p-6 sm:p-8 rounded-3xl border border-[#C5A059]/60 flex flex-col md:flex-row items-center justify-between gap-5">
-          <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#8C6F32]">
-              Unsure where to start?
-            </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-normal">
-              We look at your complete financial picture together.
-            </h3>
-            <p className="text-sm text-[#121824]/70 max-w-xl">
-              No pressure, no product selling. Just an open conversation to understand what you need.
-            </p>
-          </div>
-          <button
-            onClick={onOpenGetStarted}
-            className="text-xs font-semibold uppercase tracking-wider bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full transition-colors shrink-0 cursor-pointer"
-          >
-            Schedule a Conversation
-          </button>
-        </div>
 
       </div>
 
@@ -168,9 +154,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
                   {selectedService.category}
                 </span>
               </div>
-              <p className="text-xs font-medium text-[#8C7A6B] italic">
+              <p className="text-sm font-medium text-[#8C7A6B] italic">
                 {selectedService.subtitle}
               </p>
+              {selectedService.id === 'life-insurance' && (
+                <p className="text-xs text-[#8C7A6B]">
+                  LIC Agency Code: {MARGO_CONTACT.licAgencyCode}
+                </p>
+              )}
             </div>
 
             {/* Overview */}
@@ -190,7 +181,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {selectedService.details.map((detail, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs text-[#121824]/85">
+                  <div key={i} className="flex items-start gap-2 text-sm text-[#121824]/85">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#B89343] shrink-0 mt-0.5" />
                     <span>{detail}</span>
                   </div>
@@ -206,7 +197,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
                   Questions We Often Solve Together:
                 </h4>
               </div>
-              <ul className="space-y-2 pl-4 list-disc text-xs text-[#121824]/80 italic">
+              <ul className="space-y-2 pl-4 list-disc text-sm text-[#121824]/80 italic">
                 {selectedService.keyQuestions.map((q, i) => (
                   <li key={i}>{q}</li>
                 ))}
@@ -214,7 +205,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
             </div>
 
             {/* Who it's for */}
-            <div className="p-4 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/30 text-xs text-[#121824]">
+            <div className="p-4 rounded-xl bg-[#FAF5EA] border border-[#C5A059]/30 text-sm text-[#121824]">
               <span className="font-bold text-[#121824]">Who this is ideal for: </span>
               <span className="text-[#121824]/80">{selectedService.whoItIsFor}</span>
             </div>
@@ -223,8 +214,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
             <div className="pt-3 border-t border-[#C5A059]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 onClick={() => {
+                  onEnquire({ topic: selectedService.title, message: '' });
                   setSelectedService(null);
-                  onOpenGetStarted();
                 }}
                 className="text-xs font-semibold uppercase tracking-wider w-full sm:w-auto bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] px-5 py-2.5 rounded-full border border-[#C5A059]/40 transition-colors"
               >
@@ -232,7 +223,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenGetStart
               </button>
               <button
                 onClick={() => setSelectedService(null)}
-                className="text-xs font-semibold text-[#8C7A6B] hover:text-[#121824] underline cursor-pointer"
+                className="text-sm font-semibold text-[#8C7A6B] hover:text-[#121824] underline cursor-pointer"
               >
                 Close details
               </button>

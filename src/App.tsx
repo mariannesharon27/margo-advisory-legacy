@@ -1,50 +1,78 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
 import { WhyMargoSection } from './components/WhyMargoSection';
 import { ClarityInteractiveSection } from './components/ClarityInteractiveSection';
-import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { GetStartedModal } from './components/GetStartedModal';
 import { MARGO_CONTACT } from './data/margoData';
 import { MessageCircle } from 'lucide-react';
+import { currentRoute, navigate, type Route } from './routing';
+import { FormPage } from './components/FormPage';
 
 export default function App() {
-  const [isGetStartedOpen, setIsGetStartedOpen] = useState(false);
   // True while the hero CTA is on screen; the navbar CTA hides in that window.
   const [heroCtaVisible, setHeroCtaVisible] = useState(true);
+  const [route, setRoute] = useState<Route>(() => currentRoute());
+  // Set by the Clarity section so its scenario lands in the Contact composer.
+  const [contactPrefill, setContactPrefill] = useState<{ topic: string; message: string } | null>(null);
+  // Bumped on every hand-over so repeat clicks still remount the composer.
+  const [prefillNonce, setPrefillNonce] = useState(0);
+
+  // Every "get in touch" trigger lands on the Contact composer rather than
+  // opening a second, weaker version of it in a modal.
+  const goToContact = (prefill?: { topic: string; message: string }) => {
+    setContactPrefill(prefill ?? null);
+    setPrefillNonce((n) => n + 1);
+    if (currentRoute() !== 'home') {
+      navigate('home');
+      setRoute('home');
+    }
+    requestAnimationFrame(() =>
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    );
+  };
+
+  // Back/forward buttons, and our own navigate() which dispatches popstate.
+  useEffect(() => {
+    const sync = () => setRoute(currentRoute());
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-[#121824] flex flex-col font-sans selection:bg-[#E2D1A8] selection:text-[#0F141C]">
       {/* Sticky Header */}
       <Navbar
-        onOpenGetStarted={() => setIsGetStartedOpen(true)}
-        showGetStarted={!heroCtaVisible}
+        onEnquire={goToContact}
+        showGetStarted={route !== 'home' || !heroCtaVisible}
+        route={route}
+        onNavigate={(r) => { navigate(r); setRoute(r); }}
       />
 
       {/* Main Content Sections */}
-      <main className="flex-grow">
-        <HeroSection
-          onOpenGetStarted={() => setIsGetStartedOpen(true)}
-          onCtaVisibilityChange={setHeroCtaVisible}
-        />
-        <ServicesSection onOpenGetStarted={() => setIsGetStartedOpen(true)} />
-        <WhyMargoSection />
-        <ClarityInteractiveSection />
-        <AboutSection />
-        <ContactSection />
-      </main>
+      {route === 'form' ? (
+        <FormPage />
+      ) : (
+        <main className="flex-grow">
+          <HeroSection
+            onEnquire={goToContact}
+            onCtaVisibilityChange={setHeroCtaVisible}
+          />
+          <ServicesSection onEnquire={goToContact} />
+          <WhyMargoSection />
+          <ClarityInteractiveSection onDiscuss={goToContact} />
+          <ContactSection
+            key={prefillNonce}
+            prefill={contactPrefill}
+          />
+        </main>
+      )}
 
       {/* Footer */}
-      <Footer />
+      {route === 'home' && <Footer />}
 
-      {/* Get Started Modal */}
-      <GetStartedModal
-        isOpen={isGetStartedOpen}
-        onClose={() => setIsGetStartedOpen(false)}
-      />
 
       {/* Floating Persistent WhatsApp Quick-Action Button */}
       <a

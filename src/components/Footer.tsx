@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
               “Financial decisions, made clearer.”
             </p>
 
-            <p className="text-xs text-[#FAF5EA]/70 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#FAF5EA]/70 max-w-sm leading-relaxed">
               A personal financial advisory brand built around understanding, patient explanations, and unbiased clarity.
             </p>
           </div>
@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
             <span className="text-xs font-semibold uppercase tracking-wider text-[#C5A059] block">
               Navigation
             </span>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2.5 text-sm">
               <li>
                 <a href="#services" className="text-[#FAF5EA]/80 hover:text-[#C5A059] transition-colors">
                   Services & Expertise
@@ -63,11 +63,6 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#about" className="text-[#FAF5EA]/80 hover:text-[#C5A059] transition-colors">
-                  About Margo
-                </a>
-              </li>
-              <li>
                 <a href="#contact" className="text-[#FAF5EA]/80 hover:text-[#C5A059] transition-colors">
                   Contact Information
                 </a>
@@ -81,7 +76,7 @@ export const Footer: React.FC = () => {
               Direct Contact
             </span>
             
-            <div className="space-y-3 text-xs text-[#FAF5EA]/80">
+            <div className="space-y-3 text-sm text-[#FAF5EA]/80">
               <a
                 href={`tel:${MARGO_CONTACT.phone}`}
                 className="flex items-center gap-3 hover:text-[#C5A059] transition-colors"
@@ -109,7 +104,7 @@ export const Footer: React.FC = () => {
               </a>
             </div>
 
-            <div className="pt-2 text-[11px] text-[#FAF5EA]/50">
+            <div className="pt-2 text-[13px] text-[#FAF5EA]/50">
               Location: {MARGO_CONTACT.location}
             </div>
           </div>
@@ -117,8 +112,12 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar & Disclaimer */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[#FAF5EA]/50">
-          <p>© {new Date().getFullYear()} Margo Advisory. All rights reserved.</p>
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[13px] text-[#FAF5EA]/50">
+          <p>
+            © {new Date().getFullYear()} Margo Advisory. All rights reserved.
+            <span className="mx-2 text-[#FAF5EA]/25">·</span>
+            LIC Agency Code: {MARGO_CONTACT.licAgencyCode}
+          </p>
           <p className="text-center md:text-right max-w-md italic">
             Disclaimer: Advisory conversations are intended for personal guidance and decision clarity. Financial instruments carry risk; choices should align with individual goals.
           </p>
