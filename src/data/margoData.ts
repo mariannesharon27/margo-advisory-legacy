@@ -429,12 +429,21 @@ export const VALUES = [
  * build. Replace them with real, approved numbers and reviews, then set
  * `sample: false`.
  */
-export const STATS: { value: string; label: string; sample: boolean }[] = [
+export const STATS: { value: string; label: string; sample: boolean; fallback?: boolean }[] = [
   { value: '500+', label: 'Families guided', sample: true },
   { value: '15+', label: 'Years of experience', sample: true },
   { value: '6', label: 'Services under one roof', sample: false },
   { value: '₹0', label: 'Cost of your first conversation', sample: false },
+  // True for any client. They fill the slots of hidden sample figures in the live build.
+  { value: '1:1', label: 'Personal advice, start to finish', sample: false, fallback: true },
+  { value: '0', label: 'Hidden charges or sales pressure', sample: false, fallback: true },
 ];
+
+/** Always four figures: real ones (plus samples in dev), topped up with the fallbacks. */
+export const visibleStats = () => {
+  const shown = STATS.filter((s) => !s.fallback && showSample(s));
+  return [...shown, ...STATS.filter((s) => s.fallback).slice(0, Math.max(0, 4 - shown.length))];
+};
 
 export const SAMPLE_REVIEWS: (Review & { sample: boolean; avatar?: string })[] = [
   { name: 'Ananya Iyer', city: 'Powai', service: 'Mutual Funds', avatar: 'images/avatars/a1.webp', sample: true, text: 'I had seven funds doing the same thing. Marianne trimmed it to three and set up a step-up SIP. Finally feels organised.' },

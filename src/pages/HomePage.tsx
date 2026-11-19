@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView } from 'motion/react';
 import { BadgeCheck, BriefcaseBusiness, CalendarCheck, Check, Ear, HandHeart, HeartHandshake, IndianRupee, MessageSquareText, X } from 'lucide-react';
-import { FAQS, MARGO_CONTACT, PROCESS, SAMPLE_REVIEWS, SERVICES, STATS, WHY_MARGO_COMPARISON, showSample } from '../data/margoData';
+import { FAQS, MARGO_CONTACT, PROCESS, SAMPLE_REVIEWS, SERVICES, STATS, visibleStats, WHY_MARGO_COMPARISON, showSample } from '../data/margoData';
 import { Accent, Arrow, Container, EASE, Eyebrow, Link, Reveal, SECTION, SectionHeader, asset, btn, textLink } from '../components/ui';
 import { useEnquiry } from '../components/Enquiry';
 import { ServiceCard } from '../components/ServiceCard';
@@ -33,7 +33,7 @@ const up = (d: number) => ({
 const Hero: React.FC = () => {
   const { open } = useEnquiry();
   const faces = SAMPLE_REVIEWS.filter((r) => r.avatar && showSample(r)).slice(0, 3);
-  const stats = STATS.filter(showSample);
+  const stats = visibleStats();
 
   return (
     <section className="bg-paper pt-[72px] lg:pt-20 pb-4" aria-labelledby="hero-title">
@@ -187,7 +187,7 @@ const StatCell: React.FC<{ s: (typeof STATS)[number]; i: number; className?: str
 };
 
 export const Stats: React.FC<{ className?: string }> = ({ className = '' }) => {
-  const stats = STATS.filter(showSample);
+  const stats = visibleStats();
   return (
     <ul className={`grid grid-cols-2 lg:grid-cols-4 gap-y-2 ${className}`}>
       {stats.map((s, i) => (

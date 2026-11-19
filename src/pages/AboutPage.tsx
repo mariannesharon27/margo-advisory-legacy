@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { BadgeCheck, Ear, Heart, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
-import { JARGON_TRANSLATIONS, MARGO_CONTACT, PROCESS, STATS, VALUES, showSample, whatsappLink } from '../data/margoData';
+import { JARGON_TRANSLATIONS, MARGO_CONTACT, PROCESS, visibleStats, VALUES, whatsappLink } from '../data/margoData';
 import { Accent, Arrow, Container, EASE, Eyebrow, Link, Reveal, SECTION, SectionHeader, asset, btn } from '../components/ui';
 import { useEnquiry } from '../components/Enquiry';
 import { FaqList } from '../components/Faq';
@@ -30,7 +30,7 @@ const Figure: React.FC<{ value: string; label: string; align?: 'left' | 'right';
 export const AboutPage: React.FC = () => {
   const { open } = useEnquiry();
   const figures = [
-    ...STATS.filter(showSample).map((s) => ({ value: s.value, label: s.label })),
+    ...visibleStats().map((s) => ({ value: s.value, label: s.label })),
     { value: 'LIC', label: 'Agency Code ' + MARGO_CONTACT.licAgencyCode },
     { value: 'Mumbai', label: 'Where she works' },
   ];
