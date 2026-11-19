@@ -173,15 +173,16 @@ const StatCell: React.FC<{ s: (typeof STATS)[number]; i: number; className?: str
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-      className={'group flex items-center gap-3 sm:gap-4 ' + className}
+      className={'group flex flex-col justify-between gap-2.5 h-full ' + className}
     >
-      <Icon className={'w-6 h-6 sm:w-7 sm:h-7 shrink-0 stroke-[1.5] transition-transform duration-300 group-hover:-translate-y-0.5 ' + (deep ? 'text-glow' : 'text-accent')} aria-hidden />
-      <span className="min-w-0">
-        <span className={'block font-sans font-semibold tracking-[-0.03em] text-[24px] sm:text-[30px] lg:text-[34px] leading-none ' + (deep ? 'text-on-deep' : 'text-ink')}>
+      {/* Icon and number on top; the label sits at the foot so every cell in a row lines up. */}
+      <span className="flex items-center gap-2.5 sm:gap-3">
+        <Icon className={'w-5 h-5 sm:w-6 sm:h-6 shrink-0 stroke-[1.6] transition-transform duration-300 group-hover:-translate-y-0.5 ' + (deep ? 'text-glow' : 'text-accent')} aria-hidden />
+        <span className={'font-sans font-semibold tracking-[-0.03em] text-[26px] sm:text-[30px] lg:text-[34px] leading-none ' + (deep ? 'text-on-deep' : 'text-ink')}>
           <CountUp value={s.value} deep={deep} />
         </span>
-        <span className={'block mt-1.5 text-[11px] sm:text-[13px] leading-snug ' + (deep ? 'text-on-deep/60' : 'text-ink/55')}>{s.label}</span>
       </span>
+      <span className={'block text-[12px] sm:text-[13px] leading-snug ' + (deep ? 'text-on-deep/60' : 'text-ink/55')}>{s.label}</span>
     </motion.li>
   );
 };

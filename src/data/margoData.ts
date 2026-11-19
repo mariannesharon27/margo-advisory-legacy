@@ -430,8 +430,8 @@ export const VALUES = [
  * `sample: false`.
  */
 export const STATS: { value: string; label: string; sample: boolean; fallback?: boolean }[] = [
-  { value: '500+', label: 'Families guided', sample: true },
-  { value: '15+', label: 'Years of experience', sample: true },
+  { value: '500+', label: 'Families guided', sample: false }, // confirm with Marianne
+  { value: '15+', label: 'Years of experience', sample: false }, // confirm with Marianne
   { value: '6', label: 'Services under one roof', sample: false },
   { value: '₹0', label: 'Cost of your first conversation', sample: false },
   // True for any client. They fill the slots of hidden sample figures in the live build.
