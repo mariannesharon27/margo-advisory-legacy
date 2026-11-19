@@ -180,7 +180,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
             transition={{ duration: 0.3, ease: EASE }}
             className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-paper overflow-y-auto"
           >
-            <nav aria-label="Mobile" className="px-5 sm:px-8 pt-3 pb-10 flex flex-col min-h-full">
+            <nav aria-label="Mobile" className="px-5 sm:px-8 pt-1 pb-5 flex flex-col min-h-full">
               <ul>
                 {[LINKS[0], { name: 'Services', to: '/services', match: ['services'] }, ...LINKS.slice(1)].map((l, i) => (
                   <motion.li
@@ -193,7 +193,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
                     <Link
                       to={l.to}
                       onNavigate={() => setOpen(false)}
-                      className={`group flex items-center justify-between py-4 font-serif font-medium text-[24px] ${active(l.match) ? 'text-accent' : 'text-ink'}`}
+                      className={`group flex items-center justify-between py-2.5 font-serif font-medium text-[20px] ${active(l.match) ? 'text-accent' : 'text-ink'}`}
                     >
                       {l.name}
                       <Arrow className="text-ink/30" />
@@ -202,21 +202,21 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
                 ))}
               </ul>
 
-              <p className="mt-6 mb-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">Services</p>
+              <p className="mt-4 mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Services</p>
               <div className="grid grid-cols-2 gap-x-4">
                 {SERVICES.map((s) => (
-                  <Link key={s.id} to={`/services/${s.id}`} onNavigate={() => setOpen(false)} className="flex min-h-11 items-center text-[14px] text-ink/75">
+                  <Link key={s.id} to={`/services/${s.id}`} onNavigate={() => setOpen(false)} className="flex min-h-9 items-center text-[13.5px] text-ink/75">
                     {s.title}
                   </Link>
                 ))}
               </div>
 
-              <div className="mt-auto pt-8 space-y-3">
+              <div className="mt-auto pt-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[13px] font-semibold text-ink/60">Theme</span>
                   <ThemeToggle />
                 </div>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'w-full h-12')}>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'w-full h-11')}>
                   <WhatsAppIcon className="w-[18px] h-[18px]" /> Chat on WhatsApp
                 </a>
                 <button
@@ -225,7 +225,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
                     setOpen(false);
                     openEnquiry({ source: 'Mobile menu' });
                   }}
-                  className={btn('primary', 'w-full h-12')}
+                  className={btn('primary', 'cta-grad w-full h-11')}
                 >
                   Book a free call <Arrow />
                 </button>

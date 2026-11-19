@@ -10,7 +10,7 @@ const readMode = (): Mode => (root().dataset.mode === 'dark' ? 'dark' : 'light')
 
 function save(key: string, value: string) {
   try {
-    localStorage.setItem(key, value);
+    sessionStorage.setItem(key, value);
   } catch {
     /* private mode */
   }

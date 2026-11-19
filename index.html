@@ -14,16 +14,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <script>
-      /* Theme + mode before first paint: ?theme=green|classic&mode=dark|light, else saved, else classic/light. */
+      /* Theme + mode before first paint: ?theme=…&mode=…, else this visit’s choice, else Classic light (the default on every new visit). */
       (function () {
         var d = document.documentElement;
         try {
           var p = new URLSearchParams(location.search);
           var t = p.get("theme"), m = p.get("mode");
-          if (t === "green" || t === "classic") localStorage.setItem("margo-theme", t);
-          if (m === "dark" || m === "light") localStorage.setItem("margo-mode", m);
-          d.dataset.theme = localStorage.getItem("margo-theme") === "green" ? "green" : "classic";
-          d.dataset.mode = localStorage.getItem("margo-mode") === "dark" ? "dark" : "light";
+          if (t === "green" || t === "classic") sessionStorage.setItem("margo-theme", t);
+          if (m === "dark" || m === "light") sessionStorage.setItem("margo-mode", m);
+          d.dataset.theme = sessionStorage.getItem("margo-theme") === "green" ? "green" : "classic";
+          d.dataset.mode = sessionStorage.getItem("margo-mode") === "dark" ? "dark" : "light";
         } catch (e) { d.dataset.theme = "classic"; d.dataset.mode = "light"; }
       })();
     </script>
