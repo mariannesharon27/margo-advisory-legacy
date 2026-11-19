@@ -1,7 +1,19 @@
+/** Options in the lead form's "What do you need help with?" picker. */
+export type LeadTopic =
+  | 'Investment'
+  | 'Mutual Funds'
+  | 'Life Insurance'
+  | 'Health Insurance'
+  | 'Tax / ITR'
+  | 'Full Review';
+
+
 export interface ServiceItem {
   id: string;
   title: string;
-  subtitle: string;
+  /** One line for cards. */
+  short: string;
+  /** Page headline line under the title. */
   tagline: string;
   description: string;
   details: string[];
@@ -9,6 +21,10 @@ export interface ServiceItem {
   whoItIsFor: string;
   iconName: string;
   category: string;
+  image: string;
+  imageAlt: string;
+  /** Lead-form topic this service pre-selects. */
+  topic: LeadTopic;
 }
 
 export interface JargonTerm {
@@ -21,18 +37,22 @@ export interface JargonTerm {
 
 export interface ClarityPath {
   id: string;
-  /** Short topic for the tab. The full `question` is too long to read at tab
-      size, and repeating it there duplicates the panel heading. */
   label: string;
   question: string;
   margoPerspective: string;
   actionSteps: string[];
   recommendedServices: string[];
+  topic: LeadTopic;
 }
 
-export interface ContactState {
+export interface Review {
   name: string;
-  topic: string;
-  preferredChannel: 'whatsapp' | 'call' | 'email';
-  message: string;
+  city: string;
+  service: string;
+  text: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
 }

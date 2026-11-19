@@ -31,6 +31,8 @@ jobs:
           # Serves from https://<user>.github.io/<repo>/.
           # Delete this line if you attach a custom domain or use a <user>.github.io repo.
           VITE_BASE: /${{ github.event.repository.name }}/
+          # Settings → Secrets and variables → Actions → Variables. Empty = WhatsApp only.
+          VITE_FORMSPREE_ENDPOINT: ${{ vars.VITE_FORMSPREE_ENDPOINT }}
         run: npm run build
       # The site is a single page with in-page anchors, but a 404 fallback keeps
       # any stray deep link from showing GitHub's error page.

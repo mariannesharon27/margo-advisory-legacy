@@ -1,99 +1,298 @@
 @import "tailwindcss";
 
+/*
+ * Themes: <html data-theme="classic|green" data-mode="light|dark">
+ *   classic  the client's own: ivory, navy, champagne gold; Cormorant Garamond + Plus Jakarta Sans
+ *   green    recommended: white, forest, emerald + lime; Geist
+ * Components use only these tokens (bg-paper, text-ink, bg-deep, text-on-deep, ...).
+ *   paper   page ground          alt    quiet section ground     card  raised surface
+ *   ink     text, primary button deep   always-dark band          on-deep  text on deep
+ *   accent  accent text/marks    brand  accent fill (portrait card)   glow  accent on deep
+ */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+@theme {
+  --color-paper: var(--t-paper);
+  --color-alt: var(--t-alt);
+  --color-card: var(--t-card);
+  --color-ink: var(--t-ink);
+  --color-ink-2: var(--t-ink-2);
+  --color-accent: var(--t-accent);
+  --color-brand: var(--t-brand);
+  --color-on-brand: var(--t-on-brand);
+  --color-glow: var(--t-glow);
+  --color-deep: var(--t-deep);
+  --color-on-deep: var(--t-on-deep);
+  --color-muted: var(--t-muted);
+  --font-serif: var(--t-display);
+  --font-sans: var(--t-body);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 14px;
+}
+
+:root,
+[data-theme='classic'] {
+  --t-paper: #FDFBF7;
+  --t-alt: #F6F0E3;
+  --t-card: #FFFFFF;
+  --t-ink: #121824;
+  --t-ink-2: #283247;
+  --t-accent: #8F6F2C;
+  --t-brand: #1B2333;
+  --t-on-brand: #FDFBF7;
+  --t-glow: #D2B06A;
+  --t-deep: #121824;
+  --t-on-deep: #FDFBF7;
+  --t-muted: #8C7A6B;
+  --t-display: 'Cormorant Garamond', Georgia, serif;
+  --t-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --t-display-weight: 500;
+  --t-display-track: -0.01em;
+  --t-display-adjust: none;
+  --t-hl-style: italic;
+  --t-hl-font: inherit;
+  --t-hl-weight: inherit;
+}
+
+[data-theme='classic'][data-mode='dark'] {
+  --t-paper: #0C111A;
+  --t-alt: #121926;
+  --t-card: #161F2E;
+  --t-ink: #F3EDE1;
+  --t-ink-2: #FFFFFF;
+  --t-accent: #D6B672;
+  --t-brand: #1D283B;
+  --t-on-brand: #F3EDE1;
+  --t-glow: #D6B672;
+  --t-deep: #161F2E;
+  --t-on-deep: #F3EDE1;
+  --t-muted: #A99A88;
+}
+
+[data-theme='green'] {
+  --t-paper: #FFFFFF;
+  --t-alt: #F3F7F2;
+  --t-card: #FFFFFF;
+  --t-ink: #0B1F16;
+  --t-ink-2: #1A3A2B;
+  --t-accent: #12804A;
+  --t-brand: #1D5A3E;
+  --t-on-brand: #FFFFFF;
+  --t-glow: #B8EC70;
+  --t-deep: #0D2A1E;
+  --t-on-deep: #F1F7F2;
+  --t-muted: #5D6F65;
+  --t-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --t-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --t-display-weight: 500;
+  --t-display-track: -0.03em;
+  /* Inter Tight's x-height is far taller than Cormorant's: match visual size. */
+  --t-display-adjust: 0.46;
+  --t-hl-style: italic;
+  --t-hl-font: 'Instrument Serif', Georgia, serif;
+  --t-hl-weight: 400;
+}
+
+[data-theme='green'][data-mode='dark'] {
+  --t-paper: #07120D;
+  --t-alt: #0C1B14;
+  --t-card: #10231A;
+  --t-ink: #E8F2EB;
+  --t-ink-2: #FFFFFF;
+  --t-accent: #72D79D;
+  --t-brand: #1D5A3E;
+  --t-on-brand: #FFFFFF;
+  --t-glow: #B8EC70;
+  --t-deep: #10231A;
+  --t-on-deep: #E8F2EB;
+  --t-muted: #8FA597;
+}
+
 @layer base {
-  :root {
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  }
-
   html {
-    /* Offset anchor jumps by roughly the fixed header's height, no more: each
-       section already carries py-12, which supplies the breathing room above
-       its title. Overshooting here stacks on top of that padding and leaves a
-       conspicuous empty band. Header measures 81px on phones, 102px around
-       md (links and both buttons share a row), 82px on wide desktop. */
-    scroll-padding-top: 5.25rem;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
   }
-
-  /* Around md the header wraps taller, so the offset follows it. */
-  @media (min-width: 768px) and (max-width: 1023px) {
-    html {
-      scroll-padding-top: 6.5rem;
-    }
+  [data-mode='dark'] {
+    color-scheme: dark;
   }
 
   body {
-    font-family: var(--font-sans);
-    background-color: #FDFBF7;
-    color: #121824;
+    font-family: var(--t-body);
+    background-color: var(--t-paper);
+    color: var(--t-ink);
     overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
-  h1, h2, h3, h4, .font-serif-editorial {
-    font-family: var(--font-serif);
+  h1, h2, h3, p {
+    text-wrap: pretty;
   }
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  a, button, [role='button'], label, summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--t-accent);
+    outline-offset: 3px;
+  }
+
+  /* 16px inputs stop iOS Safari zooming the page on focus. */
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 .font-serif {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--t-display);
+  font-size-adjust: var(--t-display-adjust);
+  letter-spacing: var(--t-display-track);
+}
+.font-serif.font-medium {
+  font-weight: var(--t-display-weight);
 }
 
-.font-sans {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+/* Accent words in a heading, on a light ground and on the deep ground. */
+.hl,
+.hl-deep {
+  font-style: var(--t-hl-style);
+  font-family: var(--t-hl-font);
+  font-weight: var(--t-hl-weight);
+  letter-spacing: 0;
+}
+.hl {
+  color: var(--t-accent);
+}
+.hl-deep {
+  color: var(--t-glow);
+}
+[data-theme='green'] .hl {
+  color: var(--t-ink);
 }
 
-/* Custom subtle glass & champagne effects */
-.bg-ivory-warm {
-  background-color: #FDFBF7;
+/* Reviews: endless vertical / horizontal scroll, paused on hover. */
+@keyframes marquee-y {
+  to { transform: translateY(-50%); }
+}
+@keyframes marquee-x {
+  to { transform: translateX(-50%); }
+}
+.marquee-y {
+  animation: marquee-y var(--dur, 40s) linear infinite;
+}
+.marquee-x {
+  animation: marquee-x var(--dur, 40s) linear infinite;
+}
+.marquee-pause:hover .marquee-y,
+.marquee-pause:hover .marquee-x {
+  animation-play-state: paused;
 }
 
-.bg-ivory-card {
-  background-color: #FBF8F2;
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-.bg-champagne-light {
-  background-color: #FAF5EA;
+/* Buttons press on click. */
+.btn:active {
+  transform: scale(0.98);
 }
 
-.text-champagne-gold {
-  color: #B89343;
+/* Photos zoom gently inside their frame. */
+.zoom img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .zoom img {
+  transform: scale(1.035);
 }
 
-.bg-champagne-gold {
-  background-color: #C5A059;
+/* Fine dot grid, used once behind the hero stage. */
+.dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--t-ink) 14%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
 }
 
-.border-champagne-subtle {
-  border-color: rgba(197, 160, 89, 0.25);
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.gold-gradient-text {
-  background: linear-gradient(135deg, #2C2214 0%, #C5A059 50%, #8C6F32 100%);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The hero's service strip scrolls on phones and sits still on desktop. */
+@media (min-width: 1024px) {
+  .strip-static {
+    animation: none !important;
+  }
+}
+
+/* The phone action bar steps aside while the full-screen menu is open. */
+html[data-menu-open] .action-bar {
+  display: none;
+}
+
+/* Main call-to-action: a soft gradient in the theme colour. */
+:root,
+[data-theme='classic'] {
+  --t-cta-from: #C9A45C;
+  --t-cta-to: #8F6F2C;
+  --t-cta-text: #FFFFFF;
+}
+[data-theme='green'] {
+  --t-cta-from: #23A363;
+  --t-cta-to: #12663F;
+  --t-cta-text: #FFFFFF;
+}
+[data-theme='green'][data-mode='dark'] {
+  --t-cta-from: #8EE0A8;
+  --t-cta-to: #3FB979;
+  --t-cta-text: #07120D;
+}
+[data-theme='classic'][data-mode='dark'] {
+  --t-cta-from: #E6C98A;
+  --t-cta-to: #C5A059;
+  --t-cta-text: #0C111A;
+}
+.cta-grad {
+  background-image: linear-gradient(135deg, var(--t-cta-from), var(--t-cta-to));
+  color: var(--t-cta-text);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.cta-grad:hover {
+  filter: brightness(1.06);
+}
+
+/* The big hero word: theme colour fading out downward. */
+.word-grad {
+  background-image: linear-gradient(to bottom, var(--t-cta-to) 0%, color-mix(in oklab, var(--t-cta-from) 55%, transparent) 55%, transparent 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gold-accent-line {
-  background: linear-gradient(90deg, #C5A059 0%, rgba(197, 160, 89, 0.2) 100%);
-}
-
-/* Custom subtle grain background for editorial luxury feel */
-.bg-editorial-grain {
-  background-image: radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #FDFBF7;
-}
-::-webkit-scrollbar-thumb {
-  background: #E2D1A8;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #C5A059;
+  background-clip: text;
+  color: transparent;
 }
