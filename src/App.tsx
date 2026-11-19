@@ -14,7 +14,6 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { FaqPage } from './pages/FaqPage';
-import { Loader } from './components/Loader';
 
 const TITLE = 'Margo Advisory';
 
@@ -91,7 +90,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <EnquiryProvider>
-        <Loader />
         <div className="min-h-screen bg-paper text-ink flex flex-col font-sans">
           <Navbar route={route} />
                       <motion.main
