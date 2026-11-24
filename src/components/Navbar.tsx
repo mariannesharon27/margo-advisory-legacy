@@ -5,8 +5,9 @@ import { WhatsAppIcon } from './icons';
 import { SERVICES, whatsappLink } from '../data/margoData';
 import type { Route } from '../routing';
 import { lockScroll } from '../lib/scroll';
-import { Arrow, EASE, Link, SERVICE_ICONS, btn } from './ui';
+import { Arrow, EASE, Link, ICONS, btn } from './ui';
 import { ThemeToggle } from './ThemeToggle';
+import { TopBar } from './TopBar';
 import { useEnquiry } from './Enquiry';
 
 /** Wordmark only: "Margo" with a small "Advisory" beneath. */
@@ -19,7 +20,7 @@ export const Logo: React.FC<{ deep?: boolean }> = ({ deep }) => (
 
 const LINKS = [
   { name: 'Home', to: '/', match: ['home'] },
-  { name: 'About me', to: '/about', match: ['about'] },
+  { name: 'About Us', to: '/about', match: ['about'] },
   { name: 'FAQ', to: '/faq', match: ['faq'] },
   { name: 'Contact', to: '/contact', match: ['contact'] },
 ];
@@ -32,7 +33,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
   const { open: openEnquiry } = useEnquiry();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -64,13 +65,17 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 border-b ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color,translate] duration-300 border-b ${
+          /* The top bar slides away on scroll and while the phone menu is open. */
+          scrolled || open ? '-translate-y-8' : ''
+        } ${
           scrolled || open || route.page === 'service' ? 'bg-paper/90 backdrop-blur-xl border-ink/8 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.25)]' : 'bg-paper/0 border-transparent'
         }`}
       >
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded-lg">
           Skip to content
         </a>
+        <TopBar />
         <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Link to="/" aria-label="Margo Advisory, home" className="shrink-0">
@@ -78,7 +83,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
             </Link>
           </div>
 
-          <nav aria-label="Main" className="hidden lg:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-1 absolute left-[43.5%] xl:left-1/2 -translate-x-1/2">
             <Link to="/" className={link(active(['home']))}>
               Home
             </Link>
@@ -113,18 +118,21 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.98 }}
                     transition={{ duration: 0.2, ease: EASE }}
-                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[560px] origin-top"
+                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[720px] origin-top"
                   >
                     <div className="grid grid-cols-2 gap-1 p-2 rounded-2xl bg-card ring-1 ring-ink/8 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.4)]">
                       {SERVICES.map((s) => {
-                        const Icon = SERVICE_ICONS[s.iconName];
+                        const Icon = ICONS[s.iconName];
                         return (
                           <Link key={s.id} to={`/services/${s.id}`} className="flex gap-3 p-3 rounded-xl hover:bg-alt transition-colors">
                             <span className="w-9 h-9 shrink-0 rounded-lg bg-alt text-accent flex items-center justify-center">
                               <Icon className="w-4 h-4" aria-hidden />
                             </span>
                             <span>
-                              <span className="block text-[14px] font-semibold text-ink">{s.title}</span>
+                              <span className="block text-[14px] font-semibold text-ink">
+                                {s.navTitle}
+                                {s.navNote && <span className="font-normal text-ink/55"> – {s.navNote}</span>}
+                              </span>
                               <span className="block text-[12px] leading-snug text-ink/55 mt-0.5">{s.short}</span>
                             </span>
                           </Link>
@@ -147,10 +155,10 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
             <button
               type="button"
               onClick={() => openEnquiry({ source: 'Navbar' })}
-              className={btn('primary', 'cta-grad h-10 pl-4 pr-1.5 gap-3 text-[13px]')}
+              className={btn('primary', 'cta-grad h-10 px-4 xl:pr-1.5 gap-3 text-[13px]')}
             >
-              Book a free call
-              <span className="w-7 h-7 rounded-md bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-45deg]">
+              Book a Consultation
+              <span className="w-7 h-7 rounded-md bg-white/20 hidden xl:flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-45deg]">
                 <Arrow className="w-3.5 h-3.5 !translate-x-0" />
               </span>
             </button>
@@ -206,7 +214,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
               <div className="grid grid-cols-2 gap-x-4">
                 {SERVICES.map((s) => (
                   <Link key={s.id} to={`/services/${s.id}`} onNavigate={() => setOpen(false)} className="flex min-h-9 items-center text-[13.5px] text-ink/75">
-                    {s.title}
+                    {s.navTitle}
                   </Link>
                 ))}
               </div>
@@ -227,7 +235,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
                   }}
                   className={btn('primary', 'cta-grad w-full h-11')}
                 >
-                  Book a free call <Arrow />
+                  Book a Consultation <Arrow />
                 </button>
               </div>
             </nav>

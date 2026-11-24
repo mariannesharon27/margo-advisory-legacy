@@ -3,26 +3,79 @@ import { motion, type HTMLMotionProps } from 'motion/react';
 import {
   ArrowRight,
   ArrowUpRight,
+  ArrowDownUp,
+  Award,
+  BadgeCheck,
+  BookOpen,
+  BriefcaseBusiness,
+  CalendarSync,
+  ChartNoAxesColumnIncreasing,
+  ChartNoAxesCombined,
+  ChartPie,
+  Coins,
   Compass,
   FileText,
+  GraduationCap,
+  Handshake,
+  Headset,
   HeartPulse,
+  House,
   Layers,
+  Percent,
+  PiggyBank,
+  ReceiptIndianRupee,
+  Rocket,
   ShieldCheck,
-  Sparkles,
+  ShieldPlus,
+  Sprout,
+  Target,
+  TrendingUp,
+  Umbrella,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 import { BASE, href, navigate } from '../routing';
 
 /*
  * One system for the whole site, every theme and mode (tokens in index.css):
- *   type    h1 36→60 · h2 28→40 · card title 18–20 · body 15 · label 12–13
+ *   type    h1 36→72 · h2 32→48 · card title 18–20 · body 15 · label 12–13
  *   radius  buttons 8 · cards 16 · photo frames 16–22
  *   space   sections 64→96px
  */
 
 export const asset = (p: string) => BASE + p.replace(/^\/+/, '');
 
-export const SERVICE_ICONS: Record<string, LucideIcon> = { Compass, Layers, ShieldCheck, HeartPulse, FileText, Sparkles };
+/** Icons named in the site data. */
+export const ICONS: Record<string, LucideIcon> = {
+  ArrowDownUp,
+  Award,
+  BookOpen,
+  BriefcaseBusiness,
+  CalendarSync,
+  ChartNoAxesColumnIncreasing,
+  ChartNoAxesCombined,
+  ChartPie,
+  Coins,
+  Compass,
+  FileText,
+  GraduationCap,
+  Handshake,
+  Headset,
+  HeartPulse,
+  House,
+  Layers,
+  Percent,
+  PiggyBank,
+  ReceiptIndianRupee,
+  Rocket,
+  ShieldCheck,
+  ShieldPlus,
+  Sprout,
+  Target,
+  TrendingUp,
+  Umbrella,
+  Users,
+};
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -74,7 +127,7 @@ export const Reveal: React.FC<HTMLMotionProps<'div'> & { delay?: number; y?: num
   <motion.div
     initial={{ opacity: 0, y }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+    viewport={{ once: true, margin: '0px 0px -3% 0px' }}
     transition={{ duration: 0.7, delay, ease: EASE }}
     {...rest}
   >
@@ -82,39 +135,32 @@ export const Reveal: React.FC<HTMLMotionProps<'div'> & { delay?: number; y?: num
   </motion.div>
 );
 
-/** Small pill label above a heading. */
-export const Eyebrow: React.FC<{ children: React.ReactNode; deep?: boolean; className?: string }> = ({ children, deep, className = '' }) => (
-  <p
-    className={`inline-flex items-center gap-2 h-7 px-3 rounded-full text-[12px] font-semibold ${
-      deep ? 'bg-on-deep/10 text-glow' : 'bg-alt text-accent'
-    } ${className}`}
-  >
-    <span aria-hidden className={`w-1.5 h-1.5 rounded-full ${deep ? 'bg-glow' : 'bg-accent'}`} />
-    {children}
-  </p>
-);
-
 export const H2: React.FC<{ children: React.ReactNode; deep?: boolean; id?: string; className?: string }> = ({ children, deep, id, className = '' }) => (
-  <h2 id={id} className={`font-serif font-medium text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] ${deep ? 'text-on-deep' : 'text-ink'} ${className}`}>
+  <h2 id={id} className={`font-serif font-medium text-[32px] sm:text-[40px] lg:text-[48px] leading-[1.06] ${deep ? 'text-on-deep' : 'text-ink'} ${className}`}>
     {children}
   </h2>
 );
 
 export const SectionHeader: React.FC<{
-  eyebrow: string;
   title: React.ReactNode;
+  /** Accent line under the heading. */
+  sub?: React.ReactNode;
   lead?: React.ReactNode;
   deep?: boolean;
   id?: string;
   center?: boolean;
   className?: string;
-}> = ({ eyebrow, title, lead, deep, id, center, className = '' }) => (
+}> = ({ title, sub, lead, deep, id, center, className = '' }) => (
   <Reveal className={`${center ? 'mx-auto text-center flex flex-col items-center' : ''} max-w-2xl ${className}`}>
-    <Eyebrow deep={deep}>{eyebrow}</Eyebrow>
-    <H2 deep={deep} id={id} className="mt-4">
+    <H2 deep={deep} id={id}>
       {title}
     </H2>
-    {lead && <p className={`mt-3 text-[15px] lg:text-[16px] leading-relaxed max-w-xl ${deep ? 'text-on-deep/70' : 'text-ink/65'}`}>{lead}</p>}
+    {sub && (
+      <p className="mt-2 font-serif font-medium text-[21px] sm:text-[24px] lg:text-[27px] leading-snug">
+        <Accent deep={deep}>{sub}</Accent>
+      </p>
+    )}
+    {lead && <p className={`mt-3 text-[15px] lg:text-[17px] leading-relaxed max-w-xl ${deep ? 'text-on-deep/70' : 'text-ink/65'}`}>{lead}</p>}
   </Reveal>
 );
 
@@ -130,5 +176,13 @@ export const Accent: React.FC<{ children: React.ReactNode; deep?: boolean }> = (
 export const textLink =
   'group inline-flex items-center gap-1.5 min-h-10 text-[14px] font-semibold text-ink underline decoration-accent/60 decoration-1 underline-offset-[6px] hover:decoration-ink transition-colors';
 
-/** Section padding: tighter than before. */
-export const SECTION = 'py-14 lg:py-20';
+/** Registration or certification: small label with a verification tick. */
+export const Credential: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
+  <span className={'inline-flex items-center gap-1.5 min-h-8 px-3 py-1 rounded-md ring-1 ring-inset ring-accent/35 bg-accent/6 text-[12.5px] lg:text-[13px] font-semibold text-ink tabular ' + className}>
+    <BadgeCheck className="w-4 h-4 shrink-0 text-accent" aria-hidden />
+    {children}
+  </span>
+);
+
+/** Section padding. */
+export const SECTION = 'py-12 lg:py-16';

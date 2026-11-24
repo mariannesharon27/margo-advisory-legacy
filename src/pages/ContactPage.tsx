@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react';
-import { Clock, FileText, Mail, MapPin, Phone } from 'lucide-react';
+import { FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { WhatsAppIcon } from '../components/icons';
 import { MARGO_CONTACT, whatsappLink } from '../data/margoData';
-import { Accent, Arrow, Container, Reveal, btn } from '../components/ui';
+import { Arrow, Container, Reveal, btn } from '../components/ui';
 import { useEnquiry } from '../components/Enquiry';
 import { PageHeader } from './ServicesPage';
-import { FaqSection } from './HomePage';
 
 export const ContactPage: React.FC = () => {
   const { open } = useEnquiry();
@@ -20,87 +19,50 @@ export const ContactPage: React.FC = () => {
   }, [open]);
 
   const methods = [
-    {
-      icon: FileText,
-      title: 'Send an enquiry',
-      text: 'A short form. Marianne replies on WhatsApp, a call or email.',
-      cta: 'Open the form',
-      onClick: () => open({ source: 'Contact page: enquiry' }),
-      primary: true,
-    },
-    {
-      icon: WhatsAppIcon,
-      title: 'WhatsApp',
-      text: MARGO_CONTACT.formattedPhone,
-      cta: 'Start a chat',
-      href: whatsappLink(),
-      ext: true,
-    },
-    {
-      icon: Phone,
-      title: 'Call',
-      text: MARGO_CONTACT.formattedPhone,
-      cta: 'Call now',
-      href: `tel:+91${MARGO_CONTACT.phone}`,
-    },
-    {
-      icon: Mail,
-      title: 'Email',
-      text: MARGO_CONTACT.email,
-      cta: 'Write via the form',
-      onClick: () => open({ topic: undefined, source: 'Contact page: email' }),
-    },
+    { icon: FileText, title: 'Enquiry', text: 'Our team will get in touch with you.', cta: 'Open the form', onClick: () => open({ source: 'Contact page: enquiry' }), primary: true },
+    { icon: WhatsAppIcon, title: 'WhatsApp', text: MARGO_CONTACT.formattedPhone, cta: 'Start a chat', href: whatsappLink(), ext: true },
+    { icon: Phone, title: 'Phone', text: MARGO_CONTACT.formattedPhone, cta: 'Call now', href: 'tel:+91' + MARGO_CONTACT.phone },
+    { icon: Mail, title: 'Email', text: MARGO_CONTACT.email, cta: 'Write an email', href: 'mailto:' + MARGO_CONTACT.email },
   ];
 
   return (
     <>
       <PageHeader
         center
-        eyebrow="Contact"
-        title={<>Start a conversation <Accent>about your money.</Accent></>}
-        lead="The first conversation is free, with no obligation. Choose whatever is easiest for you."
+        title="Let’s Connect"
+        sub="Your next chapter begins here."
+        lead="Whether you’re beginning your investment journey, exploring insurance solutions or seeking taxation support, we’re here to help."
       >
-        <div className="flex flex-wrap justify-center gap-2.5">
-          <button type="button" onClick={() => open({ source: 'Contact page header' })} className={btn('primary', 'h-12')}>
-            Send an enquiry <Arrow />
-          </button>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'h-12')}>
-            <WhatsAppIcon className="w-4 h-4" /> WhatsApp
-          </a>
-        </div>
+        <button type="button" onClick={() => open({ source: 'Contact page header' })} className={btn('primary', 'cta-grad h-12 px-7')}>
+          Book a Consultation <Arrow />
+        </button>
       </PageHeader>
 
-      <section className="bg-paper pb-16 lg:pb-24">
-        <Container>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="bg-paper pb-10 lg:pb-14">
+        <Container className="!max-w-[1180px]">
+          <div className="grid gap-2.5 grid-cols-2 lg:grid-cols-4">
             {methods.map((m, i) => {
               const inner = (
                 <>
-                  <span
-                    className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                      m.primary ? 'bg-on-deep/10 text-glow' : 'bg-paper text-accent group-hover:bg-brand group-hover:text-on-brand'
-                    }`}
-                  >
-                    <m.icon className="w-5 h-5" aria-hidden />
+                  <span className="flex items-center gap-2.5">
+                    <m.icon className={'w-5 h-5 shrink-0 ' + (m.primary ? 'text-glow' : 'text-accent')} aria-hidden />
+                    <span className={'font-serif font-medium text-[20px] lg:text-[22px] leading-none ' + (m.primary ? 'text-on-deep' : 'text-ink')}>{m.title}</span>
                   </span>
-                  <span className={`mt-6 block font-serif font-medium text-[22px] ${m.primary ? 'text-on-deep' : 'text-ink'}`}>{m.title}</span>
-                  <span className={`mt-1 block text-[14px] break-all ${m.primary ? 'text-on-deep/70' : 'text-ink/60'}`}>{m.text}</span>
-                  <span className={`mt-auto pt-6 inline-flex items-center gap-1.5 text-[13px] font-semibold ${m.primary ? 'text-glow' : 'text-ink'}`}>
+                  <span className={'mt-2.5 block text-[13.5px] lg:text-[14.5px] leading-snug [overflow-wrap:anywhere] tabular ' + (m.primary ? 'text-on-deep/75' : 'text-ink/70')}>{m.text}</span>
+                  <span className={'mt-auto pt-3.5 inline-flex items-center gap-1.5 text-[13px] font-semibold ' + (m.primary ? 'text-glow' : 'text-ink')}>
                     {m.cta} <Arrow />
                   </span>
                 </>
               );
-              const cls = `group h-full flex flex-col text-left rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1 cursor-pointer ${
-                m.primary ? 'bg-deep' : 'bg-alt'
-              }`;
+              const cls = 'group h-full w-full flex flex-col text-left rounded-xl p-4 lg:p-5 transition-transform duration-300 hover:-translate-y-1 cursor-pointer ' + (m.primary ? 'bg-deep' : 'bg-alt');
               return (
-                <Reveal key={m.title} delay={i * 0.07}>
+                <Reveal key={m.title} delay={i * 0.06}>
                   {m.href ? (
                     <a href={m.href} {...(m.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={cls}>
                       {inner}
                     </a>
                   ) : (
-                    <button type="button" onClick={m.onClick} className={`${cls} w-full`}>
+                    <button type="button" onClick={m.onClick} className={cls}>
                       {inner}
                     </button>
                   )}
@@ -109,20 +71,13 @@ export const ContactPage: React.FC = () => {
             })}
           </div>
 
-          <Reveal delay={0.2} className="mt-6 flex flex-col sm:flex-row gap-x-8 gap-y-2 text-[14px] text-ink/60">
+          <Reveal delay={0.15} className="mt-5 flex justify-center text-[14.5px] text-ink/65">
             <span className="inline-flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-accent" aria-hidden /> {MARGO_CONTACT.advisor} · {MARGO_CONTACT.location}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Clock className="w-4 h-4 text-accent" aria-hidden /> Replies on WhatsApp, a call or email, whichever you prefer
+              <MapPin className="w-4 h-4 text-accent" aria-hidden /> Margo · {MARGO_CONTACT.location}
             </span>
           </Reveal>
         </Container>
       </section>
-
-      <div className="bg-alt">
-        <FaqSection />
-      </div>
     </>
   );
 };

@@ -64,9 +64,9 @@ export const Reviews: React.FC = () => {
   const half = Math.ceil(all.length / 2);
 
   return (
-    <section className="bg-paper py-16 lg:py-24 overflow-hidden" aria-labelledby="reviews-title">
+    <section className="bg-paper py-12 lg:py-16 overflow-hidden" aria-labelledby="reviews-title">
       <Container>
-        <SectionHeader center id="reviews-title" eyebrow="Client stories" title={<>Trusted by families <Accent>across Mumbai.</Accent></>} />
+        <SectionHeader center id="reviews-title" title={<>What our <Accent>clients say</Accent></>} />
         {MARGO_CONTACT.googleReviewsUrl && (
           <div className="mt-4 flex justify-center">
             <a href={MARGO_CONTACT.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className={textLink}>

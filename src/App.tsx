@@ -20,7 +20,7 @@ const TITLE = 'Margo Advisory';
 function titleFor(route: Route) {
   switch (route.page) {
     case 'home':
-      return `${TITLE} | Financial advisor in Mumbai`;
+      return `${TITLE} | Mutual Funds, Insurance, Taxation & Wealth Creation`;
     case 'services':
       return `Services | ${TITLE}`;
     case 'service': {
@@ -28,9 +28,9 @@ function titleFor(route: Route) {
       return s ? `${s.title} | ${TITLE}` : `Not found | ${TITLE}`;
     }
     case 'about':
-      return `About me | ${TITLE}`;
+      return `About Us | ${TITLE}`;
     case 'contact':
-      return `Contact | ${TITLE}`;
+      return `Contact Us | ${TITLE}`;
     case 'faq':
       return `FAQ | ${TITLE}`;
     default:

@@ -4,13 +4,13 @@ import { PageHeader } from './ServicesPage';
 
 export const NotFoundPage: React.FC = () => (
   <div className="pb-24">
-    <PageHeader center eyebrow="Page not found" title={<>This page has <Accent>moved on.</Accent></>} lead="The link may be old. Everything Margo offers is a tap away.">
+    <PageHeader center title={<>This page has <Accent>moved.</Accent></>} lead="The link may be old. You can find everything Margo offers from the home page.">
       <div className="flex flex-wrap justify-center gap-2.5">
         <Link to="/" className={btn('primary')}>
           Go to the home page <Arrow />
         </Link>
         <Link to="/services" className={btn('secondary')}>
-          See services
+          Explore Our Services
         </Link>
       </div>
     </PageHeader>

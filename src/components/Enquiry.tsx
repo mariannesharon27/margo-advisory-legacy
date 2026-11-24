@@ -35,17 +35,17 @@ const SidePanel: React.FC = () => (
     <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-deep/70 via-deep/30 to-deep/95" />
     <div className="relative">
       <p className="font-serif font-medium text-[28px] leading-[1.15] text-on-deep">
-        Financial decisions, <span className="hl-deep">made clearer.</span>
+        Dream beyond today. <span className="hl-deep">Build beyond tomorrow.</span>
       </p>
       <p className="mt-3 text-[14px] leading-relaxed text-on-deep/70 max-w-xs">
-        A free first conversation about your investments, insurance or tax. No obligation, no pressure.
+        Mutual funds, insurance, taxation and wealth creation, designed around your goals.
       </p>
     </div>
     <div className="relative grid grid-cols-2 gap-6 pt-6 border-t border-on-deep/15 text-[13px]">
       <div>
         <p className="font-semibold text-on-deep">Prefer to chat?</p>
         <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-on-deep/75 hover:text-on-deep underline underline-offset-4 decoration-on-deep/30">
-          <WhatsAppIcon className="w-4 h-4" /> WhatsApp Marianne
+          <WhatsAppIcon className="w-4 h-4" /> WhatsApp Margo
         </a>
       </div>
       <div className="pl-6 border-l border-on-deep/15">
@@ -86,9 +86,9 @@ export const EnquiryProvider: React.FC<{ children: React.ReactNode }> = ({ child
     <div className="flex items-start justify-between gap-4">
       <div>
         <h2 id="enquiry-title" className="font-serif font-medium text-[24px] lg:text-[28px] leading-tight text-ink">
-          Book a free call
+          Book a Consultation
         </h2>
-        <p className="mt-1 text-[13px] text-ink/55">Share a few details and Marianne will get back to you.</p>
+        <p className="mt-1 text-[13px] text-ink/55">Share a few details. Our team will get in touch with you.</p>
         {!desktop && (
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 h-9 pl-2 pr-3.5 rounded-full bg-[#25D366]/12 text-[13px] font-semibold text-[#128C4B] dark:text-[#5BE38F]">
             <span className="w-6 h-6 rounded-full bg-[#25D366] flex items-center justify-center">
@@ -125,7 +125,7 @@ export const EnquiryProvider: React.FC<{ children: React.ReactNode }> = ({ child
             />
 
             {desktop ? (
-              <div className="absolute inset-x-0 top-[72px] px-5 sm:px-8 pointer-events-none">
+              <div className="absolute inset-x-0 top-[88px] px-5 sm:px-8 pointer-events-none">
                 <motion.div
                   role="dialog"
                   aria-modal="true"
@@ -133,7 +133,7 @@ export const EnquiryProvider: React.FC<{ children: React.ReactNode }> = ({ child
                   data-lenis-prevent
                   variants={{ hidden: { opacity: 0, y: -24, clipPath: 'inset(0 0 100% 0 round 14px)' }, shown: { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0 round 14px)' } }}
                   transition={{ duration: 0.55, ease: EASE }}
-                  className="pointer-events-auto max-w-[1440px] mx-auto max-h-[calc(100vh-96px)] overflow-y-auto rounded-2xl bg-paper shadow-[0_40px_100px_-30px_rgba(0,0,0,0.55)] p-3"
+                  className="pointer-events-auto max-w-[1440px] mx-auto max-h-[calc(100vh-104px)] overflow-y-auto rounded-2xl bg-paper shadow-[0_40px_100px_-30px_rgba(0,0,0,0.55)] p-3"
                 >
                   <div className="grid grid-cols-12 gap-3">
                     <div className="col-span-7 px-6 py-5">

@@ -21,6 +21,10 @@ export function currentRoute(): Route {
     .slice(BASE.length - 1)
     .replace(/^\/+|\/+$/g, '');
   const [head, sub] = path.split('/');
+  if (head === 'services' && sub && MOVED[sub]) {
+    window.history.replaceState(window.history.state, '', href('/services/' + MOVED[sub]));
+    return { page: 'service', id: MOVED[sub] };
+  }
   switch (head) {
     case '':
       return { page: 'home' };
@@ -37,6 +41,15 @@ export function currentRoute(): Route {
       return { page: 'notfound' };
   }
 }
+
+/** Pages from before the four-service structure. */
+const MOVED: Record<string, string> = {
+  'investment-planning': 'wealth-creation',
+  'financial-planning': 'wealth-creation',
+  'life-insurance': 'insurance-solutions',
+  'health-insurance': 'insurance-solutions',
+  'itr-services': 'taxation',
+};
 
 /** Stable key for a page: path only (query and hash don't change the page). */
 export const pageKey = () => window.location.pathname;

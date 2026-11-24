@@ -2,35 +2,31 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUp, Mail, Phone } from 'lucide-react';
 import { WhatsAppIcon } from './icons';
-import { MARGO_CONTACT, SERVICES, whatsappLink } from '../data/margoData';
+import { CREDENTIALS, MARGO_CONTACT, SERVICES, whatsappLink } from '../data/margoData';
 import type { Route } from '../routing';
 import { scrollToTarget } from '../lib/scroll';
 import { Accent, Arrow, Container, Link, Reveal, asset, btn } from './ui';
 import { Logo } from './Navbar';
 import { useEnquiry } from './Enquiry';
 
-/** The closing ask now lives inside the footer; pages still mount this, so it renders nothing. */
-export const CloseCta: React.FC = () => null;
-
 /** Footer over a Mumbai night photograph: closing ask, links, legal. */
 export const Footer: React.FC = () => {
   const { open } = useEnquiry();
   return (
-    <footer className="relative isolate overflow-hidden bg-deep text-white pb-24 lg:pb-8">
+    <footer className="relative isolate overflow-hidden bg-deep text-white pb-24 lg:pb-5">
       <img src={asset('images/mumbai-night.webp')} alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-10 w-full h-full object-cover opacity-45" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-deep/75 via-deep/90 to-deep" />
 
-      <Container className="pt-20 lg:pt-28">
-        <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end pb-14 lg:pb-20 border-b border-white/12">
+      <Container className="pt-12 lg:pt-14">
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-center pb-9 lg:pb-10 border-b border-white/12">
           <div className="lg:col-span-8">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-glow">First conversation is free</p>
-            <h2 className="mt-4 font-serif font-medium text-[34px] sm:text-[46px] lg:text-[60px] leading-[1.04] text-white">
-              Let’s make your money <Accent deep>make sense.</Accent>
+            <h2 className="font-serif font-medium text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.06] text-white">
+              Build your wealth. <Accent deep>Secure your future.</Accent>
             </h2>
           </div>
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5 lg:items-end lg:justify-end">
             <button type="button" onClick={() => open({ source: 'Footer' })} className={btn('light', '!bg-glow !text-deep h-12')}>
-              Book a free call <Arrow />
+              Schedule a Consultation <Arrow />
             </button>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg text-[14px] font-semibold text-white ring-1 ring-inset ring-white/30 hover:ring-white/70 transition-shadow">
               <WhatsAppIcon className="w-4 h-4" /> WhatsApp
@@ -38,41 +34,41 @@ export const Footer: React.FC = () => {
           </div>
         </Reveal>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 pt-12">
-          <div className="sm:col-span-2 lg:col-span-4">
+        <div className="grid gap-x-10 gap-y-7 grid-cols-2 lg:grid-cols-12 pt-9">
+          <div className="col-span-2 lg:col-span-4">
             <Link to="/" aria-label="Margo Advisory, home" className="inline-flex items-center gap-2">
               <Logo deep />
             </Link>
-            <p className="mt-4 text-[14px] leading-relaxed text-white/60 max-w-xs">
-              Plain-English advice on investments, insurance and tax from {MARGO_CONTACT.advisor}, Mumbai.
+            <p className="mt-3 text-[14px] leading-relaxed text-white/65 max-w-sm">
+              Comprehensive financial solutions across mutual funds, insurance, taxation and wealth creation, designed around your goals.
             </p>
           </div>
 
           <nav aria-label="Services" className="lg:col-span-3">
-            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/40 mb-3">Services</h3>
+            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/40 mb-2">Services</h3>
             <ul className="space-y-0.5">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <Link to={'/services/' + s.id} className="inline-flex min-h-9 items-center text-[14px] text-white/75 hover:text-white transition-colors">
-                    {s.title}
+                  <Link to={'/services/' + s.id} className="inline-flex min-h-8 items-center text-[14px] text-white/75 hover:text-white transition-colors">
+                    {s.navTitle}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Company" className="lg:col-span-2">
-            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/40 mb-3">Margo</h3>
+          <nav aria-label="Quick links" className="lg:col-span-2">
+            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/40 mb-2">Quick Links</h3>
             <ul className="space-y-0.5">
               {[
                 ['Home', '/'],
-                ['About me', '/about'],
-                ['All services', '/services'],
+                ['About Us', '/about'],
+                ['Services', '/services'],
                 ['FAQ', '/faq'],
-                ['Contact', '/contact'],
+                ['Contact Us', '/contact'],
               ].map(([n, to]) => (
                 <li key={n}>
-                  <Link to={to} className="inline-flex min-h-9 items-center text-[14px] text-white/75 hover:text-white transition-colors">
+                  <Link to={to} className="inline-flex min-h-8 items-center text-[14px] text-white/75 hover:text-white transition-colors">
                     {n}
                   </Link>
                 </li>
@@ -80,36 +76,36 @@ export const Footer: React.FC = () => {
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
-            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/40 mb-3">Contact</h3>
+          <div className="col-span-2 lg:col-span-3">
+            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/40 mb-2">Contact</h3>
             <ul className="space-y-0.5 text-[14px] text-white/75">
               <li>
-                <a href={'tel:+91' + MARGO_CONTACT.phone} className="inline-flex min-h-9 items-center gap-2 hover:text-white">
+                <a href={'tel:+91' + MARGO_CONTACT.phone} className="inline-flex min-h-8 items-center gap-2 hover:text-white">
                   <Phone className="w-3.5 h-3.5 text-glow" aria-hidden /> {MARGO_CONTACT.formattedPhone}
                 </a>
               </li>
               <li>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-2 hover:text-white">
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-2 hover:text-white">
                   <WhatsAppIcon className="w-3.5 h-3.5" /> WhatsApp
                 </a>
               </li>
               <li>
-                <button type="button" onClick={() => open({ source: 'Footer: email' })} className="inline-flex min-h-9 items-center gap-2 hover:text-white break-all text-left cursor-pointer">
+                <a href={'mailto:' + MARGO_CONTACT.email} className="inline-flex min-h-8 items-center gap-2 hover:text-white break-all">
                   <Mail className="w-3.5 h-3.5 text-glow shrink-0" aria-hidden /> {MARGO_CONTACT.email}
-                </button>
+                </a>
               </li>
-              <li className="min-h-9 flex items-center text-white/50">{MARGO_CONTACT.location}</li>
+              <li className="min-h-8 flex items-center text-white/55">{MARGO_CONTACT.location}</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 text-[12px] leading-relaxed text-white/45">
+        <div className="mt-8 pt-5 lg:pr-20 border-t border-white/12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 text-[12px] leading-relaxed text-white/45">
           <div>
-            <p>© {new Date().getFullYear()} Margo Advisory · {MARGO_CONTACT.advisor} · LIC Agency Code {MARGO_CONTACT.licAgencyCode}</p>
+            <p>© {new Date().getFullYear()} Margo Advisory · AMFI ARN-{CREDENTIALS.arn}</p>
             <p>Photography: Unsplash</p>
           </div>
           <p className="lg:max-w-md lg:text-right">
-            Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Insurance is the subject matter of solicitation.
+            Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Insurance is the subject matter of solicitation.
           </p>
           <button
             type="button"
@@ -150,14 +146,14 @@ export const MobileActionBar: React.FC<{ route: Route }> = ({ route }) => {
           animate={{ y: 0 }}
           exit={{ y: '130%' }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="action-bar lg:hidden fixed inset-x-3 bottom-3 z-40 rounded-xl bg-deep/95 backdrop-blur-md shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] mb-[env(safe-area-inset-bottom)]"
+          className="action-bar lg:hidden fixed inset-x-3 bottom-3 z-40 overflow-hidden rounded-xl bg-deep border-2 border-glow shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] mb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-2">
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 h-14 text-on-deep text-[14px] font-semibold border-r border-on-deep/10"
+              className="flex items-center justify-center gap-2 h-14 text-on-deep text-[14px] font-semibold border-r-2 border-glow"
             >
               <WhatsAppIcon className="w-[18px] h-[18px]" /> WhatsApp
             </a>

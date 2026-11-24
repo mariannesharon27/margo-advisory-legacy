@@ -126,8 +126,8 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
         <h3 className="mt-5 font-serif font-medium text-[26px] leading-tight text-ink">Thank you, {name.trim().split(' ')[0]}.</h3>
         <p className="mt-2 text-[14px] leading-relaxed text-ink/65 max-w-md">
           {status === 'sent'
-            ? 'Your enquiry has reached Marianne’s inbox. She’ll get back to you personally.'
-            : 'Your email app has opened with the enquiry written out. Press Send there and it reaches Marianne.'}
+            ? 'Your enquiry has reached us. Our team will get in touch with you.'
+            : 'Your email app has opened with the enquiry written out. Press Send there and it reaches our team.'}
         </p>
         <div className="mt-6 flex flex-wrap gap-2.5">
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'h-10 text-[13px]')}>
@@ -173,7 +173,7 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
           <Label htmlFor={id('topic')} required>
             Service you need
           </Label>
-          <Select id={id('topic')} data-field="topic" options={LEAD_TOPICS} placeholder="Choose a service" value={topic} onChange={(e) => setTopic(e.target.value)} err={errors.topic} aria-invalid={!!errors.topic} aria-describedby={errors.topic ? id('topic-e') : undefined} />
+          <Select id={id('topic')} data-field="topic" options={LEAD_TOPICS} placeholder="Select" value={topic} onChange={(e) => setTopic(e.target.value)} err={errors.topic} aria-invalid={!!errors.topic} aria-describedby={errors.topic ? id('topic-e') : undefined} />
           <Err id={id('topic-e')} msg={errors.topic} />
         </div>
         <div className="col-span-2 sm:col-span-2">
@@ -186,7 +186,7 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
           <Label htmlFor={id('msg')} optional>
             Message
           </Label>
-          <textarea id={id('msg')} rows={2} value={message} maxLength={600} onChange={(e) => setMessage(e.target.value)} className={`${field()} h-auto py-2.5 resize-none`} placeholder="e.g. I have two old LIC policies and want to know if they’re worth keeping." />
+          <textarea id={id('msg')} rows={2} value={message} maxLength={600} onChange={(e) => setMessage(e.target.value)} className={`${field()} h-auto py-2.5 resize-none no-scrollbar`} placeholder="e.g. I would like to start a SIP for my child’s education." />
         </div>
       </div>
 
@@ -202,7 +202,7 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
         <p className={`mt-4 text-[13px] font-medium ${ERR}`}>
           Couldn’t send just now. Please try again, or{' '}
           <a href={`mailto:${MARGO_CONTACT.email}`} className="underline">
-            email Marianne directly
+            email us directly
           </a>
           .
         </p>
@@ -213,7 +213,7 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
         {status === 'sending' ? 'Sending…' : 'Send enquiry'}
       </button>
       <p className="mt-3 hidden sm:flex items-center gap-1.5 text-[11px] text-ink/45">
-        <Lock className="w-3 h-3" aria-hidden /> Goes straight to Marianne’s email. We never ask for PAN, Aadhaar or bank details.
+        <Lock className="w-3 h-3" aria-hidden /> Goes straight to our inbox. We never ask for PAN, Aadhaar or bank details.
       </p>
     </form>
   );

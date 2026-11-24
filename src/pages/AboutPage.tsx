@@ -1,189 +1,134 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { BadgeCheck, Ear, Heart, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
-import { JARGON_TRANSLATIONS, MARGO_CONTACT, PROCESS, visibleStats, VALUES, whatsappLink } from '../data/margoData';
-import { Accent, Arrow, Container, EASE, Eyebrow, Link, Reveal, SECTION, SectionHeader, asset, btn } from '../components/ui';
+import { BadgeCheck } from 'lucide-react';
+import { ABOUT_INTRO, CREDENTIALS, MARGO_CONTACT, VALUES, VISION, whatsappLink } from '../data/margoData';
+import { Accent, Arrow, Container, Credential, EASE, H2, ICONS, Reveal, SECTION, SectionHeader, asset, btn } from '../components/ui';
 import { useEnquiry } from '../components/Enquiry';
-import { FaqList } from '../components/Faq';
+import { ProcessHorizontal } from '../components/Sections';
 import { WhatsAppIcon } from '../components/icons';
-import { Reviews } from './HomePage';
+import { Reviews } from '../components/Reviews';
 
-const VALUE_ICONS = [Sparkles, ShieldCheck, Ear, Heart];
+const LEFT = [
+  { title: 'AMFI', text: 'ARN – ' + CREDENTIALS.arn, note: 'Mutual fund distributor' },
+  { title: 'NISM', text: 'Series V-A Certified', note: 'Mutual fund distribution' },
+];
+const RIGHT = [
+  { title: 'LIC', text: 'Agency Code – ' + CREDENTIALS.licCode, note: 'Life insurance' },
+  { title: 'ICICI Lombard', text: 'Agency Code – ' + CREDENTIALS.iciciCode, note: 'Health & general insurance' },
+];
 
-/** A figure beside the portrait: big number, small label. */
-const Figure: React.FC<{ value: string; label: string; align?: 'left' | 'right'; delay: number }> = ({ value, label, align = 'left', delay }) => (
+/** A registration beside the portrait. */
+const Registration: React.FC<{ title: string; text: string; note: string; right?: boolean; delay: number }> = ({ title, text, note, right, delay }) => (
   <motion.div
-    initial={{ opacity: 0, x: align === 'left' ? -16 : 16 }}
+    initial={{ opacity: 0, x: right ? 16 : -16 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ duration: 0.7, delay, ease: EASE }}
-    className={align === 'right' ? 'lg:text-right' : ''}
+    className={right ? '' : 'lg:text-right'}
   >
-    <p className="font-sans font-semibold tracking-[-0.03em] text-[28px] lg:text-[36px] leading-none text-ink tabular">{value}</p>
-    <p className="mt-1.5 text-[12px] lg:text-[13px] text-ink/55">{label}</p>
+    <p className={'flex items-center gap-2 font-serif font-medium text-[23px] lg:text-[32px] leading-none text-ink ' + (right ? '' : 'lg:justify-end')}>
+      <BadgeCheck className="w-5 h-5 lg:w-6 lg:h-6 shrink-0 text-accent" aria-hidden /> {title}
+    </p>
+    <p className="mt-2 text-[13.5px] lg:text-[16px] font-semibold text-ink tabular">{text}</p>
+    <p className="mt-0.5 text-[13px] lg:text-[14px] text-ink/60">{note}</p>
   </motion.div>
 );
 
-/**
- * About Me: a big centred introduction, figures either side of the portrait,
- * her story, the work process, values and plain-English examples.
- */
 export const AboutPage: React.FC = () => {
   const { open } = useEnquiry();
-  const figures = [
-    ...visibleStats().map((s) => ({ value: s.value, label: s.label })),
-    { value: 'LIC', label: 'Agency Code ' + MARGO_CONTACT.licAgencyCode },
-    { value: 'Mumbai', label: 'Where she works' },
-  ];
-  const half = Math.ceil(figures.length / 2);
-  const left = figures.slice(0, half);
-  const right = figures.slice(half);
-
   return (
     <>
-      {/* Introduction */}
-      <section className="relative overflow-hidden bg-paper pt-28 lg:pt-32 pb-14 lg:pb-20">
+      {/* Founder */}
+      <section className="relative overflow-hidden bg-paper pt-30 lg:pt-32 pb-12 lg:pb-16">
         <div aria-hidden className="absolute inset-x-0 top-0 h-[70%] dot-grid opacity-50 [mask-image:radial-gradient(ellipse_at_top,black,transparent_65%)]" />
         <Container className="relative">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }} className="flex justify-center">
-            <Eyebrow>About me</Eyebrow>
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="text-center">
+            <h1 className="font-serif font-medium text-ink text-[38px] sm:text-[54px] lg:text-[68px] leading-[1.04]">Marianne Sharon Gomes</h1>
+            <p className="mt-1.5 font-serif font-medium text-[24px] sm:text-[28px] lg:text-[34px] leading-snug">
+              <Accent>Founder, Margo</Accent>
+            </p>
           </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
-            className="mt-5 mx-auto max-w-4xl text-center font-serif font-medium text-ink text-[36px] sm:text-[52px] lg:text-[68px] leading-[1.04]"
-          >
-            I’m Marianne Gomes. <Accent>Your financial partner.</Accent>
-          </motion.h1>
 
-          {/* Figures | portrait | figures */}
-          <div className="mt-10 lg:mt-14 grid gap-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
-            <div className="order-2 lg:order-1 grid grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-12">
-              {left.map((f, i) => (
-                <Figure key={f.label} {...f} delay={0.3 + i * 0.1} />
+          {/* Registrations | portrait | registrations */}
+          <div className="mt-6 lg:mt-8 grid gap-6 lg:gap-12 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+            <div className="order-2 lg:order-1 grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-6 lg:gap-10">
+              {LEFT.map((c, i) => (
+                <Registration key={c.title} {...c} delay={0.3 + i * 0.1} />
               ))}
             </div>
             <motion.div
               initial={{ opacity: 0, y: 30, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-              className="order-1 lg:order-2 relative mx-auto w-full max-w-[460px] lg:w-[460px] aspect-[4/4.2] rounded-2xl overflow-hidden bg-brand"
+              className="order-1 lg:order-2 relative mx-auto w-full max-w-[420px] lg:w-[400px] aspect-[4/4.1] rounded-2xl overflow-hidden bg-brand"
             >
               <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.22),transparent_60%)]" />
               <img
                 src={asset('images/marianne-cutout.webp')}
                 alt={'Portrait of ' + MARGO_CONTACT.advisor}
                 fetchPriority="high"
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[94%] w-auto max-w-none"
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[97%] w-auto max-w-none"
               />
             </motion.div>
-            <div className="order-3 grid grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-12">
-              {right.map((f, i) => (
-                <Figure key={f.label} {...f} align="right" delay={0.35 + i * 0.1} />
+            <div className="order-3 grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-6 lg:gap-10">
+              {RIGHT.map((c, i) => (
+                <Registration key={c.title} {...c} right delay={0.35 + i * 0.1} />
               ))}
             </div>
           </div>
 
-          <Reveal className="mt-12 lg:mt-14 mx-auto max-w-2xl text-center">
-            <p className="text-[17px] lg:text-[20px] leading-relaxed text-ink/75">
-              I help families and professionals in Mumbai make sense of investments, insurance and tax. I listen first, explain
-              every option in plain English, and never push a product you don’t need.
+          <Reveal className="mt-8 lg:mt-9 mx-auto max-w-3xl text-center">
+            <p className="text-[16px] lg:text-[19px] leading-relaxed text-ink/75">{ABOUT_INTRO}</p>
+            <p className="mt-5">
+              <Credential>{CREDENTIALS.itrYears}</Credential>
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-              <button type="button" onClick={() => open({ source: 'About me' })} className={btn('primary', 'h-12')}>
-                Book a free call <Arrow />
+            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+              <button type="button" onClick={() => open({ source: 'About Us' })} className={btn('primary', 'h-12')}>
+                Book a Consultation <Arrow />
               </button>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'h-12')}>
                 <WhatsAppIcon className="w-4 h-4" /> WhatsApp
               </a>
             </div>
-            <p className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-ink/55">
-              <span className="inline-flex items-center gap-1.5">
-                <BadgeCheck className="w-4 h-4 text-accent" aria-hidden /> LIC Agency Code {MARGO_CONTACT.licAgencyCode}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-accent" aria-hidden /> {MARGO_CONTACT.location}
-              </span>
-            </p>
           </Reveal>
         </Container>
       </section>
 
-      {/* Story */}
+      {/* Vision */}
       <section className={'bg-alt ' + SECTION}>
         <Container>
-          <div className="grid gap-10 lg:gap-16 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-5">
-              <div className="zoom group overflow-hidden rounded-2xl">
-                <img src={asset('images/consultation.webp')} alt="Marianne talking a client through options" loading="lazy" className="w-full aspect-[4/4.4] object-cover" />
-              </div>
+          <div className="grid gap-5 lg:gap-16 lg:grid-cols-12 lg:items-center">
+            <Reveal className="lg:col-span-6">
+              <H2 className="lg:!text-[56px]">The Vision Behind Margo</H2>
+              <p className="mt-2 font-serif font-medium text-[22px] lg:text-[29px] leading-snug">
+                <Accent>Building financial confidence across generations.</Accent>
+              </p>
             </Reveal>
-            <div className="lg:col-span-7">
-              <SectionHeader eyebrow="My story" title={<>Money talk shouldn’t feel <Accent>like a sales pitch.</Accent></>} />
-              <Reveal delay={0.1} className="mt-5 space-y-4 text-[15px] lg:text-[16px] leading-relaxed text-ink/70">
-                <p>Most people don’t avoid their finances because they don’t care. They avoid them because the usual conversations feel confusing, rushed and transactional.</p>
-                <p>I started Margo Advisory to change that. Whether you’re choosing life cover, filing a return or starting your first SIP, you deserve someone calm who explains the options, shares the trade-offs and lets you decide.</p>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <blockquote className="mt-7 border-l-[3px] border-accent pl-5 font-serif text-[20px] lg:text-[24px] leading-snug text-ink">
-                  <span className="hl">“You don’t need to know everything about money. You just need to understand yours.”</span>
-                </blockquote>
-              </Reveal>
-            </div>
+            <Reveal delay={0.1} className="lg:col-span-6 lg:border-l lg:border-accent/40 lg:pl-10 space-y-4 text-[16px] lg:text-[18px] leading-relaxed text-ink/75">
+              {VISION.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Work process */}
-      <section className={'bg-paper ' + SECTION}>
-        <Container>
-          <SectionHeader center eyebrow="Work process" title={<>How we’ll <Accent>work together.</Accent></>} lead="Every step is explained before it happens. You stay in control the whole way." />
-          <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.07} className="relative rounded-xl bg-alt p-5 lg:p-6">
-                <span className="font-serif font-medium text-[34px] leading-none text-accent/40 tabular">0{i + 1}</span>
-                <p className="mt-4 font-semibold text-[15px] text-ink">{p.title}</p>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-ink/60">{p.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <ProcessHorizontal />
 
       {/* Values */}
       <section className={'bg-alt ' + SECTION}>
         <Container>
-          <SectionHeader center eyebrow="What I stand for" title={<>Values you can <Accent>count on.</Accent></>} />
-          <div className="mt-10 grid gap-3 grid-cols-2 lg:grid-cols-4">
+          <SectionHeader center title="Our Core Values" />
+          <div className="mt-8 lg:mt-10 grid gap-2.5 sm:gap-3 grid-cols-2 lg:grid-cols-4">
             {VALUES.map((v, i) => {
-              const I = VALUE_ICONS[i];
+              const I = ICONS[v.icon];
               return (
-                <Reveal key={v.title} delay={i * 0.07} className="group rounded-xl bg-card ring-1 ring-ink/6 p-5 lg:p-6 transition-transform duration-300 hover:-translate-y-1">
-                  <span className="w-10 h-10 rounded-lg bg-alt text-accent flex items-center justify-center transition-colors group-hover:bg-brand group-hover:text-on-brand">
-                    <I className="w-5 h-5" aria-hidden />
-                  </span>
-                  <p className="mt-4 font-serif font-medium text-[18px] lg:text-[20px] text-ink">{v.title}</p>
-                  <p className="mt-1 text-[13px] lg:text-[14px] leading-relaxed text-ink/60">{v.text}</p>
+                <Reveal key={v.title} delay={i * 0.07} className="group rounded-xl bg-card ring-1 ring-ink/8 p-4 sm:p-5 lg:p-6">
+                  <I className="w-7 h-7 stroke-[1.5] text-accent transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden />
+                  <p className="mt-3 lg:mt-4 font-serif font-medium text-[19px] sm:text-[22px] lg:text-[24px] leading-[1.12] text-ink">{v.title}</p>
+                  <p className="mt-1.5 text-[13.5px] lg:text-[15px] leading-snug lg:leading-relaxed text-ink/65">{v.text}</p>
                 </Reveal>
               );
             })}
-          </div>
-        </Container>
-      </section>
-
-      {/* Plain English */}
-      <section className={'bg-paper ' + SECTION}>
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <SectionHeader eyebrow="Plain English, always" title={<>Jargon in, <Accent>sense out.</Accent></>} lead="A taste of how I explain things. Tap a term." />
-              <Link to="/services" className={btn('secondary', 'mt-7')}>
-                See my services <Arrow />
-              </Link>
-            </div>
-            <Reveal className="lg:col-span-8">
-              <FaqList items={JARGON_TRANSLATIONS.map((j) => ({ q: j.term, a: j.margoTranslation + ' ' + j.whyItMatters }))} />
-            </Reveal>
           </div>
         </Container>
       </section>

@@ -1,48 +1,50 @@
-/** Options in the lead form's "What do you need help with?" picker. */
-export type LeadTopic =
-  | 'Investment'
-  | 'Mutual Funds'
-  | 'Life Insurance'
-  | 'Health Insurance'
-  | 'Tax / ITR'
-  | 'Full Review';
+/** Options in the enquiry form's "Service you need" picker. */
+export type LeadTopic = 'Mutual Funds' | 'Insurance Solutions' | 'Taxation & Compliance' | 'Wealth Creation' | 'General Enquiry';
 
+export interface OfferGroup {
+  title: string;
+  /** Provider or other small line under the title. */
+  note?: string;
+  iconName: string;
+  /** Registration shown as a small verified label. */
+  credential?: string;
+  items: string[];
+}
 
 export interface ServiceItem {
   id: string;
+  /** Full name: cards, page heading, breadcrumb. */
   title: string;
-  /** One line for cards. */
+  /** Short name: menu, sidebar, footer. */
+  navTitle: string;
+  /** Small note after the name in the menu. */
+  navNote?: string;
   short: string;
-  /** Page headline line under the title. */
-  tagline: string;
-  description: string;
-  details: string[];
-  keyQuestions: string[];
-  whoItIsFor: string;
+  tagline?: string;
+  overview: string[];
+  whoItIsFor?: string;
   iconName: string;
-  category: string;
-  image: string;
-  imageAlt: string;
-  /** Lead-form topic this service pre-selects. */
+  /** Verified labels under the service overview. */
+  credentials: string[];
+  offerTitle: string;
+  offers: OfferGroup[];
+  /** Icons for the items of a single-group offer, in order. */
+  itemIcons?: string[];
+  support?: string[];
+  questions?: string[];
+  steps?: { title: string; text: string }[];
+  /** Shows the financial-year Budget & Tax Updates section. */
+  taxUpdates?: boolean;
+  disclaimer?: string;
+  cta: string;
   topic: LeadTopic;
 }
 
-export interface JargonTerm {
-  term: string;
-  category: string;
-  jargonDefinition: string;
-  margoTranslation: string;
-  whyItMatters: string;
-}
-
-export interface ClarityPath {
-  id: string;
+export interface TaxYear {
   label: string;
-  question: string;
-  margoPerspective: string;
-  actionSteps: string[];
-  recommendedServices: string[];
-  topic: LeadTopic;
+  newSlabs: [string, string][];
+  oldSlabs: [string, string][];
+  points: { title: string; text: string }[];
 }
 
 export interface Review {
@@ -55,4 +57,9 @@ export interface Review {
 export interface Faq {
   q: string;
   a: string;
+}
+
+export interface FaqGroup {
+  title: string;
+  items: Faq[];
 }

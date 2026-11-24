@@ -296,3 +296,36 @@ html[data-menu-open] .action-bar {
   background-clip: text;
   color: transparent;
 }
+
+/* Hero headline: two typefaces in every theme, a tight sans line over a serif italic line. */
+.hero-sans {
+  display: block;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.79em;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  word-spacing: 0.07em;
+  line-height: 1.12;
+}
+.hero-serif {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.06em;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  color: var(--t-accent);
+}
+[data-theme='green'] .hero-sans {
+  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  font-size: 0.86em;
+}
+[data-theme='green'] .hero-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+}
+/* Plain ground, easing into the next section's tint. No glow. */
+.hero-wash {
+  background: linear-gradient(to bottom, var(--t-paper) 50%, var(--t-alt));
+}
