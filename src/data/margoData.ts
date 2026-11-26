@@ -29,10 +29,17 @@ export const whatsappLink = (text = 'Hello Margo, I would like to connect with y
 
 export const LEAD_TOPICS: LeadTopic[] = ['Mutual Funds', 'Insurance Solutions', 'Taxation & Compliance', 'Wealth Creation', 'General Enquiry'];
 
+/** Home page headline (also used in the enquiry panel). */
+export const HERO = {
+  eyebrow: 'Mutual Funds · Insurance · Taxation · Wealth Creation',
+  line1: 'Invest. Protect. Grow.',
+  line2: 'Build beyond tomorrow.',
+};
+
 /** Credentials and trust bar under the hero. */
 export const TRUST_BAR = [
   { icon: 'ShieldCheck', title: 'AMFI', text: 'ARN-' + CREDENTIALS.arn },
-  { icon: 'Umbrella', title: 'LIC', text: 'Life Insurance' },
+  { icon: 'Umbrella', title: 'Life Insurance Corporation of India (LIC)', text: 'Life Insurance' },
   { icon: 'ShieldPlus', title: 'ICICI Lombard', text: 'General Insurance' },
   { icon: 'Award', title: 'NISM', text: 'Series V-A Certified' },
 ];
@@ -42,15 +49,17 @@ const AMFI_LABEL = 'AMFI ARN – ' + CREDENTIALS.arn;
 export const SERVICES: ServiceItem[] = [
   {
     id: 'mutual-funds',
-    title: 'Mutual Funds',
-    navTitle: 'Mutual Funds',
+    title: 'Mutual Fund Distribution',
+    navTitle: 'Mutual Fund Distribution',
     short: 'SIPs, lump-sum investments and long-term wealth creation through mutual funds.',
+    mobileShort: 'SIPs, lump sum and long-term investing.',
     overview: [
-      'Mutual funds offer a structured approach to investing across different asset classes, financial goals, risk profiles and investment horizons. At Margo, we facilitate mutual fund investments and provide ongoing servicing support.',
+      'From equity and debt to hybrid and index funds, Margo helps you understand investment opportunities aligned with your financial goals, risk appetite and investment horizon.',
+      'As an AMFI-registered Mutual Fund Distributor since 2026, we facilitate investments with a focus on financial awareness, transparency and long-term wealth creation.',
     ],
     iconName: 'ChartNoAxesCombined',
     credentials: [AMFI_LABEL, CREDENTIALS.nism],
-    offerTitle: 'What We Offer',
+    offerTitle: 'What We Distribute',
     offers: [
       {
         title: '',
@@ -75,12 +84,11 @@ export const SERVICES: ServiceItem[] = [
     id: 'insurance-solutions',
     title: 'Insurance Solutions',
     navTitle: 'Insurance Solutions',
-    navNote: 'Life, Health & General',
     short: 'Life, health and general insurance to protect what matters most.',
-    tagline: 'Protect what matters. Secure what lies ahead.',
+    mobileShort: 'Life, health and general cover.',
     overview: [
       'Insurance is an essential part of building a secure financial future. At Margo, we help individuals and families understand their insurance options, protect their financial commitments and prepare for life’s uncertainties.',
-      'From securing your children’s future to protecting your health and assets, we help you make informed insurance decisions.',
+      'From securing your future to protecting your health and assets, we help you make informed insurance decisions.',
     ],
     iconName: 'ShieldCheck',
     credentials: [],
@@ -101,22 +109,17 @@ export const SERVICES: ServiceItem[] = [
         items: ['Individual health insurance', 'Family floater plans', 'Health cover for parents', 'Super top-up plans', 'Motor insurance', 'Travel insurance'],
       },
     ],
-    support: [
-      'Understanding your protection requirements',
-      'Reviewing existing insurance policies',
-      'Explaining benefits, exclusions and policy conditions',
-      'Understanding premiums and coverage options',
-      'Assistance with documentation, renewals and claims',
-    ],
+    supportNote:
+      'Our support extends beyond the purchase of an insurance policy. We assist with policy documentation, renewal reminders, coverage reviews and claims-related procedures, ensuring continued support throughout your insurance journey.',
     cta: 'Book a Consultation',
     topic: 'Insurance Solutions',
   },
   {
     id: 'taxation',
     title: 'Taxation & Compliance',
-    navTitle: 'Taxation',
+    navTitle: 'Taxation & Compliance',
     short: 'Income tax (ITR) and Goods & Services Tax (GST) services, including filing, computation and compliance support.',
-    tagline: 'Simplifying taxes. Strengthening compliance.',
+    mobileShort: 'ITR and GST filing and compliance.',
     overview: [
       'At Margo, we simplify taxation for individuals, professionals and businesses. From understanding annual Budget amendments and selecting the appropriate tax regime to income tax filing and GST compliance, we help you navigate your tax responsibilities with clarity.',
       'Our support extends beyond filing, including return processing, refunds, outstanding demands and applicable rectifications.',
@@ -129,6 +132,15 @@ export const SERVICES: ServiceItem[] = [
         title: 'Income Tax',
         iconName: 'FileText',
         items: [
+          'Income tax return filing',
+          'Tax computation and regime comparison',
+          'Capital gains and advance tax',
+          'AIS and Form 26AS reconciliation',
+          'Return processing and refunds',
+          'Tax notices, demands and rectifications',
+          'And other related services',
+        ],
+        allItems: [
           'Income tax return filing',
           'Old vs. new tax regime comparison',
           'Annual Budget updates and implications',
@@ -146,6 +158,15 @@ export const SERVICES: ServiceItem[] = [
         iconName: 'ReceiptIndianRupee',
         // GST registration, refunds and notice assistance: the client asked to confirm this scope before publishing.
         items: [
+          'GST registration and amendments',
+          'GST return filing and compliance',
+          'GST liability computation',
+          'ITC and GSTR-2B reconciliation',
+          'Sales and purchase reconciliation',
+          'GST notices, demands and refunds',
+          'And other related services',
+        ],
+        allItems: [
           'GST registration assistance',
           'GSTR-1 and GSTR-3B filing',
           'Monthly and quarterly compliance',
@@ -173,13 +194,14 @@ export const SERVICES: ServiceItem[] = [
     title: 'Wealth Creation',
     navTitle: 'Wealth Creation',
     short: 'Goal-based savings and investment solutions for life’s important milestones.',
+    mobileShort: 'Goal-based savings for life’s milestones.',
     overview: [
       'Building wealth is about more than simply saving money. At Margo, we help you connect your savings and investments with your financial ambitions, life’s milestones and your family’s future.',
     ],
     whoItIsFor: 'Individuals, young professionals, parents, families and business owners looking to build long-term financial security.',
     iconName: 'Compass',
-    credentials: [AMFI_LABEL, CREDENTIALS.nism],
-    offerTitle: 'What’s Included',
+    credentials: [],
+    offerTitle: 'What We Offer',
     offers: [
       {
         title: '',
@@ -224,16 +246,6 @@ const OLD_REGIME: [string, string][] = [
   ['₹2.5 – 5 lakh', '5%'],
   ['₹5 – 10 lakh', '20%'],
   ['Above ₹10 lakh', '30%'],
-];
-
-/** What the section covers for every financial year. */
-export const TAX_UPDATE_TOPICS = [
-  'Annual Union Budget highlights',
-  'Financial year-specific tax slabs',
-  'Changes in deductions, exemptions and rebates',
-  'GST amendments and regulatory updates',
-  'Important filing deadlines',
-  'Implications for individuals and businesses',
 ];
 
 export const TAX_YEARS: TaxYear[] = [

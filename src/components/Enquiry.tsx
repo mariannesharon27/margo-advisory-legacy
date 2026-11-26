@@ -1,11 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { AnimatePresence, motion, type PanInfo } from 'motion/react';
 import { Phone, X } from 'lucide-react';
-import { MARGO_CONTACT, whatsappLink } from '../data/margoData';
+import { HERO, MARGO_CONTACT, SERVICES, whatsappLink } from '../data/margoData';
 import { lockScroll } from '../lib/scroll';
 import { LeadForm } from './LeadForm';
 import { WhatsAppIcon } from './icons';
-import { asset } from './ui';
+import { ICONS } from './ui';
 
 type Opts = { topic?: string; source?: string };
 type Ctx = { open: (o?: Opts) => void; close: () => void };
@@ -28,29 +28,36 @@ function useIsDesktop(trigger: unknown) {
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Right-hand panel of the desktop card: a finance photograph under the brand colour, with direct contacts. */
+/** Right-hand panel of the desktop card: plain navy, the headline, the four services, direct contacts. */
 const SidePanel: React.FC = () => (
-  <div className="relative overflow-hidden rounded-xl bg-deep h-full flex flex-col justify-between p-7">
-    <img src={asset('images/consultation.webp')} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity" />
-    <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-deep/70 via-deep/30 to-deep/95" />
-    <div className="relative">
-      <p className="font-serif font-medium text-[28px] leading-[1.15] text-on-deep">
-        Dream beyond today. <span className="hl-deep">Build beyond tomorrow.</span>
-      </p>
-      <p className="mt-3 text-[14px] leading-relaxed text-on-deep/70 max-w-xs">
-        Mutual funds, insurance, taxation and wealth creation, designed around your goals.
-      </p>
-    </div>
-    <div className="relative grid grid-cols-2 gap-6 pt-6 border-t border-on-deep/15 text-[13px]">
+  <div className="rounded-xl bg-deep h-full flex flex-col p-7">
+    <p className="font-serif font-medium text-[28px] leading-[1.15] text-on-deep">
+      {HERO.line1} <span className="hl-deep">{HERO.line2}</span>
+    </p>
+    <p className="mt-2.5 text-[14.5px] leading-relaxed text-on-deep/85">Mutual funds, insurance, taxation and wealth creation, designed around your goals.</p>
+    <ul className="mt-5 space-y-2.5">
+      {SERVICES.map((s) => {
+        const I = ICONS[s.iconName];
+        return (
+          <li key={s.id} className="flex items-center gap-3 text-[14.5px] font-medium text-on-deep">
+            <span className="w-8 h-8 shrink-0 rounded-lg bg-on-deep/10 text-glow flex items-center justify-center">
+              <I className="w-4 h-4" aria-hidden />
+            </span>
+            {s.navTitle}
+          </li>
+        );
+      })}
+    </ul>
+    <div className="mt-auto pt-5 border-t border-on-deep/15 grid grid-cols-2 gap-6 text-[13.5px]">
       <div>
         <p className="font-semibold text-on-deep">Prefer to chat?</p>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-on-deep/75 hover:text-on-deep underline underline-offset-4 decoration-on-deep/30">
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-on-deep/90 hover:text-on-deep underline underline-offset-4 decoration-on-deep/40">
           <WhatsAppIcon className="w-4 h-4" /> WhatsApp Margo
         </a>
       </div>
       <div className="pl-6 border-l border-on-deep/15">
         <p className="font-semibold text-on-deep">Questions?</p>
-        <a href={`tel:+91${MARGO_CONTACT.phone}`} className="mt-1.5 inline-flex items-center gap-1.5 text-on-deep/75 hover:text-on-deep">
+        <a href={`tel:+91${MARGO_CONTACT.phone}`} className="mt-1.5 inline-flex items-center gap-1.5 text-on-deep/90 hover:text-on-deep tabular">
           <Phone className="w-3.5 h-3.5" aria-hidden /> {MARGO_CONTACT.formattedPhone}
         </a>
       </div>

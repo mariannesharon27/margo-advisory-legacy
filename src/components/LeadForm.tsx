@@ -186,7 +186,7 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
           <Label htmlFor={id('msg')} optional>
             Message
           </Label>
-          <textarea id={id('msg')} rows={2} value={message} maxLength={600} onChange={(e) => setMessage(e.target.value)} className={`${field()} h-auto py-2.5 resize-none no-scrollbar`} placeholder="e.g. I would like to start a SIP for my child’s education." />
+          <textarea id={id('msg')} rows={4} value={message} maxLength={600} onChange={(e) => setMessage(e.target.value)} className={`${field()} !h-auto min-h-[104px] py-2.5 resize-none no-scrollbar`} placeholder="e.g. I would like to start a SIP for my child’s education." />
         </div>
       </div>
 

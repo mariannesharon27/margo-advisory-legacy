@@ -13,7 +13,7 @@ import { useEnquiry } from './Enquiry';
 export const Footer: React.FC = () => {
   const { open } = useEnquiry();
   return (
-    <footer className="relative isolate overflow-hidden bg-deep text-white pb-24 lg:pb-5">
+    <footer className="relative isolate overflow-hidden bg-deep text-white pb-6 lg:pb-5">
       <img src={asset('images/mumbai-night.webp')} alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-10 w-full h-full object-cover opacity-45" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-deep/75 via-deep/90 to-deep" />
 
@@ -99,10 +99,15 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-8 pt-5 lg:pr-20 border-t border-white/12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 text-[12px] leading-relaxed text-white/45">
+        <div className="mt-8 pt-5 lg:pr-20 border-t border-white/12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 text-[12px] leading-relaxed text-white/50">
           <div>
-            <p>© {new Date().getFullYear()} Margo Advisory · AMFI ARN-{CREDENTIALS.arn}</p>
-            <p>Photography: Unsplash</p>
+            <p className="text-white/70">© {new Date().getFullYear()} Margo Advisory</p>
+            <ul className="mt-1 flex flex-col lg:flex-row lg:flex-wrap lg:gap-x-2 tabular">
+              <li>AMFI ARN – {CREDENTIALS.arn}</li>
+              <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code (LIC) – {CREDENTIALS.licCode}</li>
+              <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code (ICICI Lombard) – {CREDENTIALS.iciciCode}</li>
+            </ul>
+            <p className="mt-1">Photography: Unsplash</p>
           </div>
           <p className="lg:max-w-md lg:text-right">
             Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Insurance is the subject matter of solicitation.
@@ -124,17 +129,27 @@ export const Footer: React.FC = () => {
 /** Phones only: WhatsApp and Send enquiry. On home it appears after the first screen. */
 export const MobileActionBar: React.FC<{ route: Route }> = ({ route }) => {
   const { open } = useEnquiry();
-  const [show, setShow] = useState(route.page !== 'home');
+  const [show, setShow] = useState(route.page !== 'home' && route.page !== 'contact');
 
   useEffect(() => {
-    if (route.page !== 'home') {
-      setShow(true);
+    // Never on Contact; never once the footer comes into view; on home only after the first screen.
+    if (route.page === 'contact') {
+      setShow(false);
       return;
     }
-    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.6);
+    const onScroll = () => {
+      const footer = document.querySelector('footer');
+      const footerIn = !!footer && footer.getBoundingClientRect().top < window.innerHeight - 8;
+      const pastHero = route.page !== 'home' || window.scrollY > window.innerHeight * 0.6;
+      setShow(pastHero && !footerIn);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [route]);
 
   return (
@@ -146,19 +161,19 @@ export const MobileActionBar: React.FC<{ route: Route }> = ({ route }) => {
           animate={{ y: 0 }}
           exit={{ y: '130%' }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="action-bar lg:hidden fixed inset-x-3 bottom-3 z-40 overflow-hidden rounded-xl bg-deep border-2 border-glow shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] mb-[env(safe-area-inset-bottom)]"
+          className="action-bar lg:hidden fixed inset-x-3 bottom-2.5 z-40 overflow-hidden rounded-xl bg-deep border-2 border-glow shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] mb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-2">
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 h-14 text-on-deep text-[14px] font-semibold border-r-2 border-glow"
+              className="flex items-center justify-center gap-2 h-10 text-on-deep text-[13px] font-semibold border-r-2 border-glow"
             >
-              <WhatsAppIcon className="w-[18px] h-[18px]" /> WhatsApp
+              <WhatsAppIcon className="w-4 h-4" /> WhatsApp
             </a>
-            <button type="button" onClick={() => open({ source: 'Phone action bar' })} className="flex items-center justify-center gap-2 h-14 text-on-deep text-[14px] font-semibold cursor-pointer">
-              <Mail className="w-4 h-4 text-glow" aria-hidden /> Send enquiry
+            <button type="button" onClick={() => open({ source: 'Phone action bar' })} className="flex items-center justify-center gap-2 h-10 text-on-deep text-[13px] font-semibold cursor-pointer">
+              <Mail className="w-[15px] h-[15px] text-glow" aria-hidden /> Send enquiry
             </button>
           </div>
         </motion.nav>

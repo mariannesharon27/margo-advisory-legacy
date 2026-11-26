@@ -111,10 +111,10 @@ export default function App() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="group hidden lg:flex fixed bottom-6 right-6 z-40 items-center h-14 rounded-full bg-[#25D366] text-white shadow-[0_14px_34px_-10px_rgba(37,211,102,0.7)] transition-transform duration-300 hover:-translate-y-0.5"
+            className="group hidden lg:flex fixed bottom-5 right-5 z-40 items-center h-12 rounded-full bg-[#25D366] text-white shadow-[0_14px_34px_-10px_rgba(37,211,102,0.7)] transition-transform duration-300 hover:-translate-y-0.5"
           >
-            <span className="w-14 h-14 flex items-center justify-center">
-              <WhatsAppIcon className="w-7 h-7 [&_path]:fill-white" />
+            <span className="w-12 h-12 flex items-center justify-center">
+              <WhatsAppIcon className="w-6 h-6 [&_path]:fill-white" />
             </span>
             <span className="max-w-0 overflow-hidden whitespace-nowrap text-[14px] font-semibold transition-[max-width,padding] duration-300 group-hover:max-w-[160px] group-hover:pr-5">
               Chat on WhatsApp

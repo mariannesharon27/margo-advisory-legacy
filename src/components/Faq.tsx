@@ -20,7 +20,7 @@ export const FaqList: React.FC<{ items: (Faq & { n?: number })[]; firstOpen?: bo
                 aria-expanded={on}
                 aria-controls={`${uid}-${i}`}
                 onClick={() => setOpen(on ? null : f.q)}
-                className="group w-full flex items-center gap-4 text-left py-4 lg:py-5 cursor-pointer"
+                className="group w-full flex items-center gap-4 text-left py-3.5 lg:py-4 cursor-pointer"
               >
                 <span className="text-[13px] font-semibold text-accent tabular w-6 shrink-0">{String(f.n ?? start + i).padStart(2, '0')}</span>
                 <span className="flex-grow text-[16px] lg:text-[18px] font-medium leading-snug text-ink">{f.q}</span>
@@ -43,7 +43,7 @@ export const FaqList: React.FC<{ items: (Faq & { n?: number })[]; firstOpen?: bo
                   transition={{ duration: 0.4, ease: EASE }}
                   className="overflow-hidden"
                 >
-                  <p className="pl-10 pr-4 lg:pr-12 pb-5 text-[15px] lg:text-[16px] leading-relaxed text-ink/68 max-w-3xl">{f.a}</p>
+                  <p className="pl-10 pr-4 lg:pr-14 pb-4 text-[15px] lg:text-[16px] leading-relaxed text-ink/68">{f.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

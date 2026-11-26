@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { whatsappLink } from '../data/margoData';
 import { FAQ_GROUPS } from '../data/faqs';
@@ -24,6 +24,28 @@ export const FaqPage: React.FC = () => {
   const hits = useMemo(() => searchFaqs(query), [query]);
   const more = useMemo(() => searchServiceFaqs(query), [query]);
   const total = hits.length + more.reduce((t, m) => t + m.hits.length, 0);
+  // Search results are numbered 01, 02, 03… straight through, service-page answers included.
+  const moreStarts = more.map((_, i) => hits.length + more.slice(0, i).reduce((t, m) => t + m.hits.length, 0) + 1);
+
+  // The category in view is highlighted in the sticky list.
+  const [current, setCurrent] = useState(FAQ_GROUPS[0].title);
+  useEffect(() => {
+    if (active) return;
+    const onScroll = () => {
+      // The last category whose heading has passed the line just under the header.
+      let on = FAQ_GROUPS[0].title;
+      for (const g of FAQ_GROUPS) {
+        const el = document.getElementById(anchor(g.title));
+        if (el && el.getBoundingClientRect().top <= 140) on = g.title;
+      }
+      // At the very bottom, the last category wins.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) on = FAQ_GROUPS[FAQ_GROUPS.length - 1].title;
+      setCurrent(on);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [active]);
 
   return (
     <>
@@ -62,26 +84,33 @@ export const FaqPage: React.FC = () => {
 
       <section className="bg-paper pb-12 lg:pb-16">
         <Container>
-          <div className="grid gap-10 lg:gap-14 lg:grid-cols-12">
+          <div className="grid gap-10 lg:gap-12 lg:grid-cols-12">
             <aside className="lg:col-span-4 xl:col-span-3 min-w-0 order-last lg:order-first">
-              <div className="lg:sticky lg:top-24">
-                <nav aria-label="FAQ categories" className="hidden lg:block border-l border-ink/12">
-                  {FAQ_GROUPS.map((g) => (
-                    <button
-                      key={g.title}
-                      type="button"
-                      onClick={() => {
-                        setQuery('');
-                        window.setTimeout(() => scrollToTarget(anchor(g.title)), 60);
-                      }}
-                      className="flex w-full items-center justify-between gap-3 -ml-px border-l-2 border-transparent pl-5 py-2.5 text-left text-[15px] font-medium text-ink/70 hover:text-ink hover:border-accent transition-colors cursor-pointer"
-                    >
-                      {g.title}
-                      <span className="text-[13px] text-ink/45 tabular">{g.items.length}</span>
-                    </button>
-                  ))}
+              <div className="lg:sticky lg:top-[80px] space-y-3">
+                <nav aria-label="FAQ categories" className="hidden lg:block rounded-xl bg-card ring-1 ring-ink/10 p-1.5">
+                  {FAQ_GROUPS.map((g) => {
+                    const on = !active && current === g.title;
+                    return (
+                      <button
+                        key={g.title}
+                        type="button"
+                        aria-current={on ? 'true' : undefined}
+                        onClick={() => {
+                          setQuery('');
+                          window.setTimeout(() => scrollToTarget(anchor(g.title)), 60);
+                        }}
+                        className={
+                          'flex w-full items-center justify-between gap-3 h-11 px-3.5 rounded-lg text-left text-[14.5px] font-semibold transition-colors cursor-pointer ' +
+                          (on ? 'bg-brand text-on-brand' : 'text-ink/75 hover:bg-alt hover:text-ink')
+                        }
+                      >
+                        {g.title}
+                        <span className={'text-[12.5px] tabular ' + (on ? 'text-on-brand/70' : 'text-ink/45')}>{g.items.length}</span>
+                      </button>
+                    );
+                  })}
                 </nav>
-                <div className="lg:mt-8 rounded-xl bg-alt p-5 lg:p-6">
+                <div className="rounded-xl bg-alt p-5 lg:p-6">
                   <p className="font-serif font-medium text-[23px] leading-snug text-ink">Didn’t find your answer?</p>
                   <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink/65">Send us your question. Our team will get in touch with you.</p>
                   <div className="mt-4 grid grid-cols-2 lg:grid-cols-1 gap-2">
@@ -102,7 +131,7 @@ export const FaqPage: React.FC = () => {
               </p>
               {!active &&
                 FAQ_GROUPS.map((g, i) => (
-                  <Reveal key={g.title} id={anchor(g.title)} className={'scroll-mt-24 ' + (i ? 'mt-10 lg:mt-12' : '')}>
+                  <Reveal key={g.title} id={anchor(g.title)} className={'scroll-mt-24 ' + (i ? 'mt-8 lg:mt-10' : '')}>
                     <h2 className="mb-4 font-serif font-medium text-[27px] lg:text-[36px] leading-tight text-ink">{g.title}</h2>
                     <FaqList items={g.items} start={STARTS[i]} firstOpen={i === 0} />
                   </Reveal>
@@ -112,7 +141,7 @@ export const FaqPage: React.FC = () => {
                   <h2 className="mb-4 font-serif font-medium text-[24px] lg:text-[30px] leading-tight text-ink">
                     {total} {total === 1 ? 'result' : 'results'} for “{query.trim()}”
                   </h2>
-                  {hits.length > 0 && <FaqList key={hits[0].q} items={hits} />}
+                  {hits.length > 0 && <FaqList key={hits[0].q} items={hits.map(({ q, a }) => ({ q, a }))} start={1} />}
                   {more.map((m, i) => (
                     <div key={m.id} className={hits.length || i ? 'mt-8' : ''}>
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4">
@@ -121,7 +150,7 @@ export const FaqPage: React.FC = () => {
                           View service <Arrow />
                         </Link>
                       </div>
-                      <FaqList key={m.hits[0].q} items={m.hits} firstOpen={hits.length === 0 && i === 0} />
+                      <FaqList key={m.hits[0].q} items={m.hits.map(({ q, a }) => ({ q, a }))} start={moreStarts[i]} firstOpen={hits.length === 0 && i === 0} />
                     </div>
                   ))}
                 </>

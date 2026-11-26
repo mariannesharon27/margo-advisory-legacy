@@ -149,9 +149,11 @@ export const SectionHeader: React.FC<{
   deep?: boolean;
   id?: string;
   center?: boolean;
+  /** Let the lead run wide (one line on large screens). */
+  wide?: boolean;
   className?: string;
-}> = ({ title, sub, lead, deep, id, center, className = '' }) => (
-  <Reveal className={`${center ? 'mx-auto text-center flex flex-col items-center' : ''} max-w-2xl ${className}`}>
+}> = ({ title, sub, lead, deep, id, center, wide, className = '' }) => (
+  <Reveal className={`${center ? 'mx-auto text-center flex flex-col items-center' : ''} ${wide ? 'max-w-6xl' : 'max-w-2xl'} ${className}`}>
     <H2 deep={deep} id={id}>
       {title}
     </H2>
@@ -160,7 +162,7 @@ export const SectionHeader: React.FC<{
         <Accent deep={deep}>{sub}</Accent>
       </p>
     )}
-    {lead && <p className={`mt-3 text-[15px] lg:text-[17px] leading-relaxed max-w-xl ${deep ? 'text-on-deep/70' : 'text-ink/65'}`}>{lead}</p>}
+    {lead && <p className={`mt-3 text-[15px] lg:text-[17px] leading-relaxed ${wide ? 'max-w-xl xl:max-w-none' : 'max-w-xl'} ${deep ? 'text-on-deep/70' : 'text-ink/65'}`}>{lead}</p>}
   </Reveal>
 );
 
@@ -184,5 +186,26 @@ export const Credential: React.FC<{ children: React.ReactNode; className?: strin
   </span>
 );
 
+/** Phones: content folded under "Read more", closed by default. Desktop: always open. */
+export const MoreOnMobile: React.FC<{ children: React.ReactNode; label?: string; className?: string; center?: boolean }> = ({ children, label = 'Read more', className = '', center }) => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <div className={(open ? 'block ' : 'hidden ') + 'lg:block ' + className}>{children}</div>
+      <div className={'lg:hidden mt-3 ' + (center ? 'text-center' : '')}>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex items-center gap-1 min-h-9 text-[14px] font-semibold text-ink underline decoration-accent/60 underline-offset-4 cursor-pointer"
+        >
+          {open ? 'Show less' : label}
+          <ArrowRight aria-hidden className={'w-4 h-4 transition-transform ' + (open ? '-rotate-90' : 'rotate-90')} />
+        </button>
+      </div>
+    </>
+  );
+};
+
 /** Section padding. */
-export const SECTION = 'py-12 lg:py-16';
+export const SECTION = 'py-10 lg:py-16';

@@ -297,35 +297,51 @@ html[data-menu-open] .action-bar {
   color: transparent;
 }
 
-/* Hero headline: two typefaces in every theme, a tight sans line over a serif italic line. */
+/* Hero headline: two typefaces in every theme, a tight sans line over a serif italic line, close in size. */
 .hero-sans {
   display: block;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.79em;
+  font-size: 0.86em;
   font-weight: 700;
-  letter-spacing: -0.045em;
-  word-spacing: 0.07em;
-  line-height: 1.12;
+  letter-spacing: -0.04em;
+  word-spacing: 0.06em;
+  line-height: 1.14;
+  color: var(--t-on-deep);
 }
 .hero-serif {
   display: block;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.06em;
+  font-size: 0.98em;
   font-style: italic;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.04;
-  color: var(--t-accent);
+  letter-spacing: -0.01em;
+  line-height: 1.06;
+  color: var(--t-glow);
 }
 [data-theme='green'] .hero-sans {
   font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
-  font-size: 0.86em;
+  font-size: 0.9em;
 }
 [data-theme='green'] .hero-serif {
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
 }
-/* Plain ground, easing into the next section's tint. No glow. */
-.hero-wash {
-  background: linear-gradient(to bottom, var(--t-paper) 50%, var(--t-alt));
+/* Fine grid behind the hero, fading out from the centre. */
+.hero-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--t-on-deep) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--t-on-deep) 5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black, transparent);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black, transparent);
+}
+
+/* Header text over the navy hero (home page, before scrolling). The services panel stays light. */
+.on-dark {
+  --color-ink: var(--t-on-deep);
+  --color-accent: var(--t-glow);
+}
+.on-dark .on-light {
+  --color-ink: var(--t-ink);
+  --color-accent: var(--t-accent);
 }

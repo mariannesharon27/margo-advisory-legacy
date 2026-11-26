@@ -22,7 +22,7 @@ const LINKS = [
   { name: 'Home', to: '/', match: ['home'] },
   { name: 'About Us', to: '/about', match: ['about'] },
   { name: 'FAQ', to: '/faq', match: ['faq'] },
-  { name: 'Contact', to: '/contact', match: ['contact'] },
+  { name: 'Contact Us', to: '/contact', match: ['contact'] },
 ];
 
 export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
@@ -69,6 +69,8 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
           /* The top bar slides away on scroll and while the phone menu is open. */
           scrolled || open ? '-translate-y-8' : ''
         } ${
+          route.page === 'home' && !scrolled && !open ? 'on-dark ' : ''
+        }${
           scrolled || open || route.page === 'service' ? 'bg-paper/90 backdrop-blur-xl border-ink/8 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.25)]' : 'bg-paper/0 border-transparent'
         }`}
       >
@@ -118,7 +120,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -6, scale: 0.98 }}
                     transition={{ duration: 0.2, ease: EASE }}
-                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[720px] origin-top"
+                    className="on-light absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[680px] origin-top"
                   >
                     <div className="grid grid-cols-2 gap-1 p-2 rounded-2xl bg-card ring-1 ring-ink/8 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.4)]">
                       {SERVICES.map((s) => {
@@ -129,10 +131,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
                               <Icon className="w-4 h-4" aria-hidden />
                             </span>
                             <span>
-                              <span className="block text-[14px] font-semibold text-ink">
-                                {s.navTitle}
-                                {s.navNote && <span className="font-normal text-ink/55"> – {s.navNote}</span>}
-                              </span>
+                              <span className="block text-[14px] font-semibold text-ink">{s.navTitle}</span>
                               <span className="block text-[12px] leading-snug text-ink/55 mt-0.5">{s.short}</span>
                             </span>
                           </Link>

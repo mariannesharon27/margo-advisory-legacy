@@ -9,6 +9,8 @@ export interface OfferGroup {
   /** Registration shown as a small verified label. */
   credential?: string;
   items: string[];
+  /** Full list behind a "View all services" link. */
+  allItems?: string[];
 }
 
 export interface ServiceItem {
@@ -17,20 +19,20 @@ export interface ServiceItem {
   title: string;
   /** Short name: menu, sidebar, footer. */
   navTitle: string;
-  /** Small note after the name in the menu. */
-  navNote?: string;
   short: string;
-  tagline?: string;
   overview: string[];
   whoItIsFor?: string;
   iconName: string;
+  /** Shorter line for phones. */
+  mobileShort: string;
   /** Verified labels under the service overview. */
   credentials: string[];
   offerTitle: string;
   offers: OfferGroup[];
   /** Icons for the items of a single-group offer, in order. */
   itemIcons?: string[];
-  support?: string[];
+  /** Short paragraph after the offerings. */
+  supportNote?: string;
   questions?: string[];
   steps?: { title: string; text: string }[];
   /** Shows the financial-year Budget & Tax Updates section. */

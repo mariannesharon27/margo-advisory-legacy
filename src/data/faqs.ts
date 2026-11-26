@@ -44,8 +44,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
 export const SERVICE_FAQS: Record<string, FaqGroup[]> = {
   'mutual-funds': [
   { title: "", items: [
-    { q: "What is the difference between direct and regular mutual fund plans?", a: "Direct plans are purchased without a distributor and generally have lower expense ratios. Regular plans include distribution and servicing support. At Margo, we facilitate investments through regular plans and assist you throughout your investment journey." },
     { q: "Can you help me understand my existing mutual fund investments?", a: "Yes. We can help you understand your existing holdings, fund categories, associated risks, costs and investment objectives, enabling you to make informed decisions." },
+    { q: "What is the difference between direct and regular mutual fund plans?", a: "Direct plans are purchased without a distributor and generally have lower expense ratios. Regular plans include distribution and servicing support. At Margo, we facilitate investments through regular plans and assist you throughout your investment journey." },
     { q: "What is a Step-Up SIP and how does it work?", a: "A Step-Up SIP allows you to increase your investment contribution periodically. As your income grows, gradually increasing your SIP can help you work towards your long-term financial goals." },
     { q: "What is a Systematic Investment Plan (SIP)?", a: "A SIP allows you to invest a fixed amount in a mutual fund at regular intervals. It encourages disciplined investing and helps you gradually work towards your financial goals." },
     { q: "What is a Systematic Withdrawal Plan (SWP)?", a: "An SWP allows you to withdraw a specified amount from your mutual fund investments at regular intervals. It can help manage cash flow while the remaining investment continues to be subject to market performance." },
