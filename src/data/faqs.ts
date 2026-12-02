@@ -43,7 +43,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
 /** FAQs shown on each service page. */
 export const SERVICE_FAQS: Record<string, FaqGroup[]> = {
   'mutual-funds': [
-  { title: "", items: [
+  { title: "Mutual Funds", items: [
     { q: "Can you help me understand my existing mutual fund investments?", a: "Yes. We can help you understand your existing holdings, fund categories, associated risks, costs and investment objectives, enabling you to make informed decisions." },
     { q: "What is the difference between direct and regular mutual fund plans?", a: "Direct plans are purchased without a distributor and generally have lower expense ratios. Regular plans include distribution and servicing support. At Margo, we facilitate investments through regular plans and assist you throughout your investment journey." },
     { q: "What is a Step-Up SIP and how does it work?", a: "A Step-Up SIP allows you to increase your investment contribution periodically. As your income grows, gradually increasing your SIP can help you work towards your long-term financial goals." },
@@ -87,6 +87,15 @@ export const SERVICE_FAQS: Record<string, FaqGroup[]> = {
     { q: "Can I claim GST paid on my business purchases?", a: "Eligible registered businesses can claim Input Tax Credit on qualifying purchases, subject to GST provisions and documentation requirements." },
     { q: "What happens if my GST records do not match GSTR-2B?", a: "We assist in identifying discrepancies between your purchase records and GSTR-2B, including missing invoices and differences in tax amounts." },
     { q: "Can you help if I have missed a GST filing deadline or received a notice?", a: "Yes. We help you understand pending compliance requirements, applicable late fees, interest and available corrective measures. Complex matters may require specialist assistance." },
+  ] },
+  ],
+  // Written for the site from the page's "Questions We'll Answer"; the client should review the answers.
+  'wealth-creation': [
+  { title: "Wealth Creation", items: [
+    { q: "How much should I save and invest every month?", a: "It depends on your income, expenses, existing commitments and the goals you are working towards. We help you understand your monthly cash flow and how a regular saving or investment amount can fit into your budget." },
+    { q: "How can I build a corpus for my child’s future?", a: "Starting early and saving consistently can make a meaningful difference. We help you estimate the amount you may need for education and other milestones, and explore suitable long-term savings and investment options." },
+    { q: "How can I plan for multiple financial goals simultaneously?", a: "Listing your goals with their timelines and priorities helps you allocate savings to each of them. Short-term and long-term goals may need different approaches, and we help you understand the options for each." },
+    { q: "How can I make my existing savings work towards my goals?", a: "We review your existing savings, investments and insurance policies to understand how they align with your goals, and help you identify any gaps." },
   ] },
   ],
 };

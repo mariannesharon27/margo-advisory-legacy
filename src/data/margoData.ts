@@ -31,14 +31,13 @@ export const LEAD_TOPICS: LeadTopic[] = ['Mutual Funds', 'Insurance Solutions', 
 
 /** Home page headline (also used in the enquiry panel). */
 export const HERO = {
-  eyebrow: 'Mutual Funds · Insurance · Taxation · Wealth Creation',
   line1: 'Invest. Protect. Grow.',
   line2: 'Build beyond tomorrow.',
 };
 
 /** Credentials and trust bar under the hero. */
 export const TRUST_BAR = [
-  { icon: 'ShieldCheck', title: 'AMFI', text: 'ARN-' + CREDENTIALS.arn },
+  { icon: 'ShieldCheck', title: 'AMFI', text: 'Mutual Fund Distribution' },
   { icon: 'Umbrella', title: 'Life Insurance Corporation of India (LIC)', text: 'Life Insurance' },
   { icon: 'ShieldPlus', title: 'ICICI Lombard', text: 'General Insurance' },
   { icon: 'Award', title: 'NISM', text: 'Series V-A Certified' },
@@ -219,12 +218,6 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     itemIcons: ['Target', 'GraduationCap', 'House', 'PiggyBank', 'TrendingUp', 'Users', 'Percent', 'CalendarSync'],
-    questions: [
-      'How much should I save and invest every month?',
-      'How can I build a corpus for my child’s future?',
-      'How can I plan for multiple financial goals simultaneously?',
-      'How can I make my existing savings work towards my goals?',
-    ],
     cta: 'Schedule a Consultation',
     topic: 'Wealth Creation',
   },

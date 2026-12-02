@@ -42,21 +42,14 @@ const Words: React.FC<{ text: string; delay: number }> = ({ text, delay }) => (
   </>
 );
 
-/** Navy, full width and centred: the line of services, the headline, the intro, two buttons, then the credentials. */
+/** Navy, full width and centred: the headline, the intro, two buttons, then the credentials. */
 const Hero: React.FC = () => {
   const { open } = useEnquiry();
   return (
     <section className="relative overflow-hidden bg-deep text-on-deep pt-24" aria-labelledby="hero-title">
-      {/* A fine grid, fading out towards the edges. Nothing else behind the type. */}
-      <div aria-hidden className="hero-grid absolute inset-0" />
       <Container className="relative">
         <div className="mx-auto max-w-5xl lg:min-h-[min(470px,calc(100svh-300px))] flex flex-col items-center justify-center text-center pt-10 pb-9 lg:py-14">
-          <motion.p {...up(0)} className="flex items-center gap-3 whitespace-nowrap text-[min(2.45vw,12px)] sm:text-[12px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.22em] text-glow">
-            <span aria-hidden className="hidden sm:block w-8 h-px bg-glow/60" />
-            {HERO.eyebrow}
-            <span aria-hidden className="hidden sm:block w-8 h-px bg-glow/60" />
-          </motion.p>
-          <h1 id="hero-title" className="mt-4 lg:mt-5 whitespace-nowrap text-[9.4vw] sm:text-[52px] md:text-[60px] lg:text-[72px] xl:text-[78px]">
+          <h1 id="hero-title" className="whitespace-nowrap text-[9.4vw] sm:text-[52px] md:text-[60px] lg:text-[72px] xl:text-[78px]">
             <span className="hero-sans">
               <Words text={HERO.line1} delay={0.1} />
             </span>{' '}

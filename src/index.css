@@ -326,15 +326,6 @@ html[data-menu-open] .action-bar {
   font-family: 'Instrument Serif', Georgia, serif;
   font-weight: 400;
 }
-/* Fine grid behind the hero, fading out from the centre. */
-.hero-grid {
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--t-on-deep) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--t-on-deep) 5%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black, transparent);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, black, transparent);
-}
 
 /* Header text over the navy hero (home page, before scrolling). The services panel stays light. */
 .on-dark {

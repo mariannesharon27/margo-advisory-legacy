@@ -6,7 +6,6 @@ import { SERVICE_FAQS } from '../data/faqs';
 import type { OfferGroup, ServiceItem } from '../types';
 import { Arrow, Container, Credential, EASE, H2, ICONS, Link, Reveal, btn } from '../components/ui';
 import { useEnquiry } from '../components/Enquiry';
-import { FaqList } from '../components/Faq';
 import { FaqGroups } from '../components/FaqGroups';
 import { TaxUpdates } from '../components/TaxUpdates';
 import { WhatsAppIcon } from '../components/icons';
@@ -211,7 +210,7 @@ export const ServiceDetailPage: React.FC<{ service: ServiceItem }> = ({ service:
 
               {faqs && (
                 <Block title="Frequently Asked Questions">
-                  {faqs.length > 1 ? <FaqGroups groups={faqs} /> : <FaqList items={faqs[0].items} />}
+                  <FaqGroups groups={faqs} />
                 </Block>
               )}
 
