@@ -38,13 +38,13 @@
   --t-paper: #FDFBF7;
   --t-alt: #F6F0E3;
   --t-card: #FFFFFF;
-  --t-ink: #0B1A5C;
-  --t-ink-2: #14278A;
+  --t-ink: #091650;
+  --t-ink-2: #12237E;
   --t-accent: #8F6F2C;
-  --t-brand: #0B1A5C;
+  --t-brand: #091650;
   --t-on-brand: #FDFBF7;
   --t-glow: #D2B06A;
-  --t-deep: #0B1A5C;
+  --t-deep: #091650;
   --t-on-deep: #FDFBF7;
   --t-muted: #8C7A6B;
   --t-display: 'Cormorant Garamond', Georgia, serif;
@@ -58,16 +58,16 @@
 }
 
 [data-theme='classic'][data-mode='dark'] {
-  --t-paper: #071345;
-  --t-alt: #0B1A55;
-  --t-card: #10205F;
+  --t-paper: #06103E;
+  --t-alt: #0A174D;
+  --t-card: #0E1C57;
   --t-ink: #F3EDE1;
   --t-ink-2: #FFFFFF;
   --t-accent: #D6B672;
   --t-brand: #1A2C85;
   --t-on-brand: #F3EDE1;
   --t-glow: #D6B672;
-  --t-deep: #0D1C5E;
+  --t-deep: #0B1854;
   --t-on-deep: #F3EDE1;
   --t-muted: #A99A88;
 }
