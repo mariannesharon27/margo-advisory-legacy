@@ -3,26 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Margo Advisory | Mutual Funds, Insurance, Taxation &amp; Wealth Creation</title>
+    <title>Margo Finserv | Mutual Funds, Insurance, Taxation &amp; Wealth Creation</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="theme-color" content="#FDFBF7" />
+    <meta property="og:site_name" content="Margo Finserv" />
     <meta name="description" content="Bringing together investments, insurance and taxation to help individuals, families and businesses build wealth, protect what matters and embrace the future with confidence." />
-    <meta property="og:title" content="Margo Advisory | Dream beyond today. Build beyond tomorrow." />
+    <meta property="og:title" content="Margo Finserv | Invest. Protect. Grow. Build beyond tomorrow." />
     <meta property="og:description" content="Comprehensive financial solutions across mutual funds, insurance, taxation and wealth creation, designed around your goals." />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <script>
-      /* Theme + mode before first paint: ?theme=…&mode=…, else this visit’s choice, else Classic light (the default on every new visit). */
+      /* One colour theme (navy and gold). Mode before first paint: ?mode=…, else this visit’s choice, else light. */
       (function () {
         var d = document.documentElement;
         try {
           var p = new URLSearchParams(location.search);
-          var t = p.get("theme"), m = p.get("mode");
-          if (t === "green" || t === "classic") sessionStorage.setItem("margo-theme", t);
+          var m = p.get("mode");
           if (m === "dark" || m === "light") sessionStorage.setItem("margo-mode", m);
-          d.dataset.theme = sessionStorage.getItem("margo-theme") === "green" ? "green" : "classic";
+          d.dataset.theme = "classic";
           d.dataset.mode = sessionStorage.getItem("margo-mode") === "dark" ? "dark" : "light";
         } catch (e) { d.dataset.theme = "classic"; d.dataset.mode = "light"; }
       })();

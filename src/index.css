@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Themes: <html data-theme="classic|green" data-mode="light|dark">
+ * Theme: <html data-theme="classic" data-mode="light|dark"> (navy and gold)
  *   classic  the client's own: ivory, navy, champagne gold; Cormorant Garamond + Plus Jakarta Sans
- *   green    recommended: white, forest, emerald + lime; Geist
  * Components use only these tokens (bg-paper, text-ink, bg-deep, text-on-deep, ...).
  *   paper   page ground          alt    quiet section ground     card  raised surface
  *   ink     text, primary button deep   always-dark band          on-deep  text on deep
@@ -39,13 +38,13 @@
   --t-paper: #FDFBF7;
   --t-alt: #F6F0E3;
   --t-card: #FFFFFF;
-  --t-ink: #121824;
-  --t-ink-2: #283247;
+  --t-ink: #0B1A5C;
+  --t-ink-2: #14278A;
   --t-accent: #8F6F2C;
-  --t-brand: #1B2333;
+  --t-brand: #0B1A5C;
   --t-on-brand: #FDFBF7;
   --t-glow: #D2B06A;
-  --t-deep: #121824;
+  --t-deep: #0B1A5C;
   --t-on-deep: #FDFBF7;
   --t-muted: #8C7A6B;
   --t-display: 'Cormorant Garamond', Georgia, serif;
@@ -59,58 +58,21 @@
 }
 
 [data-theme='classic'][data-mode='dark'] {
-  --t-paper: #0C111A;
-  --t-alt: #121926;
-  --t-card: #161F2E;
+  --t-paper: #071345;
+  --t-alt: #0B1A55;
+  --t-card: #10205F;
   --t-ink: #F3EDE1;
   --t-ink-2: #FFFFFF;
   --t-accent: #D6B672;
-  --t-brand: #1D283B;
+  --t-brand: #1A2C85;
   --t-on-brand: #F3EDE1;
   --t-glow: #D6B672;
-  --t-deep: #161F2E;
+  --t-deep: #0D1C5E;
   --t-on-deep: #F3EDE1;
   --t-muted: #A99A88;
 }
 
-[data-theme='green'] {
-  --t-paper: #FFFFFF;
-  --t-alt: #F3F7F2;
-  --t-card: #FFFFFF;
-  --t-ink: #0B1F16;
-  --t-ink-2: #1A3A2B;
-  --t-accent: #12804A;
-  --t-brand: #1D5A3E;
-  --t-on-brand: #FFFFFF;
-  --t-glow: #B8EC70;
-  --t-deep: #0D2A1E;
-  --t-on-deep: #F1F7F2;
-  --t-muted: #5D6F65;
-  --t-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
-  --t-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --t-display-weight: 500;
-  --t-display-track: -0.03em;
-  /* Inter Tight's x-height is far taller than Cormorant's: match visual size. */
-  --t-display-adjust: 0.46;
-  --t-hl-style: italic;
-  --t-hl-font: 'Instrument Serif', Georgia, serif;
-  --t-hl-weight: 400;
-}
 
-[data-theme='green'][data-mode='dark'] {
-  --t-paper: #07120D;
-  --t-alt: #0C1B14;
-  --t-card: #10231A;
-  --t-ink: #E8F2EB;
-  --t-ink-2: #FFFFFF;
-  --t-accent: #72D79D;
-  --t-brand: #1D5A3E;
-  --t-on-brand: #FFFFFF;
-  --t-glow: #B8EC70;
-  --t-deep: #10231A;
-  --t-on-deep: #E8F2EB;
-  --t-muted: #8FA597;
-}
 
 @layer base {
   html {
@@ -187,9 +149,6 @@ html.lenis body {
 .hl-deep {
   color: var(--t-glow);
 }
-[data-theme='green'] .hl {
-  color: var(--t-ink);
-}
 
 /* Reviews: endless vertical / horizontal scroll, paused on hover. */
 @keyframes marquee-y {
@@ -265,16 +224,6 @@ html[data-menu-open] .action-bar {
   --t-cta-to: #8F6F2C;
   --t-cta-text: #FFFFFF;
 }
-[data-theme='green'] {
-  --t-cta-from: #23A363;
-  --t-cta-to: #12663F;
-  --t-cta-text: #FFFFFF;
-}
-[data-theme='green'][data-mode='dark'] {
-  --t-cta-from: #8EE0A8;
-  --t-cta-to: #3FB979;
-  --t-cta-text: #07120D;
-}
 [data-theme='classic'][data-mode='dark'] {
   --t-cta-from: #E6C98A;
   --t-cta-to: #C5A059;
@@ -317,14 +266,6 @@ html[data-menu-open] .action-bar {
   letter-spacing: -0.01em;
   line-height: 1.06;
   color: var(--t-glow);
-}
-[data-theme='green'] .hero-sans {
-  font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
-  font-size: 0.9em;
-}
-[data-theme='green'] .hero-serif {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
 }
 
 /* Header text over the navy hero (home page, before scrolling). The services panel stays light. */

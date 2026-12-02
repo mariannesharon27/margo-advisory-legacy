@@ -13,7 +13,7 @@ const LEFT = [
   { title: 'NISM', text: 'Series V-A Certified', note: 'Mutual fund distribution' },
 ];
 const RIGHT = [
-  { title: 'Life Insurance Corporation of India (LIC)', text: 'Agency Code – ' + CREDENTIALS.licCode, note: 'Life insurance' },
+  { title: 'Life Insurance Corporation of India', text: 'Agency Code – ' + CREDENTIALS.licCode, note: 'Life insurance' },
   { title: 'ICICI Lombard', text: 'Agency Code – ' + CREDENTIALS.iciciCode, note: 'Health & general insurance' },
 ];
 
@@ -45,7 +45,7 @@ export const AboutPage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="text-center">
             <h1 className="font-serif font-medium text-ink text-[38px] sm:text-[54px] lg:text-[68px] leading-[1.04]">Marianne Sharon Gomes</h1>
             <p className="mt-1.5 font-serif font-medium text-[24px] sm:text-[28px] lg:text-[34px] leading-snug">
-              <Accent>Founder, Margo</Accent>
+              <Accent>Founder, Margo Finserv</Accent>
             </p>
           </motion.div>
 
@@ -61,15 +61,9 @@ export const AboutPage: React.FC = () => {
               initial={{ opacity: 0, y: 30, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-              className="relative mx-auto w-full max-w-[330px] lg:w-[340px] aspect-[4/4.1] rounded-2xl overflow-hidden bg-brand"
+              className="relative mx-auto w-full max-w-[330px] lg:w-[340px] aspect-[4/4.6] rounded-2xl overflow-hidden bg-alt"
             >
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.22),transparent_60%)]" />
-              <img
-                src={asset('images/marianne-cutout.webp')}
-                alt={'Portrait of ' + MARGO_CONTACT.advisor}
-                fetchPriority="high"
-                className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[97%] w-auto max-w-none"
-              />
+              <img src={asset('images/marianne-about.jpg')} alt={'Portrait of ' + MARGO_CONTACT.advisor} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-top" />
             </motion.div>
             {/* Income tax experience, in the same style as the registrations, directly below the photograph */}
             <Registration center title="Income Tax Return Filing" text="7 Years of Experience" note="Individuals, professionals and businesses" delay={0.45} />
@@ -83,11 +77,11 @@ export const AboutPage: React.FC = () => {
 
           <Reveal className="mt-7 lg:mt-8 mx-auto max-w-3xl text-center">
             <p className="text-[16px] lg:text-[19px] leading-relaxed text-ink/75">{ABOUT_INTRO}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-              <button type="button" onClick={() => open({ source: 'About Us' })} className={btn('primary', 'h-12')}>
+            <div className="mt-6 mx-auto grid grid-cols-2 gap-2.5 w-full max-w-[420px]">
+              <button type="button" onClick={() => open({ source: 'About Us' })} className={btn('primary', 'h-12 w-full px-3')}>
                 Book a Consultation <Arrow />
               </button>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'h-12')}>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'h-12 w-full px-3')}>
                 <WhatsAppIcon className="w-4 h-4" /> WhatsApp
               </a>
             </div>

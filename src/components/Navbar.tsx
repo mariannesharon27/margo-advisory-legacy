@@ -10,11 +10,11 @@ import { ThemeToggle } from './ThemeToggle';
 import { TopBar } from './TopBar';
 import { useEnquiry } from './Enquiry';
 
-/** Wordmark only: "Margo" with a small "Advisory" beneath. */
+/** Wordmark only: "Margo" with a small "Finserv" beneath. */
 export const Logo: React.FC<{ deep?: boolean }> = ({ deep }) => (
   <span className="flex flex-col leading-none">
     <span className={'font-serif font-semibold text-[24px] tracking-tight ' + (deep ? 'text-on-deep' : 'text-ink')}>Margo</span>
-    <span className={'mt-0.5 text-[9px] font-semibold uppercase tracking-[0.32em] ' + (deep ? 'text-glow' : 'text-accent')}>Advisory</span>
+    <span className={'mt-0.5 text-[9px] font-semibold uppercase tracking-[0.32em] ' + (deep ? 'text-glow' : 'text-accent')}>Finserv</span>
   </span>
 );
 
@@ -80,7 +80,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
         <TopBar />
         <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <Link to="/" aria-label="Margo Advisory, home" className="shrink-0">
+            <Link to="/" aria-label="Margo Finserv, home" className="shrink-0">
               <Logo />
             </Link>
           </div>
@@ -150,7 +150,7 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
-            <ThemeToggle compact />
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => openEnquiry({ source: 'Navbar' })}
@@ -219,9 +219,8 @@ export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
               </div>
 
               <div className="mt-auto pt-4 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[13px] font-semibold text-ink/60">Theme</span>
-                  <ThemeToggle />
+                <div className="flex justify-end -mr-2">
+                  <ThemeToggle label />
                 </div>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'w-full h-11')}>
                   <WhatsAppIcon className="w-[18px] h-[18px]" /> Chat on WhatsApp

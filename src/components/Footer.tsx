@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
 
         <div className="grid gap-x-10 gap-y-7 grid-cols-2 lg:grid-cols-12 pt-9">
           <div className="col-span-2 lg:col-span-4">
-            <Link to="/" aria-label="Margo Advisory, home" className="inline-flex items-center gap-2">
+            <Link to="/" aria-label="Margo Finserv, home" className="inline-flex items-center gap-2">
               <Logo deep />
             </Link>
             <p className="mt-3 text-[14px] leading-relaxed text-white/65 max-w-sm">
@@ -101,11 +101,11 @@ export const Footer: React.FC = () => {
 
         <div className="mt-8 pt-5 lg:pr-20 border-t border-white/12 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 text-[12px] leading-relaxed text-white/50">
           <div>
-            <p className="text-white/70">© {new Date().getFullYear()} Margo Advisory</p>
+            <p className="text-white/70">© {new Date().getFullYear()} Margo Finserv</p>
             <ul className="mt-1 flex flex-col lg:flex-row lg:flex-wrap lg:gap-x-2 tabular">
               <li>AMFI ARN – {CREDENTIALS.arn}</li>
-              <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code (LIC) – {CREDENTIALS.licCode}</li>
-              <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code (ICICI Lombard) – {CREDENTIALS.iciciCode}</li>
+              <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code, Life Insurance Corporation of India – {CREDENTIALS.licCode}</li>
+              <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code, ICICI Lombard – {CREDENTIALS.iciciCode}</li>
             </ul>
             <p className="mt-1">Photography: Unsplash</p>
           </div>

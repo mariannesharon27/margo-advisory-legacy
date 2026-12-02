@@ -36,7 +36,7 @@ export async function sendLeadEmail(l: Lead): Promise<boolean> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: `Website enquiry: ${l.topic} — ${l.name}`,
+        _subject: `Margo Finserv enquiry: ${l.topic} — ${l.name}`,
         ...(l.email ? { _replyto: l.email, email: l.email } : {}),
         name: l.name,
         phone: l.phone,

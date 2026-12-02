@@ -15,7 +15,7 @@ import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { FaqPage } from './pages/FaqPage';
 
-const TITLE = 'Margo Advisory';
+const TITLE = 'Margo Finserv';
 
 function titleFor(route: Route) {
   switch (route.page) {

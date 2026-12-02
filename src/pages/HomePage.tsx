@@ -117,14 +117,14 @@ const MeetMarianne: React.FC = () => {
         <div className="grid gap-8 lg:gap-16 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-5">
             <div className="zoom group overflow-hidden rounded-2xl bg-alt max-w-[460px] lg:max-w-none mx-auto">
-              <img src={asset('images/marianne-portrait.webp')} alt={'Portrait of ' + MARGO_CONTACT.advisor} loading="lazy" className="w-full aspect-[4/4.4] lg:aspect-[4/4.2] object-cover object-top" />
+              <img src={asset('images/marianne-home.jpg')} alt={'Portrait of ' + MARGO_CONTACT.advisor} loading="lazy" className="w-full aspect-[4/4.4] lg:aspect-[4/4.2] object-cover object-[50%_62%]" />
             </div>
           </Reveal>
           <div className="lg:col-span-7">
             <Reveal>
               <H2>Meet Marianne Sharon Gomes</H2>
               <p className="mt-2 font-serif font-medium text-[21px] sm:text-[24px] lg:text-[27px] leading-snug">
-                <Accent>Founder, Margo</Accent>
+                <Accent>Founder, Margo Finserv</Accent>
               </p>
             </Reveal>
             <Reveal delay={0.08} className="mt-5 space-y-3.5 text-[15px] lg:text-[16.5px] leading-relaxed text-ink/70 max-w-2xl">

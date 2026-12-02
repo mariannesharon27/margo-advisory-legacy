@@ -38,7 +38,7 @@ export const HERO = {
 /** Credentials and trust bar under the hero. */
 export const TRUST_BAR = [
   { icon: 'ShieldCheck', title: 'AMFI', text: 'Mutual Fund Distribution' },
-  { icon: 'Umbrella', title: 'Life Insurance Corporation of India (LIC)', text: 'Life Insurance' },
+  { icon: 'Umbrella', title: 'Life Insurance Corporation of India', text: 'Life Insurance' },
   { icon: 'ShieldPlus', title: 'ICICI Lombard', text: 'General Insurance' },
   { icon: 'Award', title: 'NISM', text: 'Series V-A Certified' },
 ];
@@ -95,7 +95,7 @@ export const SERVICES: ServiceItem[] = [
     offers: [
       {
         title: 'Life Insurance',
-        note: 'Life Insurance Corporation of India (LIC)',
+        note: 'Life Insurance Corporation of India',
         iconName: 'Umbrella',
         credential: 'LIC Agency Code – ' + CREDENTIALS.licCode,
         items: ['Term insurance', 'Endowment plans', 'Money-back policies', 'Children’s future plans', 'Whole life insurance', 'Policy servicing and claim assistance'],
