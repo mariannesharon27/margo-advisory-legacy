@@ -10,7 +10,7 @@ export const MARGO_CONTACT = {
   phone: '9930074680',
   formattedPhone: '+91 99300 74680',
   whatsappNumber: '919930074680',
-  email: 'margoadvisory@gmail.com',
+  email: 'margofinserv@gmail.com',
   location: 'Mumbai, India',
   /** Google Business reviews link. Leave empty until the profile is live. */
   googleReviewsUrl: '',
