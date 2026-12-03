@@ -1,12 +1,11 @@
 import { MARGO_CONTACT } from '../data/margoData';
 
 /**
- * Formspree endpoint, e.g. https://formspree.io/f/abcdwxyz
- * Set VITE_FORMSPREE_ENDPOINT in .env (local) or as a GitHub Actions variable
- * (deploy). Enquiries are emailed to Margo through it. While it is empty, the
- * form falls back to opening the visitor's email app with the enquiry typed in.
+ * Formspree form that emails every enquiry to Margo Finserv.
+ * VITE_FORMSPREE_ENDPOINT (in .env or a GitHub Actions variable) overrides it.
  */
-export const FORMSPREE_ENDPOINT = (import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '').trim();
+const DEFAULT_ENDPOINT = 'https://formspree.io/f/maejwnjb';
+export const FORMSPREE_ENDPOINT = ((import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '').trim() || DEFAULT_ENDPOINT).trim();
 
 export interface Lead {
   name: string;
@@ -18,17 +17,33 @@ export interface Lead {
   source?: string;
 }
 
-export function leadMessage(l: Lead) {
-  const lines = ['New website enquiry.', `Name: ${l.name}`, `Phone: ${l.phone}`];
-  if (l.email) lines.push(`Email: ${l.email}`);
-  lines.push(`Service: ${l.topic}`);
-  if (l.bestTime) lines.push(`Best time to call: ${l.bestTime}`);
-  if (l.message) lines.push(`Message: ${l.message}`);
-  lines.push(`Source: ${l.source || 'Website'}`);
+/** "Mutual Funds" → "Mutual Funds"; "General Enquiry" → "your services". */
+const about = (topic: string) => (!topic || topic === 'General Enquiry' ? 'your services' : topic);
+
+/** The enquiry as a short letter, as Margo Finserv reads it in the email. */
+export function leadLetter(l: Lead) {
+  const lines = ['Hello Margo Finserv,', '', `I would like to talk about ${about(l.topic)}.`];
+  if (l.message) lines.push('', l.message);
+  lines.push('', `Please contact me on ${l.phone}${l.bestTime ? `, preferably in the ${l.bestTime.split(' ')[0].toLowerCase()}` : ''}.`);
+  lines.push('', 'Regards,', l.name);
   return lines.join('\n');
 }
 
-/** Sends the enquiry to Margo's inbox via Formspree. Resolves true on success. */
+export const leadSubject = (l: Lead) => `New enquiry: ${l.topic} | ${l.name} | Margo Finserv`;
+
+/** The letter followed by the details, for the email-app fallback. */
+export function leadMessage(l: Lead) {
+  const details = [`Name: ${l.name}`, `Mobile: ${l.phone}`];
+  if (l.email) details.push(`Email: ${l.email}`);
+  details.push(`Service: ${l.topic}`);
+  if (l.bestTime) details.push(`Best time to call: ${l.bestTime}`);
+  return leadLetter(l) + '\n\n---\n' + details.join('\n');
+}
+
+/**
+ * Sends the enquiry to Margo Finserv's inbox via Formspree. Resolves true on success.
+ * Formspree lists the fields in the email in this order, labelled with these names.
+ */
 export async function sendLeadEmail(l: Lead): Promise<boolean> {
   if (!FORMSPREE_ENDPOINT) return false;
   try {
@@ -36,15 +51,16 @@ export async function sendLeadEmail(l: Lead): Promise<boolean> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        _subject: `Margo Finserv enquiry: ${l.topic} — ${l.name}`,
-        ...(l.email ? { _replyto: l.email, email: l.email } : {}),
-        name: l.name,
-        phone: l.phone,
-        service: l.topic,
-        best_time: l.bestTime || '-',
-        message: l.message || '-',
-        source: l.source || 'Website',
-        consent: 'Agreed to be contacted about this enquiry',
+        _subject: leadSubject(l),
+        ...(l.email ? { _replyto: l.email } : {}),
+        Enquiry: leadLetter(l),
+        Name: l.name,
+        Mobile: l.phone,
+        ...(l.email ? { email: l.email } : {}),
+        Service: l.topic,
+        'Best time to call': l.bestTime || 'Any time',
+        'Sent from': `${typeof document !== 'undefined' ? document.title.split(' | ')[0] + ' page' : 'Website'}${l.source ? ` (${l.source})` : ''}`,
+        Consent: 'Agreed to be contacted about this enquiry',
       }),
     });
     return res.ok;
@@ -53,9 +69,9 @@ export async function sendLeadEmail(l: Lead): Promise<boolean> {
   }
 }
 
-/** Fallback when Formspree is not set up: the visitor's own email app, enquiry pre-filled. */
+/** Fallback if Formspree cannot be reached: the visitor's own email app, enquiry pre-filled. */
 export const leadMailto = (l: Lead) =>
-  `mailto:${MARGO_CONTACT.email}?subject=${encodeURIComponent(`Website enquiry: ${l.topic} — ${l.name}`)}&body=${encodeURIComponent(leadMessage(l))}`;
+  `mailto:${MARGO_CONTACT.email}?subject=${encodeURIComponent(leadSubject(l))}&body=${encodeURIComponent(leadMessage(l))}`;
 
 /** Indian mobile: 10 digits starting 6-9, optional +91 / 0 prefix. */
 export function normalisePhone(raw: string): string | null {

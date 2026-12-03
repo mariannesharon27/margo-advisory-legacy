@@ -107,7 +107,6 @@ export const Footer: React.FC = () => {
               <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code, Life Insurance Corporation of India – {CREDENTIALS.licCode}</li>
               <li><span aria-hidden className="hidden lg:inline mr-2">·</span>IRDAI Agency Code, ICICI Lombard – {CREDENTIALS.iciciCode}</li>
             </ul>
-            <p className="mt-1">Photography: Unsplash</p>
           </div>
           <p className="lg:max-w-md lg:text-right">
             Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Insurance is the subject matter of solicitation.

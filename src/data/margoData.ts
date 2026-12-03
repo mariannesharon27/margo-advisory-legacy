@@ -24,7 +24,7 @@ export const CREDENTIALS = {
   itrYears: '7 Years of Experience in Income Tax Return Filing',
 };
 
-export const whatsappLink = (text = 'Hello Margo, I would like to connect with you about your services.') =>
+export const whatsappLink = (text = 'Hello Margo Finserv, I would like to talk about your services.') =>
   `https://wa.me/${MARGO_CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
 export const LEAD_TOPICS: LeadTopic[] = ['Mutual Funds', 'Insurance Solutions', 'Taxation & Compliance', 'Wealth Creation', 'General Enquiry'];

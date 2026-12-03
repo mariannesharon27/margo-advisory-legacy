@@ -78,7 +78,7 @@ export const ServiceDetailPage: React.FC<{ service: ServiceItem }> = ({ service:
   const menu = [s, ...SERVICES.filter((x) => x.id !== s.id)];
   const faqs = SERVICE_FAQS[s.id];
   const single = s.offers.length === 1 ? s.offers[0] : null;
-  const wa = whatsappLink('Hello Margo, I would like to know more about ' + s.title + '.');
+  const wa = whatsappLink('Hello Margo Finserv, I would like to talk about ' + s.title + '.');
 
   return (
     <>
