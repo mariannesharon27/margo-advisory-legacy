@@ -40,9 +40,17 @@ export function leadMessage(l: Lead) {
   return leadLetter(l) + '\n\n---\n' + details.join('\n');
 }
 
+/** "Home page", "Mutual Fund Distribution page"… plus which button opened the form. */
+function sentFrom(source?: string) {
+  const title = typeof document !== 'undefined' ? document.title : '';
+  const page = !title || title.startsWith('Margo Finserv') ? 'Home' : title.split(' | ')[0];
+  const where = source && !source.includes('page') ? `, ${source.replace(/^Navbar$/, 'top menu').replace(/^Hero$/, 'top of the page')}` : '';
+  return `${page} page${where}`;
+}
+
 /**
  * Sends the enquiry to Margo Finserv's inbox via Formspree. Resolves true on success.
- * Formspree lists the fields in the email in this order, labelled with these names.
+ * Each key is the label Formspree shows; `email` also becomes the reply-to address.
  */
 export async function sendLeadEmail(l: Lead): Promise<boolean> {
   if (!FORMSPREE_ENDPOINT) return false;
@@ -52,14 +60,13 @@ export async function sendLeadEmail(l: Lead): Promise<boolean> {
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         _subject: leadSubject(l),
-        ...(l.email ? { _replyto: l.email } : {}),
         Enquiry: leadLetter(l),
         Name: l.name,
         Mobile: l.phone,
         ...(l.email ? { email: l.email } : {}),
         Service: l.topic,
         'Best time to call': l.bestTime || 'Any time',
-        'Sent from': `${typeof document !== 'undefined' ? document.title.split(' | ')[0] + ' page' : 'Website'}${l.source ? ` (${l.source})` : ''}`,
+        'Sent from': sentFrom(l.source),
         Consent: 'Agreed to be contacted about this enquiry',
       }),
     });
