@@ -82,7 +82,8 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
   const validate = (): Errors => {
     const e: Errors = {};
     if (name.trim().length < 2) e.name = 'Please enter your full name.';
-    if (!normalisePhone(phone)) e.phone = 'Enter a 10-digit mobile number.';
+    if (phone.length !== 10) e.phone = 'Mobile number must be exactly 10 digits.';
+    else if (!normalisePhone(phone)) e.phone = 'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.';
     if (email.trim() && !validEmail(email)) e.email = 'Check the email address.';
     if (!topic) e.topic = 'Choose what you need help with.';
     if (!consent) e.consent = 'Please tick this so Margo can contact you.';
@@ -159,7 +160,30 @@ export const LeadForm: React.FC<{ initialTopic?: string; source?: string; autoFo
           <Label htmlFor={id('phone')} required>
             Mobile number
           </Label>
-          <input id={id('phone')} data-field="phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? id('phone-e') : undefined} className={field(errors.phone)} placeholder="98XXX XXXXX" />
+          {/* Exactly 10 digits: anything else is stripped as you type, and a +91 / 0 prefix pasted in is dropped. */}
+          <div className="relative">
+            <span aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[15px] text-ink/55 tabular">+91</span>
+            <input
+              id={id('phone')}
+              data-field="phone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              pattern="[6-9][0-9]{9}"
+              value={phone}
+              onChange={(e) => {
+                const raw = e.target.value;
+                let d = raw.replace(/\D/g, '');
+                if (/^\s*\+\s*91/.test(raw) || (d.length > 10 && d.startsWith('91'))) d = d.slice(2);
+                else if (d.length > 10 && d.startsWith('0')) d = d.slice(1);
+                setPhone(d.slice(0, 10));
+              }}
+              aria-invalid={!!errors.phone}
+              aria-describedby={errors.phone ? id('phone-e') : undefined}
+              className={field(errors.phone) + ' pl-12 tabular'}
+              placeholder="10-digit mobile number"
+            />
+          </div>
           <Err id={id('phone-e')} msg={errors.phone} />
         </div>
         <div className="sm:col-span-2">
