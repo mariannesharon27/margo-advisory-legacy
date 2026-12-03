@@ -1,252 +1,339 @@
-import { ServiceItem, JargonTerm, ClarityPath } from '../types';
+import type { LeadTopic, Review, ServiceItem, TaxYear } from '../types';
+
+/*
+ * ALL site copy and facts live here (FAQs are in faqs.ts). Components render
+ * from these exports. Wording follows the client's change list, Margo.docx.
+ */
 
 export const MARGO_CONTACT = {
-  advisor: 'Marianne Gomes',
-  licAgencyCode: '02788931',
+  advisor: 'Marianne Sharon Gomes',
   phone: '9930074680',
   formattedPhone: '+91 99300 74680',
+  whatsappNumber: '919930074680',
   email: 'margoadvisory@gmail.com',
-  whatsappUrl: 'https://wa.me/919930074680?text=Hello%20Margo%20Advisory%2C%20I%20would%20like%20to%20start%20a%20conversation%20about%20my%20financial%20planning.',
   location: 'Mumbai, India',
+  /** Google Business reviews link. Leave empty until the profile is live. */
+  googleReviewsUrl: '',
 };
+
+export const CREDENTIALS = {
+  arn: '369090',
+  nism: 'NISM Series V-A Certified',
+  licCode: '02788931',
+  iciciCode: 'ILGD00071438',
+  itrYears: '7 Years of Experience in Income Tax Return Filing',
+};
+
+export const whatsappLink = (text = 'Hello Margo Finserv, I would like to talk about your services.') =>
+  `https://wa.me/${MARGO_CONTACT.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+export const LEAD_TOPICS: LeadTopic[] = ['Mutual Funds', 'Insurance Solutions', 'Taxation & Compliance', 'Wealth Creation', 'General Enquiry'];
+
+/** Home page headline (also used in the enquiry panel). */
+export const HERO = {
+  line1: 'Invest. Protect. Grow.',
+  line2: 'Build beyond tomorrow.',
+};
+
+/** Credentials and trust bar under the hero. */
+export const TRUST_BAR = [
+  { icon: 'ShieldCheck', title: 'AMFI', text: 'Mutual Fund Distribution' },
+  { icon: 'Umbrella', title: 'Life Insurance Corporation of India', text: 'Life Insurance' },
+  { icon: 'ShieldPlus', title: 'ICICI Lombard', text: 'General Insurance' },
+  { icon: 'Award', title: 'NISM', text: 'Series V-A Certified' },
+];
+
+const AMFI_LABEL = 'AMFI ARN – ' + CREDENTIALS.arn;
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'investment-planning',
-    title: 'Investment Planning',
-    subtitle: 'Structuring your capital with intention & patience',
-    tagline: 'Aligning your money with your actual life goals, time horizons, and risk comfort.',
-    description: 'Investing shouldn\'t feel like gambling or following blind tips. We help you create a deliberate, structured investment approach tailored to your personal timeline.',
-    details: [
-      'Personalized risk profile assessment without automated formulas',
-      'Short-term vs long-term capital allocation strategies',
-      'Regular portfolio sanity checks and rebalancing guidelines',
-      'Clear milestones for major life events (home, education, freedom)'
-    ],
-    keyQuestions: [
-      'Am I taking too much or too little risk with my savings?',
-      'How do I invest consistently without stressing over daily market noise?',
-      'How much liquidity should I keep for emergencies?'
-    ],
-    whoItIsFor: 'Salaried professionals, business owners, and families looking for a structured, calm approach to wealth building.',
-    iconName: 'Compass',
-    category: 'Wealth Growth'
-  },
-  {
     id: 'mutual-funds',
-    title: 'Mutual Funds',
-    subtitle: 'Navigating choices with total transparency',
-    tagline: 'Selecting equity, debt, and hybrid funds that fit your real needs.',
-    description: 'With thousands of scheme options available, choosing mutual funds can feel overwhelming. We simplify the selection process based on fund fundamentals, expense efficiency, and fit.',
-    details: [
-      'Direct vs Regular fund structure clarity',
-      'SIP (Systematic Investment Plan) structuring and step-up planning',
-      'Category evaluation (Large Cap, Mid Cap, Flexi Cap, Index Funds, Debt)',
-      'Tax implication analysis on fund redemptions'
+    title: 'Mutual Fund Distribution',
+    navTitle: 'Mutual Fund Distribution',
+    short: 'SIPs, lump-sum investments and long-term wealth creation through mutual funds.',
+    mobileShort: 'SIPs, lump sum and long-term investing.',
+    overview: [
+      'From equity and debt to hybrid and index funds, Margo helps you understand investment opportunities aligned with your financial goals, risk appetite and investment horizon.',
+      'As an AMFI-registered Mutual Fund Distributor since 2026, we facilitate investments with a focus on financial awareness, transparency and long-term wealth creation.',
     ],
-    keyQuestions: [
-      'Do I have overlapping funds in my portfolio?',
-      'Should I invest in active funds or index funds?',
-      'How do I step up my SIPs as my income grows?'
+    iconName: 'ChartNoAxesCombined',
+    credentials: [AMFI_LABEL, CREDENTIALS.nism],
+    offerTitle: 'What We Distribute',
+    offers: [
+      {
+        title: '',
+        iconName: 'ChartNoAxesCombined',
+        items: [
+          'Systematic Investment Plans (SIPs)',
+          'Lump-sum investments',
+          'Step-Up SIPs',
+          'Systematic Withdrawal Plans (SWPs)',
+          'Equity, debt, hybrid and index funds',
+          'Goal-based investments for children’s education and wealth creation',
+          'Investment transaction and portfolio servicing support',
+        ],
+      },
     ],
-    whoItIsFor: 'Individuals seeking disciplined wealth creation without getting bogged down by fund marketing hype.',
-    iconName: 'Layers',
-    category: 'Wealth Growth'
+    itemIcons: ['CalendarSync', 'Coins', 'ChartNoAxesColumnIncreasing', 'ArrowDownUp', 'ChartPie', 'GraduationCap', 'Headset'],
+    disclaimer: 'Mutual Fund investments are subject to market risks, read all scheme related documents carefully.',
+    cta: 'Book a Consultation',
+    topic: 'Mutual Funds',
   },
   {
-    id: 'life-insurance',
-    title: 'Life Insurance / LIC',
-    subtitle: 'True protection without mixed investment promises',
-    tagline: 'Evaluating term policies and existing LIC coverage for pure security.',
-    description: 'Life insurance exists for one primary purpose: protecting your loved ones\' financial future. We help you evaluate pure term insurance versus endowment or ULIP policies clearly.',
-    details: [
-      'Human Life Value (HLV) calculation for adequate sum assured',
-      'Review of existing traditional policies (LIC, Endowment, Moneyback)',
-      'Rider evaluations (Critical Illness, Accidental Disability)',
-      'Claim assistance structure and policy consolidation'
+    id: 'insurance-solutions',
+    title: 'Insurance Solutions',
+    navTitle: 'Insurance Solutions',
+    short: 'Life, health and general insurance to protect what matters most.',
+    mobileShort: 'Life, health and general cover.',
+    overview: [
+      'Insurance is an essential part of building a secure financial future. At Margo, we help individuals and families understand their insurance options, protect their financial commitments and prepare for life’s uncertainties.',
+      'From securing your future to protecting your health and assets, we help you make informed insurance decisions.',
     ],
-    keyQuestions: [
-      'Is my current life cover actually sufficient for my family?',
-      'Should I continue or surrender traditional policies that offer low yields?',
-      'Which claim settlement record nuances actually matter?'
-    ],
-    whoItIsFor: 'Earning family members, parents, and anyone with financial dependents seeking peace of mind.',
     iconName: 'ShieldCheck',
-    category: 'Protection'
+    credentials: [],
+    offerTitle: 'Our Insurance Offerings',
+    offers: [
+      {
+        title: 'Life Insurance',
+        note: 'Life Insurance Corporation of India',
+        iconName: 'Umbrella',
+        credential: 'LIC Agency Code – ' + CREDENTIALS.licCode,
+        items: ['Term insurance', 'Endowment plans', 'Money-back policies', 'Children’s future plans', 'Whole life insurance', 'Policy servicing and claim assistance'],
+      },
+      {
+        title: 'General Insurance',
+        note: 'ICICI Lombard',
+        iconName: 'HeartPulse',
+        credential: 'ICICI Lombard Agency Code – ' + CREDENTIALS.iciciCode,
+        items: ['Individual health insurance', 'Family floater plans', 'Health cover for parents', 'Super top-up plans', 'Motor insurance', 'Travel insurance'],
+      },
+    ],
+    supportNote:
+      'Our support extends beyond the purchase of an insurance policy. We assist with policy documentation, renewal reminders, coverage reviews and claims-related procedures, ensuring continued support throughout your insurance journey.',
+    cta: 'Book a Consultation',
+    topic: 'Insurance Solutions',
   },
   {
-    id: 'health-insurance',
-    title: 'Health Insurance',
-    subtitle: 'Safeguarding savings against unexpected medical costs',
-    tagline: 'Demystifying room caps, waiting periods, and restoration benefits.',
-    description: 'A single medical emergency shouldn\'t erase years of diligent savings. We guide you through health insurance coverage beyond standard employer-provided plans.',
-    details: [
-      'Individual vs Family Floater evaluation',
-      'Super Top-up plans to increase coverage cost-effectively',
-      'Detailed breakdown of sub-limits, co-payments, and restoration clauses',
-      'Pre-existing disease (PED) waiting period navigation'
+    id: 'taxation',
+    title: 'Taxation & Compliance',
+    navTitle: 'Taxation & Compliance',
+    short: 'Income tax (ITR) and Goods & Services Tax (GST) services, including filing, computation and compliance support.',
+    mobileShort: 'ITR and GST filing and compliance.',
+    overview: [
+      'At Margo, we simplify taxation for individuals, professionals and businesses. From understanding annual Budget amendments and selecting the appropriate tax regime to income tax filing and GST compliance, we help you navigate your tax responsibilities with clarity.',
+      'Our support extends beyond filing, including return processing, refunds, outstanding demands and applicable rectifications.',
     ],
-    keyQuestions: [
-      'Is my corporate health policy enough if I change jobs?',
-      'What are the hidden sub-limits in my health policy policy document?',
-      'How do I build a personal medical reserve for senior family members?'
-    ],
-    whoItIsFor: 'Families and working individuals who want independent, comprehensive health coverage.',
-    iconName: 'HeartPulse',
-    category: 'Protection'
-  },
-  {
-    id: 'itr-services',
-    title: 'Income Tax Return (ITR) Services',
-    subtitle: 'Compliant, stress-free tax filing and optimization',
-    tagline: 'Filing accurately while legitimately optimizing tax liabilities.',
-    description: 'Tax planning isn\'t just a last-minute scramble in March. We help you stay compliant, choose the right tax regime, and claim all legitimate deductions seamlessly.',
-    details: [
-      'Old vs New Tax Regime comparative analysis for your specific income',
-      'Filing support for Salaried, Freelancers, and Capital Gain transactions',
-      'Advance tax estimation and deadline tracking',
-      'Deduction optimization under Section 80C, 80D, 24B, and 80CCD'
-    ],
-    keyQuestions: [
-      'Which tax regime leaves me with higher take-home pay?',
-      'How do I accurately report capital gains from stocks and mutual funds?',
-      'Am I claiming all eligible tax deductions correctly?'
-    ],
-    whoItIsFor: 'Salaried employees, consultants, investors, and taxpayers looking for hassle-free accuracy.',
     iconName: 'FileText',
-    category: 'Compliance'
+    credentials: [CREDENTIALS.itrYears],
+    offerTitle: 'Our Tax Services',
+    offers: [
+      {
+        title: 'Income Tax',
+        iconName: 'FileText',
+        items: [
+          'Income tax return filing',
+          'Tax computation and regime comparison',
+          'Capital gains and advance tax',
+          'AIS and Form 26AS reconciliation',
+          'Return processing and refunds',
+          'Tax notices, demands and rectifications',
+          'And other related services',
+        ],
+        allItems: [
+          'Income tax return filing',
+          'Old vs. new tax regime comparison',
+          'Annual Budget updates and implications',
+          'Tax computation and eligible deductions',
+          'Capital gains taxation',
+          'Advance tax computation',
+          'AIS and Form 26AS reconciliation',
+          'ITR processing and refunds',
+          'Tax demands and rectification assistance',
+          'Income tax intimations',
+        ],
+      },
+      {
+        title: 'Goods & Services Tax (GST)',
+        iconName: 'ReceiptIndianRupee',
+        // GST registration, refunds and notice assistance: the client asked to confirm this scope before publishing.
+        items: [
+          'GST registration and amendments',
+          'GST return filing and compliance',
+          'GST liability computation',
+          'ITC and GSTR-2B reconciliation',
+          'Sales and purchase reconciliation',
+          'GST notices, demands and refunds',
+          'And other related services',
+        ],
+        allItems: [
+          'GST registration assistance',
+          'GSTR-1 and GSTR-3B filing',
+          'Monthly and quarterly compliance',
+          'Input Tax Credit (ITC) reconciliation',
+          'GSTR-2B reconciliation',
+          'GST liability computation',
+          'Sales and purchase reconciliation',
+          'GST amendments and corrections',
+          'GST notice and demand assistance',
+          'GST refund assistance',
+        ],
+      },
+    ],
+    taxUpdates: true,
+    steps: [
+      { title: 'Documentation & Review', text: 'Understand your income, business transactions and applicable tax requirements.' },
+      { title: 'Computation & Filing', text: 'Calculate tax liabilities, reconcile records and prepare applicable returns.' },
+      { title: 'Ongoing Compliance', text: 'Assist with processing, refunds, demands and subsequent compliance requirements.' },
+    ],
+    cta: 'Book a Consultation',
+    topic: 'Taxation & Compliance',
   },
   {
-    id: 'financial-planning',
-    title: 'Financial Planning & Guidance',
-    subtitle: 'A holistic blueprint for your entire financial life',
-    tagline: 'Connecting income, savings, investments, tax, and protection into one clear picture.',
-    description: 'Money decisions rarely happen in isolation. Our holistic planning brings all pieces together into an integrated, easy-to-understand financial road map.',
-    details: [
-      'Net worth & cash flow mapping',
-      'Emergency fund reserve calculation and placement',
-      'Debt management and systematic loan payoff strategies',
-      'Comprehensive life stage milestone planning'
+    id: 'wealth-creation',
+    title: 'Wealth Creation',
+    navTitle: 'Wealth Creation',
+    short: 'Goal-based savings and investment solutions for life’s important milestones.',
+    mobileShort: 'Goal-based savings for life’s milestones.',
+    overview: [
+      'Building wealth is about more than simply saving money. At Margo, we help you connect your savings and investments with your financial ambitions, life’s milestones and your family’s future.',
     ],
-    keyQuestions: [
-      'Where does my money actually go each month?',
-      'How do I balance spending today with saving for tomorrow?',
-      'What are the priority steps I should take this quarter?'
+    whoItIsFor: 'Individuals, young professionals, parents, families and business owners looking to build long-term financial security.',
+    iconName: 'Compass',
+    credentials: [],
+    offerTitle: 'What We Offer',
+    offers: [
+      {
+        title: '',
+        iconName: 'Compass',
+        items: [
+          'Goal-based savings and investments',
+          'Children’s education and future planning',
+          'Home ownership and major life milestones',
+          'Emergency fund and savings strategies',
+          'Long-term wealth accumulation',
+          'Financial security for future generations',
+          'Understanding inflation and compounding',
+          'Periodic review of financial goals',
+        ],
+      },
     ],
-    whoItIsFor: 'Anyone wanting a clear, honest overview of their complete financial health without sales pressure.',
-    iconName: 'Sparkles',
-    category: 'Holistic Guidance'
-  }
+    itemIcons: ['Target', 'GraduationCap', 'House', 'PiggyBank', 'TrendingUp', 'Users', 'Percent', 'CalendarSync'],
+    cta: 'Schedule a Consultation',
+    topic: 'Wealth Creation',
+  },
 ];
 
-export const WHY_MARGO_COMPARISON = [
-  {
-    topic: 'Initial Conversation',
-    traditional: 'Pushes specific financial products right away based on current sales targets.',
-    margo: 'Listens to your story, asks about your priorities, and seeks to understand your life first.'
-  },
-  {
-    topic: 'Language & Terms',
-    traditional: 'Uses complex industry jargon, dense disclosures, and intimidating acronyms.',
-    margo: 'Explains concepts in plain, conversational English with real-world analogies.'
-  },
-  {
-    topic: 'Product Recommendation',
-    traditional: 'Highlights highest-commission or trending schemes regardless of actual fit.',
-    margo: 'Explains pros, cons, and alternatives openly so you can make informed decisions.'
-  },
-  {
-    topic: 'Ongoing Relationship',
-    traditional: 'Disappears after the transaction or policy is sold.',
-    margo: 'Remains on your side of the table for regular check-ins, questions, and life updates.'
-  }
+/* Budget & Tax Updates: add a new year at the top after each Union Budget. */
+
+const NEW_REGIME: [string, string][] = [
+  ['Up to ₹4 lakh', 'Nil'],
+  ['₹4 – 8 lakh', '5%'],
+  ['₹8 – 12 lakh', '10%'],
+  ['₹12 – 16 lakh', '15%'],
+  ['₹16 – 20 lakh', '20%'],
+  ['₹20 – 24 lakh', '25%'],
+  ['Above ₹24 lakh', '30%'],
+];
+const OLD_REGIME: [string, string][] = [
+  ['Up to ₹2.5 lakh', 'Nil'],
+  ['₹2.5 – 5 lakh', '5%'],
+  ['₹5 – 10 lakh', '20%'],
+  ['Above ₹10 lakh', '30%'],
 ];
 
-export const JARGON_TRANSLATIONS: JargonTerm[] = [
+export const TAX_YEARS: TaxYear[] = [
   {
-    term: 'Term vs Endowment Insurance',
-    category: 'Protection',
-    jargonDefinition: 'Term insurance provides death benefit only during policy tenure. Endowment provides death benefit plus survival maturity payout.',
-    margoTranslation: 'Term insurance is pure, low-cost protection (high cover for small cost). Endowment mixes insurance with low-yield savings. Keeping protection and investments separate is almost always wiser.',
-    whyItMatters: 'Conflating savings with insurance often leaves families severely underinsured while locking up money in low-return products.'
+    label: 'FY 2026–27',
+    newSlabs: NEW_REGIME,
+    oldSlabs: OLD_REGIME,
+    points: [
+      { title: 'Budget highlights', text: 'Income tax slabs and rates are unchanged under both regimes. The Income-tax Act, 2025 applies from 1 April 2026.' },
+      { title: 'Deductions and rebates', text: 'New regime: rebate of up to ₹60,000 for taxable income up to ₹12 lakh. Standard deduction for salaried individuals: ₹75,000 (new), ₹50,000 (old).' },
+      { title: 'GST and deadlines', text: 'Monthly, quarterly and annual due dates vary by taxpayer category. We confirm the dates that apply to you.' },
+      { title: 'What it means for you', text: 'Comparing both regimes before filing remains important for individuals and business owners.' },
+    ],
   },
   {
-    term: 'NAV (Net Asset Value)',
-    category: 'Mutual Funds',
-    jargonDefinition: 'The market value per share of a mutual fund scheme calculated by dividing total assets minus liabilities by total outstanding shares.',
-    margoTranslation: 'It is simply the unit price of a mutual fund scheme today. A lower NAV does NOT mean a fund is "cheaper" or better than one with a higher NAV.',
-    whyItMatters: 'A ₹10 NAV fund and a ₹100 NAV fund with identical portfolios will grow at the exact same percentage rate.'
+    label: 'FY 2025–26',
+    newSlabs: NEW_REGIME,
+    oldSlabs: OLD_REGIME,
+    points: [
+      { title: 'Budget highlights', text: 'The new regime slabs were revised: no tax up to ₹4 lakh, with the 30% rate applying above ₹24 lakh.' },
+      { title: 'Deductions and rebates', text: 'New regime: rebate of up to ₹60,000 for taxable income up to ₹12 lakh. Standard deduction for salaried individuals: ₹75,000 (new), ₹50,000 (old).' },
+      { title: 'GST updates', text: 'GST rates were rationalised from 22 September 2025, with most goods and services moving to 5% or 18%.' },
+      { title: 'What it means for you', text: 'Options for belated or revised filings depend on your taxpayer category. We help you understand what applies.' },
+    ],
   },
-  {
-    term: 'Super Top-up Health Cover',
-    category: 'Health Insurance',
-    jargonDefinition: 'An indemnity health insurance policy that triggers coverage once total accumulated medical claims exceed a deductible threshold.',
-    margoTranslation: 'An affordable "booster" policy that kicks in if your hospital bill crosses a certain limit (like ₹5 Lakhs), giving you ₹20-50 Lakhs of extra cover for a fraction of the price.',
-    whyItMatters: 'It is the most cost-effective way to protect against major medical catastrophes without paying massive base premiums.'
-  },
-  {
-    term: 'Old vs New Tax Regime',
-    category: 'Taxes',
-    jargonDefinition: 'Divergent statutory tax structures under the Income Tax Act with differential slab rates and eligibility for exemptions under Chapter VI-A.',
-    margoTranslation: 'Old Regime lets you reduce taxable income using investments (80C, HRA, Health Insurance). New Regime offers lower tax rates directly but removes most deductions.',
-    whyItMatters: 'The best option depends entirely on your specific salary structure and existing investments, requiring a quick side-by-side calculation.'
-  },
-  {
-    term: 'Asset Allocation',
-    category: 'Investments',
-    jargonDefinition: 'Strategic distribution of portfolio capital across uncorrelated asset classes to optimize risk-adjusted returns.',
-    margoTranslation: 'Deciding how much of your savings sits in stable, safe buckets (like FD or debt funds) versus growth buckets (like equity mutual funds).',
-    whyItMatters: 'It protects you from panic when stock markets drop, ensuring you always have safe money available when needed.'
-  }
 ];
 
-export const CLARITY_PATHS: ClarityPath[] = [
-  {
-    id: 'path-1',
-    label: 'Starting to invest',
-    question: 'I have savings in my bank account, but I don\'t know where to start investing.',
-    margoPerspective: 'Starting is simpler than it seems. The first step isn\'t finding a "hot fund"—it\'s setting up a small emergency cushion, defining your horizon, and starting a comfortable monthly SIP.',
-    actionSteps: [
-      'Set aside 3 to 6 months of expenses in a liquid, easily accessible place',
-      'Determine how much you can comfortably invest each month without feeling squeezed',
-      'Start with 1-2 broad market funds suited for long-term growth'
-    ],
-    recommendedServices: ['Investment Planning', 'Mutual Funds']
-  },
-  {
-    id: 'path-2',
-    label: 'Reviewing my cover',
-    question: 'I already have insurance, but I\'m not sure if it\'s the right type or sufficient amount.',
-    margoPerspective: 'Many people hold policies bought years ago without knowing what they actually cover. We audit your existing policies to see if your coverage truly matches your current life stage.',
-    actionSteps: [
-      'Calculate pure replacement income needed for your dependents',
-      'Check room-rent caps and waiting period clauses in health plans',
-      'Consolidate multiple small policies into one clear, high-cover structure'
-    ],
-    recommendedServices: ['Life Insurance / LIC', 'Health Insurance']
-  },
-  {
-    id: 'path-3',
-    label: 'Tax planning',
-    question: 'I want to optimize my income tax and stop March rush panic.',
-    margoPerspective: 'Tax planning works best when integrated into your year-round cash flow, not as an impulsive last-minute investment in products you don\'t need.',
-    actionSteps: [
-      'Run a side-by-side comparison between Old and New Tax Regimes',
-      'Align tax-saving investments (ELSS, NPS, Health) with real financial goals',
-      'File accurately to avoid notices and claim legitimate refunds on time'
-    ],
-    recommendedServices: ['Income Tax Return (ITR) Services', 'Financial Planning & Guidance']
-  },
-  {
-    id: 'path-4',
-    label: 'A full review',
-    question: 'I want a complete 360-degree review of my personal finances.',
-    margoPerspective: 'We look at everything together—investments, insurances, emergency reserves, tax, and future goals—to build a single, calm roadmap.',
-    actionSteps: [
-      'Consolidate all bank accounts, mutual fund folios, and policies into one dashboard view',
-      'Identify potential blind spots or high-cost inefficiencies',
-      'Create a clear quarterly action plan that fits your lifestyle'
-    ],
-    recommendedServices: ['Financial Planning & Guidance', 'Investment Planning']
-  }
+/* ---------------------------------------------------------------- Founder */
+
+export const MEET_MARIANNE = [
+  'With a background in accounting, financial management and business operations, Marianne brings a practical understanding of how financial decisions shape both personal lives and businesses.',
+  'Her entrepreneurial journey led to the creation of Margo, founded on the belief that financial awareness and wealth creation should be accessible to everyone, regardless of where they are in their journey.',
+  'Combining her professional qualifications with an analytical mindset and a passion for finance, she is committed to building a practice that values transparency, integrity and lasting relationships.',
+  'For Marianne, Margo is more than a business. It is a vision to empower people to take ownership of their financial future.',
 ];
+
+export const ABOUT_INTRO =
+  'Driven by a passion for finance and entrepreneurship, Marianne founded Margo with a vision to make financial services accessible, purposeful and transparent. With a background in accounting and business operations, she brings analytical thinking and a deeply personal commitment to every client relationship.';
+
+export const VISION = [
+  'Margo was founded with a vision to make financial services accessible to individuals and families at every stage of life.',
+  'From securing a child’s future to building financial independence and creating generational wealth, our purpose is to help people make informed financial decisions with confidence.',
+];
+
+export const WHY_MARGO = [
+  { icon: 'Users', title: 'Personalised Attention', text: 'Understanding your ambitions, circumstances and financial priorities.' },
+  { icon: 'BookOpen', title: 'Clarity Through Knowledge', text: 'Simplifying financial concepts for informed decisions.' },
+  { icon: 'ShieldCheck', title: 'Trust & Transparency', text: 'Clear communication about benefits, risks, costs and commissions.' },
+  { icon: 'Layers', title: 'A Holistic Approach', text: 'Investments, insurance and taxation under one roof.' },
+  { icon: 'Handshake', title: 'Relationships Beyond Transactions', text: 'Continued service and meaningful client relationships.' },
+  { icon: 'Sprout', title: 'Finance for Every Journey', text: 'Supporting every milestone, no matter where you begin.' },
+];
+
+export const WHO_WE_SERVE = [
+  { icon: 'GraduationCap', title: 'Children & Young Learners', text: 'Building stronger financial foundations through education-focused savings and early financial awareness.' },
+  { icon: 'Rocket', title: 'Young Professionals', text: 'Taking the first steps towards financial independence, investments and protection.' },
+  { icon: 'House', title: 'Individuals & Families', text: 'Building wealth, protecting loved ones and preparing for life’s milestones.' },
+  { icon: 'BriefcaseBusiness', title: 'Business Owners', text: 'Supporting personal investments, financial protection and taxation needs.' },
+  { icon: 'Award', title: 'Seasoned Professionals', text: 'Preserving accumulated wealth and preparing for the next chapter of life.' },
+];
+
+export const PROCESS = [
+  { title: 'Connect With Us', text: 'Begin your journey through a consultation, phone call or online enquiry.' },
+  { title: 'Understanding Your Goals', text: 'We take the time to understand your aspirations, financial circumstances and priorities.' },
+  { title: 'Exploring Your Options', text: 'Discover relevant financial solutions with clear information on benefits, risks and costs.' },
+  { title: 'Taking the Next Step', text: 'Move forward with your chosen solutions, supported by a seamless onboarding process.' },
+  { title: 'Continued Support', text: 'Ongoing assistance as your financial needs and life circumstances evolve.' },
+];
+
+export const VALUES = [
+  { icon: 'BookOpen', title: 'Clarity & Knowledge', text: 'Simplifying financial concepts so that every decision is an informed one.' },
+  { icon: 'ShieldCheck', title: 'Integrity & Transparency', text: 'Clear communication about benefits, risks, costs and commissions.' },
+  { icon: 'Users', title: 'Client-Centric Approach', text: 'Your ambitions, circumstances and priorities shape how we work.' },
+  { icon: 'Handshake', title: 'Long-Term Commitment', text: 'Continued service and support as your life and needs evolve.' },
+];
+
+/* ---------------------------------------------------------------- Reviews */
+
+/** SAMPLE reviews: shown in development only. Replace with real ones and set sample: false. */
+export const SAMPLE_REVIEWS: (Review & { sample: boolean; avatar?: string })[] = [
+  { name: 'Ananya Iyer', city: 'Powai', service: 'Mutual Funds', avatar: 'images/avatars/a1.webp', sample: true, text: 'I had seven funds doing the same thing. Marianne trimmed it to three and set up a step-up SIP. Finally feels organised.' },
+  { name: 'Rohan Mehta', city: 'Andheri', service: 'Insurance Solutions', avatar: 'images/avatars/a2.webp', sample: true, text: 'She explained term cover in ten minutes better than three agents did in three years.' },
+  { name: 'Priya Nair', city: 'Thane', service: 'Insurance Solutions', avatar: 'images/avatars/a3.webp', sample: true, text: 'We found out our floater had a room-rent cap. Marianne helped us add a super top-up for our parents. Huge relief.' },
+  { name: 'Suresh Patil', city: 'Dadar', service: 'Insurance Solutions', avatar: 'images/avatars/a4.webp', sample: true, text: 'I was about to surrender two old LIC policies. She showed me the numbers first. Kept one, restructured the other.' },
+  { name: 'Karthik Rao', city: 'Vashi', service: 'Taxation', avatar: 'images/avatars/a5.webp', sample: true, text: 'Capital gains from shares used to scare me. Filed on time, right regime, and she explained every line.' },
+  { name: 'Vikram Shah', city: 'Malad', service: 'Wealth Creation', avatar: 'images/avatars/a6.webp', sample: true, text: 'Retirement felt far away until she put it on one page. Now I know exactly what to save each month.' },
+  { name: 'Meera Kulkarni', city: 'Borivali', service: 'Wealth Creation', avatar: 'images/avatars/a7.webp', sample: true, text: 'Patient and never rushed. Every question I had was answered properly.' },
+  { name: 'Aditya Joshi', city: 'Goregaon', service: 'Mutual Funds', avatar: 'images/avatars/a8.webp', sample: true, text: 'Started my first SIP with her at 24. She kept it simple: one index fund, one flexi-cap, an emergency fund first.' },
+  { name: 'Nikhil Desai', city: 'Bandra', service: 'Taxation', avatar: 'images/avatars/a10.webp', sample: true, text: 'Old vs new regime, worked out side by side for my salary. Saved more than I expected, without any March panic.' },
+  { name: 'Farhan Shaikh', city: 'Kurla', service: 'Insurance Solutions', avatar: 'images/avatars/a12.webp', sample: true, text: 'When my father was hospitalised, she guided us through the claim on WhatsApp late at night. That is service.' },
+  { name: 'Sneha Pillai', avatar: 'images/avatars/a9.webp', city: 'Chembur', service: 'Insurance Solutions', sample: true, text: 'She worked out how much cover my family actually needs. It was double what I had. Fixed in one meeting.' },
+  { name: 'Rahul Verma', avatar: 'images/avatars/a11.webp', city: 'Mulund', service: 'Wealth Creation', sample: true, text: 'A full review of everything I owned. I left with a one-page plan and a clear first step.' },
+  { name: 'Pooja Gupta', avatar: 'images/avatars/a13.webp', city: 'Kandivali', service: 'Mutual Funds', sample: true, text: 'Direct vs regular plans, costs, taxes: all laid out clearly. I chose with full understanding. Rare to find.' },
+  { name: 'Arjun Menon', avatar: 'images/avatars/a14.webp', city: 'Navi Mumbai', service: 'Taxation', sample: true, text: 'Got a notice from the tax department and panicked. Marianne explained it calmly and sorted it in a week.' },
+];
+
+/** Sample content shows in `npm run dev` only, never in the built site. */
+export const showSample = (item: { sample: boolean }) => !item.sample || import.meta.env.DEV;

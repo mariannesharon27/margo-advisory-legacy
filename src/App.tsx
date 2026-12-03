@@ -1,96 +1,127 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig, motion } from 'motion/react';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { ServicesSection } from './components/ServicesSection';
-import { WhyMargoSection } from './components/WhyMargoSection';
-import { ClarityInteractiveSection } from './components/ClarityInteractiveSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
-import { MARGO_CONTACT } from './data/margoData';
-import { MessageCircle } from 'lucide-react';
-import { currentRoute, navigate, type Route } from './routing';
-import { FormPage } from './components/FormPage';
+import { Footer, MobileActionBar } from './components/Footer';
+import { EnquiryProvider } from './components/Enquiry';
+import { SERVICES, whatsappLink } from './data/margoData';
+import { WhatsAppIcon } from './components/icons';
+import { currentRoute, pageKey, type Route } from './routing';
+import { scrollToTarget, startSmoothScroll } from './lib/scroll';
+import { HomePage } from './pages/HomePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { FaqPage } from './pages/FaqPage';
+
+const TITLE = 'Margo Finserv';
+
+function titleFor(route: Route) {
+  switch (route.page) {
+    case 'home':
+      return `${TITLE} | Mutual Funds, Insurance, Taxation & Wealth Creation`;
+    case 'services':
+      return `Services | ${TITLE}`;
+    case 'service': {
+      const s = SERVICES.find((x) => x.id === route.id);
+      return s ? `${s.title} | ${TITLE}` : `Not found | ${TITLE}`;
+    }
+    case 'about':
+      return `About Us | ${TITLE}`;
+    case 'contact':
+      return `Contact Us | ${TITLE}`;
+    case 'faq':
+      return `FAQ | ${TITLE}`;
+    default:
+      return `Not found | ${TITLE}`;
+  }
+}
+
+function pageFor(route: Route) {
+  switch (route.page) {
+    case 'home':
+      return <HomePage />;
+    case 'services':
+      return <ServicesPage />;
+    case 'service': {
+      const s = SERVICES.find((x) => x.id === route.id);
+      return s ? <ServiceDetailPage service={s} /> : <NotFoundPage />;
+    }
+    case 'about':
+      return <AboutPage />;
+    case 'contact':
+      return <ContactPage />;
+    case 'faq':
+      return <FaqPage />;
+    default:
+      return <NotFoundPage />;
+  }
+}
 
 export default function App() {
-  // True while the hero CTA is on screen; the navbar CTA hides in that window.
-  const [heroCtaVisible, setHeroCtaVisible] = useState(true);
   const [route, setRoute] = useState<Route>(() => currentRoute());
-  // Set by the Clarity section so its scenario lands in the Contact composer.
-  const [contactPrefill, setContactPrefill] = useState<{ topic: string; message: string } | null>(null);
-  // Bumped on every hand-over so repeat clicks still remount the composer.
-  const [prefillNonce, setPrefillNonce] = useState(0);
+  const [key, setKey] = useState(pageKey);
 
-  // Every "get in touch" trigger lands on the Contact composer rather than
-  // opening a second, weaker version of it in a modal.
-  const goToContact = (prefill?: { topic: string; message: string }) => {
-    setContactPrefill(prefill ?? null);
-    setPrefillNonce((n) => n + 1);
-    if (currentRoute() !== 'home') {
-      navigate('home');
-      setRoute('home');
-    }
-    requestAnimationFrame(() =>
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-    );
-  };
-
-  // Back/forward buttons, and our own navigate() which dispatches popstate.
   useEffect(() => {
-    const sync = () => setRoute(currentRoute());
+    startSmoothScroll();
+    const sync = () => {
+      setRoute(currentRoute());
+      setKey(pageKey());
+    };
     window.addEventListener('popstate', sync);
     return () => window.removeEventListener('popstate', sync);
   }, []);
 
+  useEffect(() => {
+    document.title = titleFor(route);
+  }, [route]);
+
+  // New page: jump to its #anchor once it has rendered, otherwise start at the top.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    scrollToTarget('top', true);
+    if (hash) {
+      const t = window.setTimeout(() => scrollToTarget(hash), 120);
+      return () => window.clearTimeout(t);
+    }
+  }, [key]);
+
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#121824] flex flex-col font-sans selection:bg-[#E2D1A8] selection:text-[#0F141C]">
-      {/* Sticky Header */}
-      <Navbar
-        onEnquire={goToContact}
-        showGetStarted={route !== 'home' || !heroCtaVisible}
-        route={route}
-        onNavigate={(r) => { navigate(r); setRoute(r); }}
-      />
+    <MotionConfig reducedMotion="user">
+      <EnquiryProvider>
+        <div className="min-h-screen bg-paper text-ink flex flex-col font-sans">
+          <Navbar route={route} />
+                      <motion.main
+              id="main"
+              key={key}
+              className="flex-grow"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {pageFor(route)}
+            </motion.main>
+          <Footer />
+          <MobileActionBar route={route} />
 
-      {/* Main Content Sections */}
-      {route === 'form' ? (
-        <FormPage />
-      ) : (
-        <main className="flex-grow">
-          <HeroSection
-            onEnquire={goToContact}
-            onCtaVisibilityChange={setHeroCtaVisible}
-          />
-          <ServicesSection onEnquire={goToContact} />
-          <WhyMargoSection />
-          <ClarityInteractiveSection onDiscuss={goToContact} />
-          <ContactSection
-            key={prefillNonce}
-            prefill={contactPrefill}
-          />
-        </main>
-      )}
-
-      {/* Footer */}
-      {route === 'home' && <Footer />}
-
-
-      {/* Floating Persistent WhatsApp Quick-Action Button */}
-      <a
-        href={MARGO_CONTACT.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 bg-[#121824] hover:bg-[#1A2233] text-[#FAF5EA] p-3.5 sm:px-5 sm:py-3 rounded-full border border-[#C5A059]/50 shadow-xl shadow-[#121824]/20 flex items-center gap-3 group transition-all duration-300 hover:scale-105"
-        title="Chat with Margo Advisory on WhatsApp"
-        aria-label="Chat on WhatsApp"
-      >
-        <div className="relative">
-          <MessageCircle className="w-5 h-5 text-[#25D366]" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#25D366] animate-ping" />
+          {/* Desktop: WhatsApp, always one click away at the bottom right. */}
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            className="group hidden lg:flex fixed bottom-5 right-5 z-40 items-center h-12 rounded-full bg-[#25D366] text-white shadow-[0_14px_34px_-10px_rgba(37,211,102,0.7)] transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            <span className="w-12 h-12 flex items-center justify-center">
+              <WhatsAppIcon className="w-6 h-6 [&_path]:fill-white" />
+            </span>
+            <span className="max-w-0 overflow-hidden whitespace-nowrap text-[14px] font-semibold transition-[max-width,padding] duration-300 group-hover:max-w-[160px] group-hover:pr-5">
+              Chat on WhatsApp
+            </span>
+          </a>
         </div>
-        <span className="hidden sm:inline text-xs font-semibold tracking-wide text-[#FAF5EA]">
-          Chat with Margo
-        </span>
-      </a>
-    </div>
+      </EnquiryProvider>
+    </MotionConfig>
   );
 }

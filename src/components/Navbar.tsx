@@ -1,172 +1,245 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, FileText, Menu, Phone, X } from 'lucide-react';
-import { MARGO_CONTACT } from '../data/margoData';
-import { BASE, hrefFor, type Route } from '../routing';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { WhatsAppIcon } from './icons';
+import { SERVICES, whatsappLink } from '../data/margoData';
+import type { Route } from '../routing';
+import { lockScroll } from '../lib/scroll';
+import { Arrow, EASE, Link, ICONS, btn } from './ui';
+import { ThemeToggle } from './ThemeToggle';
+import { TopBar } from './TopBar';
+import { useEnquiry } from './Enquiry';
 
-interface NavbarProps {
-  onEnquire: (prefill?: { topic: string; message: string }) => void;
-  /** Hidden while the hero's own Contact Us button is on screen. */
-  showGetStarted?: boolean;
-  route: Route;
-  onNavigate: (route: Route) => void;
-}
+/** Wordmark only: "Margo" with a small "Finserv" beneath. */
+export const Logo: React.FC<{ deep?: boolean }> = ({ deep }) => (
+  <span className="flex flex-col leading-none">
+    <span className={'font-serif font-semibold text-[24px] tracking-tight ' + (deep ? 'text-on-deep' : 'text-ink')}>Margo</span>
+    <span className={'mt-0.5 text-[9px] font-semibold uppercase tracking-[0.32em] ' + (deep ? 'text-glow' : 'text-accent')}>Finserv</span>
+  </span>
+);
 
-export const Navbar: React.FC<NavbarProps> = ({ onEnquire, showGetStarted = true, route, onNavigate }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const LINKS = [
+  { name: 'Home', to: '/', match: ['home'] },
+  { name: 'About Us', to: '/about', match: ['about'] },
+  { name: 'FAQ', to: '/faq', match: ['faq'] },
+  { name: 'Contact Us', to: '/contact', match: ['contact'] },
+];
+
+export const Navbar: React.FC<{ route: Route }> = ({ route }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [svcOpen, setSvcOpen] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const { open: openEnquiry } = useEnquiry();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Prefixed with BASE so they resolve to the home page even from /form.
-  const navLinks = [
-    { name: 'Services', href: `${BASE}#services` },
-    { name: 'Why Margo', href: `${BASE}#why-margo` },
-    { name: 'Clarity Guide', href: `${BASE}#clarity-guide` },
-  ];
+  useEffect(() => {
+    setOpen(false);
+    setSvcOpen(false);
+  }, [route]);
 
-  // A real href, so middle-click and "open in new tab" behave; the click
-  // handler upgrades it to an in-app transition.
-  const go = (to: Route) => (e: React.MouseEvent) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    onNavigate(to);
-  };
+  useEffect(() => {
+    lockScroll(open);
+    document.documentElement.toggleAttribute('data-menu-open', open);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      lockScroll(false);
+      document.documentElement.removeAttribute('data-menu-open');
+    };
+  }, [open]);
+
+  const active = (m: string[]) => m.includes(route.page);
+  const link = (on: boolean) =>
+    'relative px-3 py-2 text-[14px] font-medium transition-colors after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-[2px] after:rounded-full after:bg-accent after:origin-left after:transition-transform after:duration-300 ' +
+    (on ? 'text-ink after:scale-x-100' : 'text-ink/60 hover:text-ink after:scale-x-0 hover:after:scale-x-100');
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || route === 'form'
-          ? 'bg-[#FDFBF7]/90 backdrop-blur-md border-b border-[#C5A059]/20 py-3 shadow-xs'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
-          <a href={BASE} onClick={go('home')} className="group flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#121824] text-[#FAF5EA] flex items-center justify-center font-serif text-xl font-bold tracking-tight border border-[#C5A059]/40 group-hover:border-[#C5A059] transition-colors">
-              M
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl font-semibold text-[#121824] tracking-tight leading-none group-hover:text-[#B89343] transition-colors">
-                Margo
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#8C7A6B] font-medium mt-0.5">
-                Advisory
-              </span>
-            </div>
-          </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-[#121824]/80 hover:text-[#B89343] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-[#C5A059] hover:after:w-full after:transition-all after:duration-300"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={() => onEnquire()}
-              aria-hidden={!showGetStarted}
-              tabIndex={showGetStarted ? 0 : -1}
-              className={`bg-[#121824] hover:bg-[#1A2233] text-[#FDFBF7] hover:text-[#FAF5EA] px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 shadow-sm hover:shadow border border-[#C5A059]/30 hover:border-[#C5A059] flex items-center gap-2 group cursor-pointer ${
-                showGetStarted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'
-              }`}
-            >
-              <span>Contact Us</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#C5A059] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </button>
-            <a
-              href={hrefFor('form')}
-              onClick={go('form')}
-              aria-current={route === 'form' ? 'page' : undefined}
-              className={`px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 border flex items-center gap-2 cursor-pointer ${
-                route === 'form'
-                  ? 'bg-[#E2D1A8] text-[#121824] border-[#C5A059]'
-                  : 'bg-transparent text-[#121824] border-[#C5A059]/40 hover:border-[#C5A059] hover:bg-[#FAF5EA]'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5 text-[#B89343]" />
-              <span>Enquire</span>
-            </a>
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color,translate] duration-300 border-b ${
+          /* The top bar slides away on scroll and while the phone menu is open. */
+          scrolled || open ? '-translate-y-8' : ''
+        } ${
+          route.page === 'home' && !scrolled && !open ? 'on-dark ' : ''
+        }${
+          scrolled || open || route.page === 'service' ? 'bg-paper/90 backdrop-blur-xl border-ink/8 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.25)]' : 'bg-paper/0 border-transparent'
+        }`}
+      >
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded-lg">
+          Skip to content
+        </a>
+        <TopBar />
+        <div className="relative max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link to="/" aria-label="Margo Finserv, home" className="shrink-0">
+              <Logo />
+            </Link>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-[#121824] hover:bg-[#FAF5EA] transition-colors"
-              aria-label="Toggle Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FDFBF7] border-b border-[#C5A059]/30 px-4 pt-3 pb-4 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
-          <nav className="flex flex-col space-y-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-serif font-medium text-[#121824] hover:text-[#B89343] py-2 border-b border-[#8C7A6B]/10"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-          <div className="pt-2 flex flex-col gap-3">
-            <a
-              href={hrefFor('form')}
-              onClick={go('form')}
-              aria-current={route === 'form' ? 'page' : undefined}
-              className={`flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-sm font-semibold border ${
-                route === 'form'
-                  ? 'bg-[#E2D1A8] text-[#121824] border-[#C5A059]'
-                  : 'text-[#121824] border-[#C5A059]/40'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5 text-[#B89343]" />
-              <span>Enquire</span>
-            </a>
-            <a
-              href={`tel:${MARGO_CONTACT.phone}`}
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full border border-[#8C7A6B]/30 text-sm font-semibold text-[#121824]"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#B89343]" />
-              <span>Call: {MARGO_CONTACT.phone}</span>
-            </a>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onEnquire();
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-1 absolute left-[43.5%] xl:left-1/2 -translate-x-1/2">
+            <Link to="/" className={link(active(['home']))}>
+              Home
+            </Link>
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                window.clearTimeout(closeTimer.current);
+                setSvcOpen(true);
               }}
-              className="text-xs font-semibold uppercase tracking-wider w-full bg-[#121824] text-[#FDFBF7] py-3 rounded-full border border-[#C5A059]/40 flex items-center justify-center gap-2"
+              onMouseLeave={() => {
+                closeTimer.current = window.setTimeout(() => setSvcOpen(false), 160);
+              }}
             >
-              <span>Contact Us</span>
-              <ArrowUpRight className="w-4 h-4 text-[#C5A059]" />
+              <span className="flex items-center">
+                <Link to="/services" className={`${link(['services', 'service'].includes(route.page))} pr-1.5`}>
+                  Services
+                </Link>
+                <button
+                  type="button"
+                  aria-label="Show all services"
+                  aria-expanded={svcOpen}
+                  onClick={() => setSvcOpen((v) => !v)}
+                  className="w-6 h-8 -ml-1 flex items-center justify-center text-ink/50 hover:text-ink cursor-pointer"
+                >
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${svcOpen ? 'rotate-180' : ''}`} />
+                </button>
+              </span>
+              <AnimatePresence>
+                {svcOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                    transition={{ duration: 0.2, ease: EASE }}
+                    className="on-light absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[680px] origin-top"
+                  >
+                    <div className="grid grid-cols-2 gap-1 p-2 rounded-2xl bg-card ring-1 ring-ink/8 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.4)]">
+                      {SERVICES.map((s) => {
+                        const Icon = ICONS[s.iconName];
+                        return (
+                          <Link key={s.id} to={`/services/${s.id}`} className="flex gap-3 p-3 rounded-xl hover:bg-alt transition-colors">
+                            <span className="w-9 h-9 shrink-0 rounded-lg bg-alt text-accent flex items-center justify-center">
+                              <Icon className="w-4 h-4" aria-hidden />
+                            </span>
+                            <span>
+                              <span className="block text-[14px] font-semibold text-ink">{s.navTitle}</span>
+                              <span className="block text-[12px] leading-snug text-ink/55 mt-0.5">{s.short}</span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+            {LINKS.slice(1).map((l) => (
+              <Link key={l.name} to={l.to} className={link(active(l.match))}>
+                {l.name}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden lg:flex items-center gap-3">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => openEnquiry({ source: 'Navbar' })}
+              className={btn('primary', 'cta-grad h-10 px-4 xl:pr-1.5 gap-3 text-[13px]')}
+            >
+              Book a Consultation
+              <span className="w-7 h-7 rounded-md bg-white/20 hidden xl:flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-45deg]">
+                <Arrow className="w-3.5 h-3.5 !translate-x-0" />
+              </span>
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="lg:hidden w-11 h-11 -mr-2 rounded-lg flex items-center justify-center text-ink cursor-pointer"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-      )}
-    </header>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            data-lenis-prevent
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-paper overflow-y-auto"
+          >
+            <nav aria-label="Mobile" className="px-5 sm:px-8 pt-1 pb-5 flex flex-col min-h-full">
+              <ul>
+                {[LINKS[0], { name: 'Services', to: '/services', match: ['services'] }, ...LINKS.slice(1)].map((l, i) => (
+                  <motion.li
+                    key={l.name}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.04 * i + 0.05, duration: 0.35, ease: EASE }}
+                    className="border-b border-ink/8"
+                  >
+                    <Link
+                      to={l.to}
+                      onNavigate={() => setOpen(false)}
+                      className={`group flex items-center justify-between py-2.5 font-serif font-medium text-[20px] ${active(l.match) ? 'text-accent' : 'text-ink'}`}
+                    >
+                      {l.name}
+                      <Arrow className="text-ink/30" />
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+
+              <p className="mt-4 mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Services</p>
+              <div className="grid grid-cols-2 gap-x-4">
+                {SERVICES.map((s) => (
+                  <Link key={s.id} to={`/services/${s.id}`} onNavigate={() => setOpen(false)} className="flex min-h-9 items-center text-[13.5px] text-ink/75">
+                    {s.navTitle}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-auto pt-4 space-y-2.5">
+                <div className="flex justify-end -mr-2">
+                  <ThemeToggle label />
+                </div>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={btn('secondary', 'w-full h-11')}>
+                  <WhatsAppIcon className="w-[18px] h-[18px]" /> Chat on WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    openEnquiry({ source: 'Mobile menu' });
+                  }}
+                  className={btn('primary', 'cta-grad w-full h-11')}
+                >
+                  Book a Consultation <Arrow />
+                </button>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };

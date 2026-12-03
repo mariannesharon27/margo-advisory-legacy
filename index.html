@@ -1,17 +1,34 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Margo Advisory | Financial decisions, made clearer.</title>
+    <title>Margo Finserv | Mutual Funds, Insurance, Taxation &amp; Wealth Creation</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="theme-color" content="#121824" />
-    <meta name="description" content="Margo Advisory — a personal financial advisory brand built around understanding, patient explanations, and unbiased clarity." />
+    <meta name="theme-color" content="#FDFBF7" />
+    <meta property="og:site_name" content="Margo Finserv" />
+    <meta name="description" content="Bringing together investments, insurance and taxation to help individuals, families and businesses build wealth, protect what matters and embrace the future with confidence." />
+    <meta property="og:title" content="Margo Finserv | Invest. Protect. Grow. Build beyond tomorrow." />
+    <meta property="og:description" content="Comprehensive financial solutions across mutual funds, insurance, taxation and wealth creation, designed around your goals." />
+    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <script>
+      /* One colour theme (navy and gold). Mode before first paint: ?mode=…, else this visit’s choice, else light. */
+      (function () {
+        var d = document.documentElement;
+        try {
+          var p = new URLSearchParams(location.search);
+          var m = p.get("mode");
+          if (m === "dark" || m === "light") sessionStorage.setItem("margo-mode", m);
+          d.dataset.theme = "classic";
+          d.dataset.mode = sessionStorage.getItem("margo-mode") === "dark" ? "dark" : "light";
+        } catch (e) { d.dataset.theme = "classic"; d.dataset.mode = "light"; }
+      })();
+    </script>
   </head>
-  <body class="bg-[#FDFBF7] text-[#121824] antialiased selection:bg-[#E2D1A8] selection:text-[#0F141C]">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

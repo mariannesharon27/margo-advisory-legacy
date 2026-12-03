@@ -1,37 +1,9 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+node_modules/
+build/
+dist/
+coverage/
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Local env
-.env.local
-.env
-
-# Local archives
-*.zip
-
-# dev.sh runtime state
-.dev/
-
-# Generated changelog (large, image-embedded)
-changelog.html
+*.log
+.env*
+!.env.example
+graphify-out/

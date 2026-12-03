@@ -28,7 +28,9 @@
     "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": false,
     "types": [
-      "node"
+      "node",
+      "react",
+      "react-dom"
     ]
   },
   "include": [

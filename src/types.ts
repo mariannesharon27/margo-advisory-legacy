@@ -1,38 +1,67 @@
+/** Options in the enquiry form's "Service you need" picker. */
+export type LeadTopic = 'Mutual Funds' | 'Insurance Solutions' | 'Taxation & Compliance' | 'Wealth Creation' | 'General Enquiry';
+
+export interface OfferGroup {
+  title: string;
+  /** Provider or other small line under the title. */
+  note?: string;
+  iconName: string;
+  /** Registration shown as a small verified label. */
+  credential?: string;
+  items: string[];
+  /** Full list behind a "View all services" link. */
+  allItems?: string[];
+}
+
 export interface ServiceItem {
   id: string;
+  /** Full name: cards, page heading, breadcrumb. */
   title: string;
-  subtitle: string;
-  tagline: string;
-  description: string;
-  details: string[];
-  keyQuestions: string[];
-  whoItIsFor: string;
+  /** Short name: menu, sidebar, footer. */
+  navTitle: string;
+  short: string;
+  overview: string[];
+  whoItIsFor?: string;
   iconName: string;
-  category: string;
+  /** Shorter line for phones. */
+  mobileShort: string;
+  /** Verified labels under the service overview. */
+  credentials: string[];
+  offerTitle: string;
+  offers: OfferGroup[];
+  /** Icons for the items of a single-group offer, in order. */
+  itemIcons?: string[];
+  /** Short paragraph after the offerings. */
+  supportNote?: string;
+  questions?: string[];
+  steps?: { title: string; text: string }[];
+  /** Shows the financial-year Budget & Tax Updates section. */
+  taxUpdates?: boolean;
+  disclaimer?: string;
+  cta: string;
+  topic: LeadTopic;
 }
 
-export interface JargonTerm {
-  term: string;
-  category: string;
-  jargonDefinition: string;
-  margoTranslation: string;
-  whyItMatters: string;
-}
-
-export interface ClarityPath {
-  id: string;
-  /** Short topic for the tab. The full `question` is too long to read at tab
-      size, and repeating it there duplicates the panel heading. */
+export interface TaxYear {
   label: string;
-  question: string;
-  margoPerspective: string;
-  actionSteps: string[];
-  recommendedServices: string[];
+  newSlabs: [string, string][];
+  oldSlabs: [string, string][];
+  points: { title: string; text: string }[];
 }
 
-export interface ContactState {
+export interface Review {
   name: string;
-  topic: string;
-  preferredChannel: 'whatsapp' | 'call' | 'email';
-  message: string;
+  city: string;
+  service: string;
+  text: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export interface FaqGroup {
+  title: string;
+  items: Faq[];
 }
